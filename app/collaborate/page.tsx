@@ -214,7 +214,7 @@ export default function CollaboratePage() {
               How we work
               <span className="block text-muted-strong">Five steps, the same for code or wood.</span>
             </h2>
-            <Link className="text-link" href="/about#principles">
+            <Link className="text-link" href="/company#principles">
               The principles behind it <ArrowRight size={12} strokeWidth={1.5} />
             </Link>
           </div>

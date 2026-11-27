@@ -1,16 +1,19 @@
 export type NavLink = { label: string; href: string };
 
-/** Product links, then company links (the mobile menu shows them as two groups). */
-export const productLinks: NavLink[] = [
-  { label: "PhotoStar", href: "/photostar" },
-  { label: "Instance", href: "/#products" },
-  { label: "Folio", href: "/#products" },
-  { label: "Ledger", href: "/#products" },
-];
-
-export const companyLinks: NavLink[] = [
-  { label: "About", href: "/about" },
-  { label: "Collaborate", href: "/collaborate" },
+/**
+ * Top navigation, following the site structure:
+ *   /products            Products
+ *   /company             Identity
+ *   /company/leadership  Leadership
+ * The mobile menu shows each group separately.
+ */
+export const navGroups: NavLink[][] = [
+  [{ label: "Products", href: "/products" }],
+  [
+    { label: "Identity", href: "/company" },
+    { label: "Leadership", href: "/company/leadership" },
+  ],
+  [{ label: "Collaborate", href: "/collaborate" }],
 ];
 
 // TODO: confirm the studio inbox before launch.

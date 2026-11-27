@@ -8,51 +8,13 @@ import {
   ChevronRightLarge,
 } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
+import { products } from "@/components/products";
 import { SiteHeader } from "@/components/site-header";
 import heroTree from "@/public/images/hero-tree.png";
-import photostarArt from "@/public/images/photostar.png";
-import instanceArt from "@/public/images/instance.png";
-import folioArt from "@/public/images/folio.png";
-import ledgerArt from "@/public/images/ledger.png";
-
-const products = [
-  {
-    name: "PhotoStar",
-    tag: "Digital assets",
-    blurb: "Photos and files, gathered into one clear library.",
-    href: "/photostar",
-    art: photostarArt,
-    alt: "Pencil sketch: a square frame holding a blue star",
-  },
-  {
-    name: "Instance",
-    tag: "Physical assets",
-    blurb: "Name your things now, link the exact product later.",
-    href: "#",
-    art: instanceArt,
-    alt: "Pencil sketch: one bent line ending in a blue square, a lamp in its simplest form",
-  },
-  {
-    name: "Folio",
-    tag: "Knowledge assets · Concept",
-    blurb: "Notes, highlights and sources, kept as one body of knowledge.",
-    href: "#",
-    art: folioArt,
-    alt: "Pencil sketch: a blue highlight above two lines of text",
-  },
-  {
-    name: "Ledger",
-    tag: "Financial assets · Concept",
-    blurb: "Accounts and bills, reduced to what you own and owe.",
-    href: "#",
-    art: ledgerArt,
-    alt: "Pencil sketch: one rising line ending in a blue dot",
-  },
-];
 
 const actions = [
   { label: "Get PhotoStar", href: "/photostar" },
-  { label: "All products", href: "#products" },
+  { label: "All products", href: "/products" },
   { label: "Work with us", href: "/collaborate" },
 ];
 
@@ -116,7 +78,7 @@ export default function Home() {
                   <span className="text-[13px] tracking-normal text-muted">{p.tag}</span>
                 </h2>
                 <p className="text-sm leading-normal">{p.blurb}</p>
-                <Link className="text-link" href={p.href}>
+                <Link className="text-link" href={p.href ?? `/products#${p.slug}`}>
                   Learn more <ArrowRight size={12} strokeWidth={1.5} />
                 </Link>
               </div>
@@ -165,7 +127,7 @@ export default function Home() {
               matters. Abstract brings that principle to the apps and objects people live with.
             </p>
             <div className="pt-4">
-              <Link className="btn-outline" href="/about">
+              <Link className="btn-outline" href="/company">
                 Read more <ArrowRight />
               </Link>
             </div>
@@ -194,7 +156,7 @@ export default function Home() {
             simple, usable structures. Abstract applies this principle to software and physical
             products alike — our own, and those we make with partners.
           </p>
-          <Link className="text-link" href="/about">
+          <Link className="text-link" href="/company">
             About Abstract <ArrowRight size={12} strokeWidth={1.5} />
           </Link>
         </div>

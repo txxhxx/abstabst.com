@@ -35,7 +35,7 @@ export default function PhotoStarPage() {
         linkLabel="Get notified"
         href="#"
       />
-      <SiteHeader current="PhotoStar" />
+      <SiteHeader current="Products" />
 
       {/* Product sub-nav */}
       <div className="sticky top-[65px] z-10 border-b border-line bg-white/95">
@@ -185,7 +185,7 @@ export default function PhotoStarPage() {
             <a className="btn btn-dark" href="#">
               Get the app
             </a>
-            <Link className="btn btn-ghost-dark" href="/#products">
+            <Link className="btn btn-ghost-dark" href="/products">
               All products
             </Link>
           </div>
@@ -238,16 +238,17 @@ function PhotoStarFooter() {
       title: "Products",
       links: [
         { label: "PhotoStar", href: "#overview" },
-        { label: "Instance", href: "/#products" },
-        { label: "Folio", href: "/#products" },
-        { label: "Ledger", href: "/#products" },
+        { label: "Instance", href: "/products#instance" },
+        { label: "Folio", href: "/products#folio" },
+        { label: "Ledger", href: "/products#ledger" },
       ],
     },
     {
       title: "Company",
       links: [
-        { label: "About", href: "/about" },
-        { label: "Principles", href: "/about#principles" },
+        { label: "Identity", href: "/company" },
+        { label: "Leadership", href: "/company/leadership" },
+        { label: "Principles", href: "/company#principles" },
         { label: "Work with us", href: "/collaborate" },
       ],
     },

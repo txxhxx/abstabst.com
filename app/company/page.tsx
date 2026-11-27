@@ -9,7 +9,7 @@ import photostarArt from "@/public/images/photostar.png";
 import instanceArt from "@/public/images/instance.png";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "Identity",
   description:
     "Abstract is a product studio. We make our own software and objects, and we make them with partners — always by the same principle: remove what doesn’t matter.",
 };
@@ -58,7 +58,7 @@ const stages = [
 export default function AboutPage() {
   return (
     <div className="w-full bg-white text-ink">
-      <SiteHeader current="About" />
+      <SiteHeader current="Identity" />
 
       {/* Hero */}
       <section className="flex min-h-[760px] flex-col bg-stone max-tab:min-h-[600px]">
@@ -208,7 +208,7 @@ export default function AboutPage() {
       {/* Next */}
       <section className="page-x flex flex-col border-t border-line py-[clamp(56px,7vw,96px)]">
         {[
-          { label: "Our products", href: "/#products" },
+          { label: "Our products", href: "/products" },
           { label: "Work with us", href: "/collaborate" },
         ].map((a) => (
           <Link

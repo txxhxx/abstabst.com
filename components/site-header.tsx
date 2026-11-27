@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AccountIcon, ChevronRight, CloseIcon, MenuIcon, SearchIcon } from "./icons";
-import { companyLinks, productLinks } from "./site-nav";
+import { navGroups } from "./site-nav";
 
 export function SiteHeader({ current }: { current?: string }) {
   const [open, setOpen] = useState(false);
@@ -46,10 +46,11 @@ export function SiteHeader({ current }: { current?: string }) {
           </button>
 
           <div className="hidden flex-wrap items-center gap-x-6 nav:flex">
-            {[...productLinks, ...companyLinks].map((l) => (
+            {navGroups.flat().map((l) => (
               <Link
                 key={l.label}
                 href={l.href}
+                aria-current={current === l.label ? "page" : undefined}
                 className={`py-3 text-[15px] text-ink transition-colors hover:text-muted ${
                   current === l.label ? "font-medium" : ""
                 }`}
@@ -84,13 +85,14 @@ export function SiteHeader({ current }: { current?: string }) {
           </button>
         </div>
         <div className="flex min-h-0 flex-1 flex-col justify-end gap-6 px-6 pb-7">
-          {[productLinks, companyLinks].map((group, i) => (
+          {navGroups.map((group, i) => (
             <div key={i} className="flex flex-col">
               {group.map((l) => (
                 <Link
                   key={l.label}
                   href={l.href}
                   onClick={close}
+                  aria-current={current === l.label ? "page" : undefined}
                   className="flex min-h-11 items-center justify-between gap-4 text-[32px] leading-[1.25] tracking-[-0.035em] text-ink transition-colors hover:text-muted"
                 >
                   {l.label}
