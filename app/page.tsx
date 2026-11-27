@@ -53,7 +53,7 @@ const products = [
 const actions = [
   { label: "Get PhotoStar", href: "/photostar" },
   { label: "All products", href: "#products" },
-  { label: "Contact us", href: "#" },
+  { label: "Work with us", href: "/collaborate" },
 ];
 
 const pillars = ["Possessions", "Knowledge", "Decisions"];
@@ -62,7 +62,7 @@ export default function Home() {
   return (
     <div className="w-full bg-white text-ink">
       <AnnouncementBar
-        message="Meet PhotoStar — photo management for Android, from Abstract.inc."
+        message="Meet PhotoStar — photo management for Android, from Abstract."
         linkLabel="Learn more"
         href="/photostar"
       />
@@ -79,7 +79,7 @@ export default function Home() {
               Abstraction for human complexity
             </h1>
             <p className="text-base leading-normal">
-              Software that turns what you own, keep and know into structures you can live with.
+              A product studio making software and objects that turn complexity into structures you can live with.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 pt-3 max-tab:flex-col max-tab:items-start">
@@ -162,11 +162,10 @@ export default function Home() {
             </h2>
             <p className="text-[15px] leading-[1.55]">
               Abstraction is how humans make sense of the world — by removing noise and keeping what
-              matters. CallaumAcedi exists to bring that principle back into how we live and operate
-              today.
+              matters. Abstract brings that principle to the apps and objects people live with.
             </p>
             <div className="pt-4">
-              <Link className="btn-outline" href="#about">
+              <Link className="btn-outline" href="/about">
                 Read more <ArrowRight />
               </Link>
             </div>
@@ -192,11 +191,11 @@ export default function Home() {
           <p className="text-[15px] font-medium">Abstraction for human complexity</p>
           <p className="text-[15px] leading-[1.55]">
             Human progress has always depended on abstraction — turning complex problems into
-            simple, usable structures. CallaumAcedi applies this principle to modern life,
-            simplifying possessions, knowledge, and decisions into clarity people can live with.
+            simple, usable structures. Abstract applies this principle to software and physical
+            products alike — our own, and those we make with partners.
           </p>
-          <Link className="text-link" href="#why">
-            About Abstract.inc <ArrowRight size={12} strokeWidth={1.5} />
+          <Link className="text-link" href="/about">
+            About Abstract <ArrowRight size={12} strokeWidth={1.5} />
           </Link>
         </div>
       </section>

@@ -29,7 +29,7 @@ export function SiteHeader({ current }: { current?: string }) {
         <div className="page-x flex min-h-16 flex-wrap items-center justify-between gap-x-8 py-1">
           <Link
             href="/"
-            aria-label="Abstract.inc home"
+            aria-label="Abstract home"
             className="-mr-[0.5em] py-3 text-[32px] font-semibold tracking-[0.5em] text-wordmark max-tab:text-[17px]"
           >
             ABST

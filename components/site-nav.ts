@@ -9,6 +9,9 @@ export const productLinks: NavLink[] = [
 ];
 
 export const companyLinks: NavLink[] = [
-  { label: "About", href: "/#about" },
-  { label: "More", href: "/#why" },
+  { label: "About", href: "/about" },
+  { label: "Collaborate", href: "/collaborate" },
 ];
+
+// TODO: confirm the studio inbox before launch.
+export const CONTACT_EMAIL = "hello@abstabst.com";

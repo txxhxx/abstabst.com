@@ -7,7 +7,7 @@ import photostarArt from "@/public/images/photostar.png";
 
 export const metadata: Metadata = {
   title: "PhotoStar",
-  description: "PhotoStar — photo management for Android, from Abstract.inc.",
+  description: "PhotoStar — photo management for Android, from Abstract.",
 };
 
 // TODO: replace placeholders once launch details are final.
@@ -246,9 +246,9 @@ function PhotoStarFooter() {
     {
       title: "Company",
       links: [
-        { label: "About", href: "/#about" },
-        { label: "Principle", href: "/#why" },
-        { label: "Why abstraction", href: "/#why" },
+        { label: "About", href: "/about" },
+        { label: "Principles", href: "/about#principles" },
+        { label: "Work with us", href: "/collaborate" },
       ],
     },
   ];
@@ -258,7 +258,7 @@ function PhotoStarFooter() {
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(180px,100%),1fr))] gap-8">
           <div className="flex flex-col gap-2">
             <Link href="/" className="text-base font-medium text-paper">
-              Abstract.inc
+              Abstract
             </Link>
           </div>
           {cols.map((c) => (
@@ -273,7 +273,7 @@ function PhotoStarFooter() {
           ))}
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-paper/12 pt-6 text-[13px]">
-          <span>© 2026 Abstract.inc</span>
+          <span>© 2026 Abstract</span>
         </div>
       </div>
     </footer>

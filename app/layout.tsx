@@ -9,12 +9,20 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://abstabst.com"),
   title: {
-    default: "Abstract.inc",
-    template: "%s · Abstract.inc",
+    default: "Abstract",
+    template: "%s · Abstract",
   },
   description:
-    "Abstraction for human complexity. Software that turns what you own, keep and know into structures you can live with.",
+    "Abstraction for human complexity. A product studio making software and objects that turn complexity into structures you can live with.",
+  openGraph: {
+    type: "website",
+    siteName: "Abstract",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

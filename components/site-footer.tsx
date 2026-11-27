@@ -14,11 +14,12 @@ const columns = [
   {
     title: "Company",
     links: [
-      { label: "About", href: "/#about" },
-      { label: "Why abstraction", href: "/#why" },
+      { label: "About", href: "/about" },
+      { label: "Principles", href: "/about#principles" },
+      { label: "Work with us", href: "/collaborate" },
     ],
   },
-  { title: "Support", links: [{ label: "Contact", href: "#" }] },
+  { title: "Support", links: [{ label: "Contact", href: "/collaborate#brief" }] },
 ];
 
 const footLink = "py-[5px] text-sm text-ink transition-colors hover:text-muted";
@@ -30,7 +31,7 @@ export function SiteFooter() {
         <div className="flex flex-wrap gap-x-16 gap-y-12">
           <div className="flex min-w-0 flex-[1_1_300px] flex-col items-start gap-6">
             <p className="max-w-[320px] text-[clamp(22px,1.8vw,26px)] leading-[1.2] tracking-[-0.025em]">
-              Get the latest from Abstract.inc first
+              Get the latest from Abstract first
             </p>
             <a className="btn-outline" href="#">
               Subscribe <ArrowRight />
@@ -73,7 +74,7 @@ export function SiteFooter() {
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line-strong pt-5">
           <div className="flex flex-wrap items-center gap-x-5">
-            <span className="py-1.5 text-xs text-muted">© 2026 Abstract.inc. All rights reserved</span>
+            <span className="py-1.5 text-xs text-muted">© 2026 Abstract. All rights reserved</span>
             <a className="py-1.5 text-xs text-ink hover:text-muted" href="#">
               Privacy
             </a>
