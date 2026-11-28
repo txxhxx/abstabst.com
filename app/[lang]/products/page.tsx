@@ -2,33 +2,38 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronRightLarge } from "@/components/icons";
-import { products } from "@/components/products";
+import { localizeProducts } from "@/components/products";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { getI18n } from "@/dictionaries";
+import { alternatesFor } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "Products",
-  description:
-    "Software from Abstract for the things people own, keep and know: PhotoStar, Instance, Folio and Ledger.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, t } = await getI18n();
+  return {
+    title: t.productsPage.metaTitle,
+    description: t.productsPage.metaDescription,
+    alternates: alternatesFor(locale, "/products"),
+  };
+}
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const { t, href } = await getI18n();
+  const c = t.productsPage;
+  const products = localizeProducts(t);
   return (
     <div className="w-full bg-white text-ink">
-      <SiteHeader current="Products" />
+      <SiteHeader current="/products" />
 
       {/* Hero */}
       <section className="bg-stone">
         <div className="page-x flex flex-col items-start gap-5 py-[clamp(56px,7vw,96px)]">
-          <p className="text-[13px] tracking-[0.04em] text-muted">Products</p>
+          <p className="text-[13px] tracking-[0.04em] text-muted">{c.eyebrow}</p>
           <h1 className="max-w-[880px] text-[clamp(40px,5.4vw,80px)] leading-[1.02] font-normal tracking-[-0.045em]">
-            Four kinds of assets.
-            <span className="block text-muted">One way of keeping them.</span>
+            {c.title}
+            <span className="block text-muted">{c.titleMuted}</span>
           </h1>
-          <p className="max-w-[560px] text-[17px] leading-[1.6] text-pretty">
-            Each product takes one part of life that tends to sprawl — files, things, knowledge,
-            money — and reduces it to a structure you can live with.
-          </p>
+          <p className="max-w-[560px] text-[17px] leading-[1.6] text-pretty">{c.lead}</p>
         </div>
       </section>
 
@@ -56,11 +61,11 @@ export default function ProductsPage() {
               </p>
               <div className="pt-2">
                 {p.href ? (
-                  <Link className="btn-outline" href={p.href}>
-                    Learn more <ArrowRight />
+                  <Link className="btn-outline" href={href(p.href)}>
+                    {t.common.learnMore} <ArrowRight />
                   </Link>
                 ) : (
-                  <span className="text-sm text-muted">In development</span>
+                  <span className="text-sm text-muted">{t.common.inDevelopment}</span>
                 )}
               </div>
             </div>
@@ -80,8 +85,8 @@ export default function ProductsPage() {
       {/* Next */}
       <section className="page-x flex flex-col py-[clamp(56px,7vw,96px)]">
         {[
-          { label: "Our identity", href: "/company" },
-          { label: "Work with us", href: "/collaborate" },
+          { label: t.common.ourIdentity, href: href("/company") },
+          { label: t.common.workWithUs, href: href("/collaborate") },
         ].map((a) => (
           <Link
             key={a.label}

@@ -7,26 +7,35 @@ import {
   ArrowUpRight,
   ChevronRightLarge,
 } from "@/components/icons";
+import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
-import { products } from "@/components/products";
+import { localizeProducts, productHref } from "@/components/products";
 import { SiteHeader } from "@/components/site-header";
+import { getI18n } from "@/dictionaries";
+import { alternatesFor } from "@/lib/i18n";
 import heroTree from "@/public/images/hero-tree.png";
 
-const actions = [
-  { label: "Get PhotoStar", href: "/photostar" },
-  { label: "All products", href: "/products" },
-  { label: "Work with us", href: "/collaborate" },
-];
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await getI18n();
+  return { alternates: alternatesFor(locale, "/") };
+}
 
-const pillars = ["Possessions", "Knowledge", "Decisions"];
+export default async function Home() {
+  const { t, href } = await getI18n();
+  const h = t.home;
+  const products = localizeProducts(t);
+  const actions = [
+    { label: h.actions.getPhotoStar, href: href("/photostar") },
+    { label: h.actions.allProducts, href: href("/products") },
+    { label: h.actions.workWithUs, href: href("/collaborate") },
+  ];
 
-export default function Home() {
   return (
     <div className="w-full bg-white text-ink">
       <AnnouncementBar
-        message="Meet PhotoStar — photo management for Android, from Abstract."
-        linkLabel="Learn more"
-        href="/photostar"
+        message={h.announcement}
+        linkLabel={h.announcementLink}
+        href={href("/photostar")}
       />
       <SiteHeader />
 
@@ -38,25 +47,23 @@ export default function Home() {
         <div className="page-x flex flex-col items-start gap-6 pt-[clamp(56px,7vw,96px)]">
           <div className="flex flex-col gap-3.5">
             <h1 className="text-[clamp(30px,2.8vw,40px)] leading-[1.12] font-normal tracking-[-0.03em] text-muted">
-              Abstraction for human complexity
+              {h.title}
             </h1>
-            <p className="text-base leading-normal">
-              A product studio making software and objects that turn complexity into structures you can live with.
-            </p>
+            <p className="text-base leading-normal">{h.lead}</p>
           </div>
           <div className="flex flex-wrap gap-3 pt-3 max-tab:flex-col max-tab:items-start">
             <Link className="btn-outline" href="#products">
-              Our products <ArrowRight />
+              {h.ourProducts} <ArrowRight />
             </Link>
             <Link className="btn-outline" href="#why">
-              Our principle <ArrowRight />
+              {h.ourPrinciple} <ArrowRight />
             </Link>
           </div>
         </div>
         <div className="flex min-h-[380px] flex-1 items-end justify-center overflow-hidden max-tab:min-h-[220px]">
           <Image
             src={heroTree}
-            alt="Pencil sketch of one tree in five stages, each removing one thing: the leaves become an outline, the shadow and twigs drop away, the outline becomes a circle, and finally the circle closes into a blue disc on a single line"
+            alt={h.heroAlt}
             preload
             sizes="(min-width: 1400px) 1400px, 100vw"
             className="block h-auto w-[min(1400px,100%)]"
@@ -78,8 +85,8 @@ export default function Home() {
                   <span className="text-[13px] tracking-normal text-muted">{p.tag}</span>
                 </h2>
                 <p className="text-sm leading-normal">{p.blurb}</p>
-                <Link className="text-link" href={p.href ?? `/products#${p.slug}`}>
-                  Learn more <ArrowRight size={12} strokeWidth={1.5} />
+                <Link className="text-link" href={href(productHref(p))}>
+                  {t.common.learnMore} <ArrowRight size={12} strokeWidth={1.5} />
                 </Link>
               </div>
               <div className="relative min-h-[120px] flex-1">
@@ -117,18 +124,13 @@ export default function Home() {
         <div className="page-x flex flex-wrap items-center gap-x-16 gap-y-12 py-[clamp(64px,8vw,112px)]">
           <div className="flex max-w-[460px] min-w-0 flex-[1_1_360px] flex-col items-start gap-4">
             <h2 className="text-[clamp(26px,2.4vw,32px)] leading-[1.15] font-normal tracking-[-0.03em]">
-              <span className="block">Why abstraction matters</span>
-              <span className="block text-muted-strong">
-                Complexity is not the problem. The lack of structure is.
-              </span>
+              <span className="block">{h.whyTitle}</span>
+              <span className="block text-muted-strong">{h.whySubtitle}</span>
             </h2>
-            <p className="text-[15px] leading-[1.55]">
-              Abstraction is how humans make sense of the world — by removing noise and keeping what
-              matters. Abstract brings that principle to the apps and objects people live with.
-            </p>
+            <p className="text-[15px] leading-[1.55]">{h.whyBody}</p>
             <div className="pt-4">
-              <Link className="btn-outline" href="/company">
-                Read more <ArrowRight />
+              <Link className="btn-outline" href={href("/company")}>
+                {t.common.readMore} <ArrowRight />
               </Link>
             </div>
           </div>
@@ -146,18 +148,14 @@ export default function Home() {
         <div className="flex items-center gap-[clamp(12px,2vw,28px)]">
           <ArrowUpRight className="h-auto w-[clamp(36px,4vw,56px)] flex-none max-tab:hidden" />
           <span className="text-[clamp(88px,13vw,196px)] leading-[0.9] font-normal tracking-[-0.06em] max-tab:text-[clamp(72px,22vw,120px)]">
-            Clarity
+            {h.giantWord}
           </span>
         </div>
         <div className="flex max-w-[560px] min-w-0 flex-[1_1_360px] flex-col items-start gap-2.5">
-          <p className="text-[15px] font-medium">Abstraction for human complexity</p>
-          <p className="text-[15px] leading-[1.55]">
-            Human progress has always depended on abstraction — turning complex problems into
-            simple, usable structures. Abstract applies this principle to software and physical
-            products alike — our own, and those we make with partners.
-          </p>
-          <Link className="text-link" href="/company">
-            About Abstract <ArrowRight size={12} strokeWidth={1.5} />
+          <p className="text-[15px] font-medium">{h.aboutTitle}</p>
+          <p className="text-[15px] leading-[1.55]">{h.aboutBody}</p>
+          <Link className="text-link" href={href("/company")}>
+            {h.aboutLink} <ArrowRight size={12} strokeWidth={1.5} />
           </Link>
         </div>
       </section>
@@ -168,7 +166,7 @@ export default function Home() {
           <ArrowUpRight width={40} height={40} className="block" />
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-x-8 gap-y-4">
-          {pillars.map((label) => (
+          {h.pillars.map((label) => (
             <Link
               key={label}
               href="#products"

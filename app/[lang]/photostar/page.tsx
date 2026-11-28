@@ -3,39 +3,46 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnnouncementBar } from "@/components/announcement-bar";
 import { SiteHeader } from "@/components/site-header";
+import { getI18n } from "@/dictionaries";
+import type { Dictionary } from "@/dictionaries/en";
+import { alternatesFor } from "@/lib/i18n";
 import photostarArt from "@/public/images/photostar.png";
 
-export const metadata: Metadata = {
-  title: "PhotoStar",
-  description: "PhotoStar — photo management for Android, from Abstract.",
-};
-
-// TODO: replace placeholders once launch details are final.
-const facts = [
-  { label: "Platform", value: "Android" },
-  { label: "Price", value: "[YOUR PRICE]" },
-  { label: "Current version", value: "[VERSION]" },
-  { label: "Download size", value: "[APP SIZE]" },
-];
-
-const subLinks = [
-  { label: "Overview", href: "#overview" },
-  { label: "Details", href: "#details" },
-  { label: "Features", href: "#features" },
-];
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, t } = await getI18n();
+  return {
+    title: "PhotoStar",
+    description: t.photostar.metaDescription,
+    alternates: alternatesFor(locale, "/photostar"),
+  };
+}
 
 const eyebrow = "text-[13px] tracking-[0.04em] text-muted";
 const bodyMuted = "text-[17px] leading-[1.6] text-muted text-pretty";
 
-export default function PhotoStarPage() {
+export default async function PhotoStarPage() {
+  const { t, href } = await getI18n();
+  const c = t.photostar;
+  const facts = [
+    { label: c.facts.platform, value: c.values.platform },
+    { label: c.facts.price, value: c.values.price },
+    { label: c.facts.version, value: c.values.version },
+    { label: c.facts.size, value: c.values.size },
+  ];
+  const subLinks = [
+    { label: c.subLinks.overview, href: "#overview" },
+    { label: c.subLinks.details, href: "#details" },
+    { label: c.subLinks.features, href: "#features" },
+  ];
+
   return (
     <div className="w-full bg-paper text-ink">
       <AnnouncementBar
-        message="PhotoStar is coming to Android. [LAUNCH DATE]"
-        linkLabel="Get notified"
+        message={c.announcement}
+        linkLabel={c.announcementLink}
         href="#"
       />
-      <SiteHeader current="Products" />
+      <SiteHeader current="/photostar" />
 
       {/* Product sub-nav */}
       <div className="sticky top-[65px] z-10 border-b border-line bg-white/95">
@@ -55,7 +62,7 @@ export default function PhotoStarPage() {
             </div>
           </div>
           <a className="btn btn-dark btn-sm" href="#">
-            Get the app
+            {c.getApp}
           </a>
         </div>
       </div>
@@ -68,7 +75,7 @@ export default function PhotoStarPage() {
         <div className="flex min-h-[380px] flex-1 items-center justify-center overflow-hidden pt-12 max-tab:min-h-[220px]">
           <Image
             src={photostarArt}
-            alt="Pencil sketch: a square frame holding a blue star"
+            alt={t.products.photostar.alt}
             preload
             sizes="(min-width: 600px) 420px, 70vw"
             className="block h-auto w-[min(420px,70%)]"
@@ -80,14 +87,14 @@ export default function PhotoStarPage() {
               PhotoStar
             </h1>
             <dl className="grid grid-cols-[auto_auto] gap-x-6 text-sm leading-[1.45]">
-              <dt className="pb-2.5 text-muted">Price</dt>
-              <dd className="pb-2.5">[YOUR PRICE]</dd>
-              <dt className="text-muted">Platform</dt>
-              <dd>Android</dd>
-              <dt className="text-muted">Current version</dt>
-              <dd>[VERSION]</dd>
-              <dt className="text-muted">Download size</dt>
-              <dd>[APP SIZE]</dd>
+              <dt className="pb-2.5 text-muted">{c.facts.price}</dt>
+              <dd className="pb-2.5">{c.values.price}</dd>
+              <dt className="text-muted">{c.facts.platform}</dt>
+              <dd>{c.values.platform}</dd>
+              <dt className="text-muted">{c.facts.version}</dt>
+              <dd>{c.values.version}</dd>
+              <dt className="text-muted">{c.facts.size}</dt>
+              <dd>{c.values.size}</dd>
             </dl>
           </div>
         </div>
@@ -117,14 +124,13 @@ export default function PhotoStarPage() {
             </div>
             <div className="flex flex-wrap gap-x-16 gap-y-4">
               <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-3">
-                <p className={eyebrow}>01 · Browse</p>
+                <p className={eyebrow}>{c.browse.eyebrow}</p>
                 <h2 className="text-[clamp(32px,3.6vw,52px)] leading-[1.05] font-light tracking-[-0.03em]">
-                  Your photos, in order.
+                  {c.browse.title}
                 </h2>
               </div>
               <p className="max-w-[520px] min-w-0 flex-[1_1_360px] self-end text-lg leading-[1.6] text-pretty text-muted">
-                A clean timeline that keeps the noise out of the way. [REPLACE WITH PHOTOSTAR’S
-                BROWSING FEATURE]
+                {c.browse.body}
               </p>
             </div>
           </div>
@@ -136,13 +142,12 @@ export default function PhotoStarPage() {
                 <OrganizeArt />
               </div>
               <div className="flex flex-col gap-3">
-                <p className={eyebrow}>02 · Organize</p>
+                <p className={eyebrow}>{c.organize.eyebrow}</p>
                 <h3 className="text-[clamp(28px,2.6vw,38px)] leading-[1.1] font-light tracking-[-0.025em]">
-                  Structure without effort.
+                  {c.organize.title}
                 </h3>
                 <p className={`max-w-[480px] ${bodyMuted}`}>
-                  Albums and groups that stay tidy as your library grows. [REPLACE WITH
-                  PHOTOSTAR’S ORGANIZING FEATURE]
+                  {c.organize.body}
                 </p>
               </div>
             </div>
@@ -156,13 +161,12 @@ export default function PhotoStarPage() {
                 </svg>
               </div>
               <div className="flex flex-col gap-3">
-                <p className={eyebrow}>03 · Keep</p>
+                <p className={eyebrow}>{c.keep.eyebrow}</p>
                 <h3 className="text-[clamp(28px,2.6vw,38px)] leading-[1.1] font-light tracking-[-0.025em]">
-                  Keep what matters.
+                  {c.keep.title}
                 </h3>
                 <p className={`max-w-[480px] ${bodyMuted}`}>
-                  Clear the clutter, favorite the best shots, and let the rest fall away. [REPLACE
-                  WITH PHOTOSTAR’S CLEANUP FEATURE]
+                  {c.keep.body}
                 </p>
               </div>
             </div>
@@ -175,24 +179,22 @@ export default function PhotoStarPage() {
         <div className="page-x-tight flex flex-wrap items-end justify-between gap-8 py-[clamp(64px,8vw,112px)]">
           <div className="flex flex-col gap-3">
             <h2 className="text-[clamp(36px,4.4vw,64px)] leading-none font-light tracking-[-0.035em]">
-              Get PhotoStar
+              {c.ctaTitle}
             </h2>
-            <p className="text-[17px] leading-normal text-muted">
-              Available for Android. [STORE LINK COMING SOON]
-            </p>
+            <p className="text-[17px] leading-normal text-muted">{c.ctaBody}</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <a className="btn btn-dark" href="#">
-              Get the app
+              {c.getApp}
             </a>
-            <Link className="btn btn-ghost-dark" href="/products">
-              All products
+            <Link className="btn btn-ghost-dark" href={href("/products")}>
+              {c.allProducts}
             </Link>
           </div>
         </div>
       </section>
 
-      <PhotoStarFooter />
+      <PhotoStarFooter t={t} href={href} />
     </div>
   );
 }
@@ -232,24 +234,31 @@ function OrganizeArt() {
 
 const darkFootLink = "py-1.5 text-sm text-subtle transition-colors hover:text-paper";
 
-function PhotoStarFooter() {
+function PhotoStarFooter({
+  t,
+  href,
+}: {
+  t: Dictionary;
+  href: (path: string) => string;
+}) {
+  const f = t.footer;
   const cols = [
     {
-      title: "Products",
+      title: f.products,
       links: [
         { label: "PhotoStar", href: "#overview" },
-        { label: "Instance", href: "/products#instance" },
-        { label: "Folio", href: "/products#folio" },
-        { label: "Ledger", href: "/products#ledger" },
+        { label: "Instance", href: href("/products#instance") },
+        { label: "Folio", href: href("/products#folio") },
+        { label: "Ledger", href: href("/products#ledger") },
       ],
     },
     {
-      title: "Company",
+      title: f.company,
       links: [
-        { label: "Identity", href: "/company" },
-        { label: "Leadership", href: "/company/leadership" },
-        { label: "Principles", href: "/company#principles" },
-        { label: "Work with us", href: "/collaborate" },
+        { label: f.identity, href: href("/company") },
+        { label: f.leadership, href: href("/company/leadership") },
+        { label: f.principles, href: href("/company#principles") },
+        { label: f.workWithUs, href: href("/collaborate") },
       ],
     },
   ];
@@ -258,7 +267,7 @@ function PhotoStarFooter() {
       <div className="page-x-tight flex flex-col gap-14 pt-14 pb-8">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(180px,100%),1fr))] gap-8">
           <div className="flex flex-col gap-2">
-            <Link href="/" className="text-base font-medium text-paper">
+            <Link href={href("/")} className="text-base font-medium text-paper">
               Abstract
             </Link>
           </div>

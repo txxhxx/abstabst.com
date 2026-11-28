@@ -34,6 +34,14 @@ export function ChevronRight(props: IconProps) {
   );
 }
 
+export function ChevronDown(props: IconProps) {
+  return (
+    <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" {...props}>
+      <path d="M1.5 3.5 L5 7 L8.5 3.5" stroke="currentColor" strokeWidth="1.3" fill="none" />
+    </svg>
+  );
+}
+
 export function ChevronRightLarge(props: IconProps) {
   return (
     <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" {...props}>

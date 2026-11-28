@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-noto-kr, system-ui), system-ui, sans-serif;
 
   /* Abstract palette */
   --color-ink: #101114;
@@ -28,6 +28,12 @@ body {
   background: #ffffff;
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+/* Korean: break lines between words, not inside them. */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 /* Page container: 1440px max with fluid side padding */

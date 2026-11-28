@@ -3,31 +3,32 @@ import Link from "next/link";
 import { ChevronRightLarge } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { getI18n } from "@/dictionaries";
+import { alternatesFor } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "Leadership",
-  description: "The people who lead Abstract.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, t } = await getI18n();
+  return {
+    title: t.leadership.metaTitle,
+    description: t.leadership.metaDescription,
+    alternates: alternatesFor(locale, "/company/leadership"),
+  };
+}
 
-// TODO: replace placeholders with the real leadership team.
-const leaders = [
-  { name: "[NAME]", role: "Founder & CEO", bio: "[Short bio — one or two sentences.]" },
-  { name: "[NAME]", role: "Head of Software", bio: "[Short bio — one or two sentences.]" },
-  { name: "[NAME]", role: "Head of Objects", bio: "[Short bio — one or two sentences.]" },
-];
-
-export default function LeadershipPage() {
+export default async function LeadershipPage() {
+  const { t, href } = await getI18n();
+  const c = t.leadership;
   return (
     <div className="w-full bg-white text-ink">
-      <SiteHeader current="Leadership" />
+      <SiteHeader current="/company/leadership" />
 
       {/* Hero */}
       <section className="bg-stone">
         <div className="page-x flex flex-col items-start gap-5 py-[clamp(56px,7vw,96px)]">
-          <p className="text-[13px] tracking-[0.04em] text-muted">Company · Leadership</p>
+          <p className="text-[13px] tracking-[0.04em] text-muted">{c.eyebrow}</p>
           <h1 className="max-w-[880px] text-[clamp(40px,5.4vw,80px)] leading-[1.02] font-normal tracking-[-0.045em]">
-            A small team,
-            <span className="block text-muted">accountable for every decision.</span>
+            {c.title}
+            <span className="block text-muted">{c.titleMuted}</span>
           </h1>
         </div>
       </section>
@@ -35,7 +36,7 @@ export default function LeadershipPage() {
       {/* People */}
       <section className="page-x py-[clamp(56px,7vw,96px)]">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-8 gap-y-12">
-          {leaders.map((l, i) => (
+          {c.leaders.map((l, i) => (
             <div key={i} className="flex flex-col gap-4 border-t border-ink pt-5">
               <div aria-hidden="true" className="aspect-[4/5] w-full bg-stone" />
               <div className="flex flex-col gap-1">
@@ -53,8 +54,8 @@ export default function LeadershipPage() {
       {/* Next */}
       <section className="page-x flex flex-col border-t border-line py-[clamp(56px,7vw,96px)]">
         {[
-          { label: "Our identity", href: "/company" },
-          { label: "Work with us", href: "/collaborate" },
+          { label: t.common.ourIdentity, href: href("/company") },
+          { label: t.common.workWithUs, href: href("/collaborate") },
         ].map((a) => (
           <Link
             key={a.label}

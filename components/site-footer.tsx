@@ -1,41 +1,42 @@
 import Link from "next/link";
-import { ArrowRight, GlobeIcon, PlusMinusIcon } from "./icons";
-
-const columns = [
-  {
-    title: "Products",
-    links: [
-      { label: "PhotoStar", href: "/photostar" },
-      { label: "Instance", href: "/products#instance" },
-      { label: "Folio", href: "/products#folio" },
-      { label: "Ledger", href: "/products#ledger" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "Identity", href: "/company" },
-      { label: "Leadership", href: "/company/leadership" },
-      { label: "Principles", href: "/company#principles" },
-      { label: "Work with us", href: "/collaborate" },
-    ],
-  },
-  { title: "Support", links: [{ label: "Contact", href: "/collaborate#brief" }] },
-];
+import { getI18n } from "@/dictionaries";
+import { languageOptions } from "@/dictionaries/languages";
+import { ArrowRight, PlusMinusIcon } from "./icons";
+import { LanguageSwitch } from "./language-switch";
+import { productHref, products } from "./products";
 
 const footLink = "py-[5px] text-sm text-ink transition-colors hover:text-muted";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const { locale, t, href } = await getI18n();
+  const f = t.footer;
+  const columns = [
+    {
+      title: f.products,
+      links: products.map((p) => ({ label: p.name, href: href(productHref(p)) })),
+    },
+    {
+      title: f.company,
+      links: [
+        { label: f.identity, href: href("/company") },
+        { label: f.leadership, href: href("/company/leadership") },
+        { label: f.principles, href: href("/company#principles") },
+        { label: f.workWithUs, href: href("/collaborate") },
+      ],
+    },
+    { title: f.support, links: [{ label: f.contact, href: href("/collaborate#brief") }] },
+  ];
+
   return (
     <footer className="bg-mist text-ink">
       <div className="page-x flex flex-col gap-14 pt-[clamp(56px,6vw,80px)] pb-10">
         <div className="flex flex-wrap gap-x-16 gap-y-12">
           <div className="flex min-w-0 flex-[1_1_300px] flex-col items-start gap-6">
             <p className="max-w-[320px] text-[clamp(22px,1.8vw,26px)] leading-[1.2] tracking-[-0.025em]">
-              Get the latest from Abstract first
+              {f.subscribeTitle}
             </p>
             <a className="btn-outline" href="#">
-              Subscribe <ArrowRight />
+              {f.subscribe} <ArrowRight />
             </a>
           </div>
 
@@ -75,18 +76,21 @@ export function SiteFooter() {
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line-strong pt-5">
           <div className="flex flex-wrap items-center gap-x-5">
-            <span className="py-1.5 text-xs text-muted">© 2026 Abstract. All rights reserved</span>
+            <span className="py-1.5 text-xs text-muted">{f.rights}</span>
             <a className="py-1.5 text-xs text-ink hover:text-muted" href="#">
-              Privacy
+              {f.privacy}
             </a>
             <a className="py-1.5 text-xs text-ink hover:text-muted" href="#">
-              Terms
+              {f.terms}
             </a>
           </div>
-          <span className="flex items-center gap-2 py-1.5 text-[13px]">
-            <GlobeIcon />
-            English
-          </span>
+          <LanguageSwitch
+            current={locale}
+            options={languageOptions}
+            label={t.language.switchLabel}
+            className="py-1.5 text-[13px]"
+            linkClassName="text-ink transition-colors hover:text-muted"
+          />
         </div>
       </div>
     </footer>
