@@ -48,6 +48,14 @@ export const en = {
     terms: "Terms",
   },
 
+  legal: {
+    eyebrow: "Legal",
+    effective: "Effective",
+    contents: "Contents",
+    privacy: "Privacy Policy",
+    terms: "Terms of Use",
+  },
+
   common: {
     learnMore: "Learn more",
     readMore: "Read more",
