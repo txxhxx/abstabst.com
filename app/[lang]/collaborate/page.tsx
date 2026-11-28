@@ -8,23 +8,26 @@ import { CONTACT_EMAIL } from "@/components/site-nav";
 import photostarArt from "@/public/images/photostar.png";
 import instanceArt from "@/public/images/instance.png";
 import { getI18n } from "@/dictionaries";
-import { alternatesFor } from "@/lib/i18n";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { BriefForm } from "./brief-form";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return {
+  return pageMetadata({
+    locale,
+    t,
+    path: "/collaborate",
     title: t.collaborate.metaTitle,
     description: t.collaborate.metaDescription,
-    alternates: alternatesFor(locale, "/collaborate"),
-  };
+  });
 }
 
 const eyebrow = "text-[13px] tracking-[0.04em] text-muted";
 const h2 = "text-[clamp(28px,2.8vw,40px)] leading-[1.12] font-normal tracking-[-0.03em]";
 
 export default async function CollaboratePage() {
-  const { t, href } = await getI18n();
+  const { locale, t, href } = await getI18n();
   const c = t.collaborate;
   const disciplines = [
     { ...c.disciplines.software, art: photostarArt, alt: t.products.photostar.alt },
@@ -33,6 +36,7 @@ export default async function CollaboratePage() {
 
   return (
     <div className="w-full bg-white text-ink">
+      <JsonLd data={breadcrumbJsonLd(locale, t, [[t.collaborate.metaTitle, "/collaborate"]])} />
       <SiteHeader current="/collaborate" />
 
       {/* Hero */}

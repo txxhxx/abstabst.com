@@ -5,6 +5,9 @@
 export const en = {
   meta: {
     siteName: "Abstract",
+    /** Home page <title>, used as-is (no "· Abstract" suffix). */
+    homeTitle: "Abstract — Abstraction for human complexity",
+    tagline: "Abstraction for human complexity",
     description:
       "Abstraction for human complexity. A product studio making software and objects that turn complexity into structures you can live with.",
   },
@@ -183,7 +186,8 @@ export const en = {
 
   leadership: {
     metaTitle: "Leadership",
-    metaDescription: "The people who lead Abstract.",
+    metaDescription:
+      "Meet the small team that leads Abstract, the product studio behind PhotoStar, Instance, Folio and Ledger.",
     eyebrow: "Company · Leadership",
     title: "A small team,",
     titleMuted: "accountable for every decision.",
@@ -196,7 +200,8 @@ export const en = {
   },
 
   photostar: {
-    metaDescription: "PhotoStar — photo management for Android, from Abstract.",
+    metaDescription:
+      "PhotoStar is a photo and file manager for Android from Abstract: browse a clean timeline, organize albums without effort and keep only what matters.",
     announcement: "PhotoStar is coming to Android. [LAUNCH DATE]",
     announcementLink: "Get notified",
     subLinks: { overview: "Overview", details: "Details", features: "Features" },

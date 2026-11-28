@@ -6,23 +6,27 @@ import { localizeProducts } from "@/components/products";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getI18n } from "@/dictionaries";
-import { alternatesFor } from "@/lib/i18n";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return {
+  return pageMetadata({
+    locale,
+    t,
+    path: "/products",
     title: t.productsPage.metaTitle,
     description: t.productsPage.metaDescription,
-    alternates: alternatesFor(locale, "/products"),
-  };
+  });
 }
 
 export default async function ProductsPage() {
-  const { t, href } = await getI18n();
+  const { locale, t, href } = await getI18n();
   const c = t.productsPage;
   const products = localizeProducts(t);
   return (
     <div className="w-full bg-white text-ink">
+      <JsonLd data={breadcrumbJsonLd(locale, t, [[t.productsPage.metaTitle, "/products"]])} />
       <SiteHeader current="/products" />
 
       {/* Hero */}

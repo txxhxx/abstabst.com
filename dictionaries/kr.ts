@@ -4,6 +4,8 @@ import type { Dictionary } from "./en";
 export const kr: Dictionary = {
   meta: {
     siteName: "Abstract",
+    homeTitle: "Abstract — 인간의 복잡함을 위한 추상화",
+    tagline: "인간의 복잡함을 위한 추상화",
     description:
       "인간의 복잡함을 위한 추상화. 복잡함을 함께 살아갈 수 있는 구조로 바꾸는 소프트웨어와 사물을 만드는 프로덕트 스튜디오입니다.",
   },
@@ -181,7 +183,8 @@ export const kr: Dictionary = {
 
   leadership: {
     metaTitle: "리더십",
-    metaDescription: "Abstract를 이끄는 사람들.",
+    metaDescription:
+      "PhotoStar, Instance, Folio, Ledger를 만드는 프로덕트 스튜디오 Abstract를 이끄는 작은 팀을 소개합니다.",
     eyebrow: "회사 · 리더십",
     title: "작은 팀,",
     titleMuted: "모든 결정에 책임지는.",
@@ -194,7 +197,8 @@ export const kr: Dictionary = {
   },
 
   photostar: {
-    metaDescription: "PhotoStar — Abstract가 만든 Android 사진 관리 앱.",
+    metaDescription:
+      "PhotoStar는 Abstract가 만든 Android 사진·파일 관리 앱입니다. 깔끔한 타임라인으로 둘러보고, 손쉽게 앨범을 정리하고, 중요한 것만 간직하세요.",
     announcement: "PhotoStar가 Android로 찾아옵니다. [출시일]",
     announcementLink: "출시 알림 받기",
     subLinks: { overview: "개요", details: "정보", features: "기능" },
