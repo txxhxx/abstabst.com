@@ -12,12 +12,12 @@ import { SiteFooter } from "@/components/site-footer";
 import { localizeProducts, productHref } from "@/components/products";
 import { SiteHeader } from "@/components/site-header";
 import { getI18n } from "@/dictionaries";
-import { alternatesFor } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 import heroTree from "@/public/images/hero-tree.png";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { locale } = await getI18n();
-  return { alternates: alternatesFor(locale, "/") };
+  const { locale, t } = await getI18n();
+  return pageMetadata({ locale, t, path: "/" });
 }
 
 export default async function Home() {

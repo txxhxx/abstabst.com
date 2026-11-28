@@ -4,22 +4,31 @@ import { ChevronRightLarge } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getI18n } from "@/dictionaries";
-import { alternatesFor } from "@/lib/i18n";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return {
+  return pageMetadata({
+    locale,
+    t,
+    path: "/company/leadership",
     title: t.leadership.metaTitle,
     description: t.leadership.metaDescription,
-    alternates: alternatesFor(locale, "/company/leadership"),
-  };
+  });
 }
 
 export default async function LeadershipPage() {
-  const { t, href } = await getI18n();
+  const { locale, t, href } = await getI18n();
   const c = t.leadership;
   return (
     <div className="w-full bg-white text-ink">
+      <JsonLd
+        data={breadcrumbJsonLd(locale, t, [
+          [t.company.metaTitle, "/company"],
+          [t.leadership.metaTitle, "/company/leadership"],
+        ])}
+      />
       <SiteHeader current="/company/leadership" />
 
       {/* Hero */}

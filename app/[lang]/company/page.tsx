@@ -8,22 +8,26 @@ import heroTree from "@/public/images/hero-tree.png";
 import photostarArt from "@/public/images/photostar.png";
 import instanceArt from "@/public/images/instance.png";
 import { getI18n } from "@/dictionaries";
-import { alternatesFor } from "@/lib/i18n";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return {
+  return pageMetadata({
+    locale,
+    t,
+    path: "/company",
     title: t.company.metaTitle,
     description: t.company.metaDescription,
-    alternates: alternatesFor(locale, "/company"),
-  };
+  });
 }
 
 export default async function AboutPage() {
-  const { t, href } = await getI18n();
+  const { locale, t, href } = await getI18n();
   const c = t.company;
   return (
     <div className="w-full bg-white text-ink">
+      <JsonLd data={breadcrumbJsonLd(locale, t, [[t.company.metaTitle, "/company"]])} />
       <SiteHeader current="/company" />
 
       {/* Hero */}

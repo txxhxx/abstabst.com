@@ -5,23 +5,27 @@ import { AnnouncementBar } from "@/components/announcement-bar";
 import { SiteHeader } from "@/components/site-header";
 import { getI18n } from "@/dictionaries";
 import type { Dictionary } from "@/dictionaries/en";
-import { alternatesFor } from "@/lib/i18n";
+import { JsonLd } from "@/components/json-ld";
+import { absoluteUrl, breadcrumbJsonLd, organizationRef, pageMetadata } from "@/lib/seo";
+import { htmlLang, localePath } from "@/lib/i18n";
 import photostarArt from "@/public/images/photostar.png";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return {
+  return pageMetadata({
+    locale,
+    t,
+    path: "/photostar",
     title: "PhotoStar",
     description: t.photostar.metaDescription,
-    alternates: alternatesFor(locale, "/photostar"),
-  };
+  });
 }
 
 const eyebrow = "text-[13px] tracking-[0.04em] text-muted";
 const bodyMuted = "text-[17px] leading-[1.6] text-muted text-pretty";
 
 export default async function PhotoStarPage() {
-  const { t, href } = await getI18n();
+  const { locale, t, href } = await getI18n();
   const c = t.photostar;
   const facts = [
     { label: c.facts.platform, value: c.values.platform },
@@ -37,6 +41,28 @@ export default async function PhotoStarPage() {
 
   return (
     <div className="w-full bg-paper text-ink">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd(locale, t, [
+            [t.productsPage.metaTitle, "/products"],
+            ["PhotoStar", "/photostar"],
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "MobileApplication",
+            name: "PhotoStar",
+            description: c.metaDescription,
+            url: absoluteUrl(localePath(locale, "/photostar")),
+            image: absoluteUrl(photostarArt.src),
+            operatingSystem: "Android",
+            applicationCategory: "PhotographyApplication",
+            inLanguage: htmlLang[locale],
+            publisher: organizationRef,
+            // TODO: add `offers` (price) and `downloadUrl` (Play Store) at launch — Google
+            // shows app rich results only once both price and ratings exist.
+          },
+        ]}
+      />
       <AnnouncementBar
         message={c.announcement}
         linkLabel={c.announcementLink}

@@ -1,0 +1,141 @@
+import type { Metadata } from "next";
+import type { Dictionary } from "@/dictionaries/en";
+import { alternatesFor, htmlLang, localePath, locales, ogLocale, type Locale } from "@/lib/i18n";
+
+/** Production origin. Every canonical, hreflang, OpenGraph and sitemap URL resolves against it. */
+export const SITE_URL = "https://abstabst.com";
+
+/** Absolute URL for a public path: `absoluteUrl("/kr/products")` → `https://abstabst.com/kr/products`. */
+export const absoluteUrl = (path: string) => new URL(path, SITE_URL).toString();
+
+/**
+ * Every indexable page, as an unprefixed site path. Feeds `sitemap.xml`; add new pages here.
+ * `priority` is a hint only — Google ignores it, Bing and others may not.
+ */
+export const sitePages: { path: string; priority: number }[] = [
+  { path: "/", priority: 1 },
+  { path: "/products", priority: 0.9 },
+  { path: "/photostar", priority: 0.9 },
+  { path: "/company", priority: 0.7 },
+  { path: "/collaborate", priority: 0.7 },
+  { path: "/company/leadership", priority: 0.5 },
+];
+
+type PageSeo = {
+  locale: Locale;
+  t: Dictionary;
+  /** Unprefixed site path, e.g. `/products`. */
+  path: string;
+  /** Page title; the root layout's template appends `· Abstract`. Omit for the site default. */
+  title?: string;
+  /** Use `title` verbatim, without the template (home page). */
+  absoluteTitle?: boolean;
+  description?: string;
+};
+
+/**
+ * Per-page metadata: title, description, canonical + hreflang, and matching OpenGraph and
+ * Twitter tags. Metadata merges shallowly, so a page that sets `openGraph` replaces the
+ * layout's whole object — this rebuilds it in full, images included.
+ */
+export function pageMetadata({
+  locale,
+  t,
+  path,
+  title,
+  absoluteTitle,
+  description = t.meta.description,
+}: PageSeo): Metadata {
+  const siteName = t.meta.siteName;
+  const fullTitle = !title ? t.meta.homeTitle : absoluteTitle ? title : `${title} · ${siteName}`;
+  const url = localePath(locale, path);
+  // The `opengraph-image` / `twitter-image` files only reach pages in their own segment;
+  // deeper pages that set `openGraph` drop them, so point at the served files directly.
+  const image = (file: string) => ({
+    url: `/${locale}/${file}`,
+    width: 1200,
+    height: 630,
+    type: "image/png",
+    alt: `${siteName} — ${t.meta.tagline}`,
+  });
+
+  return {
+    title: !title ? { absolute: t.meta.homeTitle } : absoluteTitle ? { absolute: title } : title,
+    description,
+    alternates: alternatesFor(locale, path),
+    openGraph: {
+      type: "website",
+      url,
+      siteName,
+      title: fullTitle,
+      description,
+      locale: ogLocale[locale],
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]),
+      images: [image("opengraph-image.png")],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [image("twitter-image.png")],
+    },
+  };
+}
+
+/** Serialize JSON-LD for a `<script type="application/ld+json">`, escaping `<` against XSS. */
+export const jsonLdString = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
+
+const ORG_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+/** Site-wide structured data: the studio (Organization) and the site (WebSite). */
+export function siteJsonLd(locale: Locale, t: Dictionary) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": ORG_ID,
+        name: t.meta.siteName,
+        alternateName: "ABST",
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: absoluteUrl("/en/icon.png"),
+          width: 512,
+          height: 512,
+        },
+        description: t.meta.description,
+        slogan: t.meta.tagline,
+      },
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        name: t.meta.siteName,
+        alternateName: "ABST",
+        url: SITE_URL,
+        description: t.meta.description,
+        inLanguage: locales.map((l) => htmlLang[l]),
+        publisher: { "@id": ORG_ID },
+      },
+    ],
+  };
+}
+
+/** BreadcrumbList for a page, from the home page down. `trail` is `[label, unprefixed path][]`. */
+export function breadcrumbJsonLd(locale: Locale, t: Dictionary, trail: [string, string][]) {
+  const items: [string, string][] = [[t.meta.siteName, "/"], ...trail];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, path], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: absoluteUrl(localePath(locale, path)),
+    })),
+  };
+}
+
+/** Publisher reference for page-level entities (products, etc.). */
+export const organizationRef = { "@id": ORG_ID };
