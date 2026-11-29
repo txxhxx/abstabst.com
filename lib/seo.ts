@@ -94,6 +94,15 @@ export const BRAND_ALIASES = ["ABSTR", "abstabst", "앱스트랙트"];
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
+/**
+ * Official profiles of the company. Feeds the Organization's `sameAs` so search engines tie
+ * these accounts to one entity. Add GitHub and LinkedIn here once they are live.
+ */
+export const SOCIAL_PROFILES = {
+  x: "https://x.com/abstr01",
+  googlePlay: "https://play.google.com/store/apps/developer?id=Abstract+Corp.",
+} as const;
+
 /** Site-wide structured data: the studio (Organization) and the site (WebSite). */
 export function siteJsonLd(locale: Locale, t: Dictionary) {
   return {
@@ -113,6 +122,7 @@ export function siteJsonLd(locale: Locale, t: Dictionary) {
         },
         description: t.meta.description,
         slogan: t.meta.tagline,
+        sameAs: Object.values(SOCIAL_PROFILES),
       },
       {
         "@type": "WebSite",
