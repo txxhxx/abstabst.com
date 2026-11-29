@@ -85,6 +85,12 @@ export function pageMetadata({
 /** Serialize JSON-LD for a `<script type="application/ld+json">`, escaping `<` against XSS. */
 export const jsonLdString = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 
+/**
+ * Other names people search for the studio by. "ABSTR" is the target brand query; the domain
+ * word and the Korean reading cover clients who type what they heard or saw on a card.
+ */
+export const BRAND_ALIASES = ["ABSTR", "abstabst", "앱스트랙트"];
+
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
@@ -97,7 +103,7 @@ export function siteJsonLd(locale: Locale, t: Dictionary) {
         "@type": "Organization",
         "@id": ORG_ID,
         name: t.meta.siteName,
-        alternateName: "ABST",
+        alternateName: BRAND_ALIASES,
         url: SITE_URL,
         logo: {
           "@type": "ImageObject",
@@ -112,7 +118,7 @@ export function siteJsonLd(locale: Locale, t: Dictionary) {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
         name: t.meta.siteName,
-        alternateName: "ABST",
+        alternateName: BRAND_ALIASES,
         url: SITE_URL,
         description: t.meta.description,
         inLanguage: locales.map((l) => htmlLang[l]),
