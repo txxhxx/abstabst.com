@@ -152,7 +152,7 @@ export function SiteHeaderClient({
             aria-label={labels.home}
             className="-mr-[0.5em] py-3 text-[32px] font-semibold tracking-[0.5em] text-wordmark max-tab:text-[17px]"
           >
-            ABST
+            ABSTR
           </Link>
 
           <button
