@@ -1,1 +1,1 @@
-ABST — Abstraction for human complexity
+ABSTR — Abstraction for human complexity
