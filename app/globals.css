@@ -109,3 +109,72 @@ body {
 .acc[open] .acc-v {
   display: none;
 }
+
+/* Long-form legal copy (/privacy, /terms). Elements come from components/legal-page.tsx. */
+.legal-prose section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-ink-soft);
+}
+.legal-prose section h2 {
+  color: var(--color-ink);
+}
+.legal-prose h3 {
+  margin-top: 12px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+.legal-prose ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 1.25em;
+  list-style: disc;
+}
+.legal-prose ul li::marker {
+  color: var(--color-subtle);
+}
+.legal-prose a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-strong);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  transition: text-decoration-color 0.15s;
+}
+.legal-prose a:hover {
+  text-decoration-color: var(--color-ink);
+}
+.legal-prose .text-link {
+  text-decoration: none;
+}
+.legal-prose strong {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.legal-facts {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-line);
+}
+.legal-facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px 24px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--color-line);
+}
+.legal-facts dt {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+@media (width >= 761px) {
+  .legal-facts > div {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+}
