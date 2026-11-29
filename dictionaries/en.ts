@@ -6,10 +6,10 @@ export const en = {
   meta: {
     siteName: "Abstract",
     /** Home page <title>, used as-is (no "· Abstract" suffix). */
-    homeTitle: "Abstract — Abstraction for human complexity",
+    homeTitle: "ABSTR — Abstract, a product studio for software and objects",
     tagline: "Abstraction for human complexity",
     description:
-      "Abstraction for human complexity. A product studio making software and objects that turn complexity into structures you can live with.",
+      "ABSTR (Abstract) — abstraction for human complexity. A product studio making software and objects that turn complexity into structures you can live with.",
   },
 
   language: {
@@ -43,7 +43,7 @@ export const en = {
     principles: "Principles",
     workWithUs: "Work with us",
     contact: "Contact",
-    rights: "© 2026 Abstract. All rights reserved",
+    rights: "© 2026 Abstract (ABSTR). All rights reserved",
     privacy: "Privacy",
     terms: "Terms",
   },

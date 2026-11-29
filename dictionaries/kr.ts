@@ -4,10 +4,10 @@ import type { Dictionary } from "./en";
 export const kr: Dictionary = {
   meta: {
     siteName: "Abstract",
-    homeTitle: "Abstract — 인간의 복잡함을 위한 추상화",
+    homeTitle: "ABSTR — 소프트웨어와 사물을 만드는 제품 스튜디오 Abstract",
     tagline: "인간의 복잡함을 위한 추상화",
     description:
-      "인간의 복잡함을 위한 추상화. 복잡함을 함께 살아갈 수 있는 구조로 바꾸는 소프트웨어와 사물을 만드는 프로덕트 스튜디오입니다.",
+      "ABSTR(Abstract) — 인간의 복잡함을 위한 추상화. 복잡함을 함께 살아갈 수 있는 구조로 바꾸는 소프트웨어와 사물을 만드는 프로덕트 스튜디오입니다.",
   },
 
   language: {
@@ -40,7 +40,7 @@ export const kr: Dictionary = {
     principles: "원칙",
     workWithUs: "함께 일하기",
     contact: "문의",
-    rights: "© 2026 Abstract. All rights reserved",
+    rights: "© 2026 Abstract (ABSTR). All rights reserved",
     privacy: "개인정보처리방침",
     terms: "이용약관",
   },
