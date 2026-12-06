@@ -23,8 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const eyebrow = "text-[13px] tracking-[0.04em] text-muted";
-const h2 = "text-[clamp(28px,2.8vw,40px)] leading-[1.12] font-normal tracking-[-0.03em]";
+const h2 = "text-[clamp(28px,2.8vw,40px)] leading-[1.12] font-bold tracking-[-0.02em]";
 
 export default async function CollaboratePage() {
   const { locale, t, href } = await getI18n();
@@ -35,15 +34,14 @@ export default async function CollaboratePage() {
   ];
 
   return (
-    <div className="w-full bg-white text-ink">
+    <div className="w-full bg-paper text-ink">
       <JsonLd data={breadcrumbJsonLd(locale, t, [[t.collaborate.metaTitle, "/collaborate"]])} />
       <SiteHeader current="/collaborate" />
 
       {/* Hero */}
       <section className="bg-stone">
         <div className="page-x flex flex-col items-start gap-6 py-[clamp(72px,10vw,152px)]">
-          <p className={eyebrow}>{c.eyebrow}</p>
-          <h1 className="max-w-[960px] text-[clamp(40px,5.4vw,80px)] leading-[1.02] font-normal tracking-[-0.045em]">
+          <h1 className="max-w-[960px] text-[clamp(40px,5.4vw,80px)] leading-[1.02] font-extrabold tracking-[-0.035em]">
             {c.title}
             <span className="block text-muted">{c.titleMuted}</span>
           </h1>
@@ -65,11 +63,10 @@ export default async function CollaboratePage() {
           {disciplines.map((d) => (
             <div
               key={d.eyebrow}
-              className="flex flex-col gap-8 bg-white px-[clamp(20px,4vw,56px)] py-[clamp(40px,5vw,72px)]"
+              className="flex flex-col gap-8 bg-paper px-[clamp(20px,4vw,56px)] py-[clamp(40px,5vw,72px)]"
             >
               <div className="flex flex-col gap-2">
-                <p className={eyebrow}>{d.eyebrow}</p>
-                <h2 className="text-[clamp(26px,2.4vw,34px)] leading-[1.12] tracking-[-0.03em]">
+                <h2 className="text-[clamp(26px,2.4vw,34px)] leading-[1.12] tracking-[-0.02em]">
                   {d.title}
                 </h2>
               </div>
@@ -113,7 +110,7 @@ export default async function CollaboratePage() {
                   <span className="text-[13px] text-muted">0{i + 1}</span>
                   <span className="text-[13px] text-muted">{s.time}</span>
                 </div>
-                <h3 className="text-[clamp(24px,2vw,28px)] tracking-[-0.03em]">{s.title}</h3>
+                <h3 className="text-[clamp(24px,2vw,28px)] tracking-[-0.02em]">{s.title}</h3>
                 <p className="text-[15px] leading-[1.6] text-pretty text-muted">{s.body}</p>
               </li>
             ))}
@@ -130,10 +127,10 @@ export default async function CollaboratePage() {
           </h2>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
             {c.models.map((m) => (
-              <div key={m.title} className="flex flex-col gap-5 bg-white p-[clamp(24px,2.6vw,40px)]">
+              <div key={m.title} className="flex flex-col gap-5 bg-paper p-[clamp(24px,2.6vw,40px)]">
                 <div className="flex flex-col gap-1">
                   <span className="text-[13px] text-muted">{m.fit}</span>
-                  <h3 className="text-[clamp(30px,2.8vw,40px)] leading-none tracking-[-0.035em]">
+                  <h3 className="text-[clamp(30px,2.8vw,40px)] leading-none tracking-[-0.03em]">
                     {m.title}
                   </h3>
                 </div>
@@ -181,7 +178,7 @@ export default async function CollaboratePage() {
       <section id="brief" className="scroll-mt-16 bg-mist">
         <div className="page-x flex flex-wrap gap-x-16 gap-y-12 py-[clamp(72px,9vw,128px)]">
           <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-4">
-            <h2 className="text-[clamp(36px,4.4vw,64px)] leading-none font-normal tracking-[-0.04em]">
+            <h2 className="text-[clamp(36px,4.4vw,64px)] leading-none font-bold tracking-[-0.03em]">
               {c.briefTitle}
             </h2>
             <p className="max-w-[380px] text-[17px] leading-[1.6] text-pretty text-muted">

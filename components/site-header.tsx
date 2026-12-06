@@ -14,6 +14,7 @@ export async function SiteHeader({ current }: { current?: string }) {
       items={getNavItems(t, locale)}
       labels={{ home, menu, closeMenu, search, account }}
       homeHref={href("/")}
+      accountHref={href("/portal")}
       current={current}
     />
   );

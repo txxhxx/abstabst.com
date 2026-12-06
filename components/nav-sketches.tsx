@@ -2,11 +2,11 @@ import type { ReactNode, SVGProps } from "react";
 
 /**
  * Marker-style sketches for the navigation menus, drawn to match the product
- * illustrations: one thick black line, one hatched blue shape.
+ * illustrations: one thick black line, one hatched red shape.
  */
 
-const INK = "#1d1e21";
-const BLUE = "#3a5bff";
+const INK = "#1a1a1a";
+const RED = "#d7262e";
 
 function Sketch({
   id,
@@ -22,8 +22,8 @@ function Sketch({
           <feDisplacementMap in="SourceGraphic" scale="5" />
         </filter>
         <pattern id={`${id}-hatch`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
-          <rect width="7" height="7" fill={BLUE} />
-          <line x1="0" y1="1.5" x2="7" y2="1.5" stroke="#8fa2ff" strokeWidth="1" strokeOpacity="0.7" />
+          <rect width="7" height="7" fill={RED} />
+          <line x1="0" y1="1.5" x2="7" y2="1.5" stroke="#ec8a8e" strokeWidth="1" strokeOpacity="0.7" />
         </pattern>
       </defs>
       <g

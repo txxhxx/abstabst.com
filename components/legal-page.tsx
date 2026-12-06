@@ -28,14 +28,13 @@ export async function LegalPage({
   }).format(new Date(doc.effectiveDate));
 
   return (
-    <div className="w-full bg-white text-ink">
+    <div className="w-full bg-paper text-ink">
       <JsonLd data={breadcrumbJsonLd(locale, t, [[doc.title, path]])} />
       <SiteHeader current={path} />
 
       <section className="bg-stone">
         <div className="page-x flex flex-col items-start gap-5 py-[clamp(56px,7vw,96px)]">
-          <p className="text-[13px] tracking-[0.04em] text-muted">{l.eyebrow}</p>
-          <h1 className="max-w-[880px] text-[clamp(40px,5.4vw,80px)] leading-[1.02] font-normal tracking-[-0.045em]">
+          <h1 className="max-w-[880px] text-[clamp(40px,5.4vw,80px)] leading-[1.02] font-extrabold tracking-[-0.035em]">
             {doc.title}
           </h1>
           <p className="text-[15px] text-muted">

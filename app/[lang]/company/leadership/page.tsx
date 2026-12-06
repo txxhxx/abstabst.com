@@ -22,7 +22,7 @@ export default async function LeadershipPage() {
   const { locale, t, href } = await getI18n();
   const c = t.leadership;
   return (
-    <div className="w-full bg-white text-ink">
+    <div className="w-full bg-paper text-ink">
       <JsonLd
         data={breadcrumbJsonLd(locale, t, [
           [t.company.metaTitle, "/company"],
@@ -34,8 +34,7 @@ export default async function LeadershipPage() {
       {/* Hero */}
       <section className="bg-stone">
         <div className="page-x flex flex-col items-start gap-5 py-[clamp(56px,7vw,96px)]">
-          <p className="text-[13px] tracking-[0.04em] text-muted">{c.eyebrow}</p>
-          <h1 className="max-w-[880px] text-[clamp(40px,5.4vw,80px)] leading-[1.02] font-normal tracking-[-0.045em]">
+          <h1 className="max-w-[880px] text-[clamp(40px,5.4vw,80px)] leading-[1.02] font-extrabold tracking-[-0.035em]">
             {c.title}
             <span className="block text-muted">{c.titleMuted}</span>
           </h1>
@@ -49,7 +48,7 @@ export default async function LeadershipPage() {
             <div key={i} className="flex flex-col gap-4 border-t border-ink pt-5">
               <div aria-hidden="true" className="aspect-[4/5] w-full bg-stone" />
               <div className="flex flex-col gap-1">
-                <h2 className="text-[clamp(22px,1.8vw,26px)] leading-[1.2] tracking-[-0.02em]">
+                <h2 className="text-[clamp(22px,1.8vw,26px)] leading-[1.2] tracking-[-0.01em]">
                   {l.name}
                 </h2>
                 <p className="text-[13px] text-muted">{l.role}</p>
@@ -71,7 +70,7 @@ export default async function LeadershipPage() {
             href={a.href}
             className="flex items-center justify-between gap-6 py-1 text-ink transition-colors hover:text-muted"
           >
-            <span className="text-[clamp(44px,6vw,88px)] leading-[1.08] font-normal tracking-[-0.045em]">
+            <span className="text-[clamp(44px,6vw,88px)] leading-[1.08] font-extrabold tracking-[-0.035em]">
               {a.label}
             </span>
             <ChevronRightLarge className="flex-none max-tab:size-7" />

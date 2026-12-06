@@ -7,7 +7,7 @@ import type { Dictionary } from "@/dictionaries/en";
 
 const field =
   "w-full border-0 border-b border-ink/40 bg-transparent py-3 text-base text-ink placeholder:text-subtle focus:border-ink focus:outline-none";
-const label = "text-[13px] tracking-[0.04em] text-muted";
+const label = "text-[13px] text-muted";
 
 function Choice({
   name,

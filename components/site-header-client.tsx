@@ -11,6 +11,7 @@ import {
   MenuIcon,
   SearchIcon,
 } from "./icons";
+import { Wordmark } from "./brand";
 import { navSketches } from "./nav-sketches";
 import { productHref, products } from "./products";
 import { isMenu, type NavItem, type NavMenu } from "./site-nav";
@@ -44,11 +45,14 @@ export function SiteHeaderClient({
   items,
   labels,
   homeHref,
+  accountHref,
   current,
 }: {
   items: NavItem[];
   labels: HeaderLabels;
   homeHref: string;
+  /** Client portal sign-in. */
+  accountHref: string;
   current?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -135,7 +139,7 @@ export function SiteHeaderClient({
     <>
       <nav
         ref={navRef}
-        className="sticky top-0 z-[11] bg-white"
+        className="sticky top-0 z-[11] bg-paper"
         onPointerLeave={(e) =>
           e.pointerType === "mouse" && active && hideSoon()
         }
@@ -150,9 +154,9 @@ export function SiteHeaderClient({
           <Link
             href={homeHref}
             aria-label={labels.home}
-            className="-mr-[0.5em] py-3 text-[32px] font-semibold tracking-[0.5em] text-wordmark max-tab:text-[17px]"
+            className="py-4 transition-opacity hover:opacity-80"
           >
-            ABSTR
+            <Wordmark className="w-[96px] max-tab:w-[80px]" />
           </Link>
 
           <button
@@ -231,9 +235,9 @@ export function SiteHeaderClient({
               <button type="button" aria-label={labels.search} className="icon-btn">
                 <SearchIcon />
               </button>
-              <button type="button" aria-label={labels.account} className="icon-btn">
+              <Link href={accountHref} aria-label={labels.account} className="icon-btn">
                 <AccountIcon />
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -245,7 +249,7 @@ export function SiteHeaderClient({
         <div
           aria-hidden="true"
           style={{ height: expanded }}
-          className={`absolute inset-x-0 top-full z-[1] hidden bg-white transition-[height] motion-reduce:transition-none nav:block ${GROW}`}
+          className={`absolute inset-x-0 top-full z-[1] hidden bg-paper transition-[height] motion-reduce:transition-none nav:block ${GROW}`}
         />
 
         {/* Dims the page under the header; hovering or clicking it closes the menu. */}
@@ -259,7 +263,7 @@ export function SiteHeaderClient({
       </nav>
 
       <div
-        className="mob-menu fixed inset-0 z-50 flex h-dvh flex-col overflow-hidden overscroll-contain bg-white nav:hidden"
+        className="mob-menu fixed inset-0 z-50 flex h-dvh flex-col overflow-hidden overscroll-contain bg-paper nav:hidden"
         data-open={open}
         role="dialog"
         aria-modal="true"
@@ -305,13 +309,9 @@ export function SiteHeaderClient({
             <button type="button" aria-label={labels.search} className="icon-btn w-10">
               <SearchIcon size={22} strokeWidth={1.2} />
             </button>
-            <button
-              type="button"
-              aria-label={labels.account}
-              className="icon-btn w-10"
-            >
+            <Link href={accountHref} aria-label={labels.account} className="icon-btn w-10">
               <AccountIcon size={22} strokeWidth={1.2} />
-            </button>
+            </Link>
           </div>
         </div>
       </div>
@@ -379,7 +379,7 @@ function MegaPanel({
                 onPointerEnter={() => setHovered(i)}
                 onFocus={() => setHovered(i)}
                 aria-current={current === l.path ? "page" : undefined}
-                className={`inline-block py-1 text-[clamp(30px,2.6vw,40px)] leading-[1.2] tracking-[-0.035em] transition-colors ${
+                className={`inline-block py-1 text-[clamp(30px,2.6vw,40px)] leading-[1.2] tracking-[-0.03em] transition-colors ${
                   preview === i ? "text-ink" : "text-muted hover:text-ink"
                 }`}
               >
@@ -492,7 +492,7 @@ function MobileAccordion({
                 href={l.href}
                 onClick={onNavigate}
                 aria-current={current === l.path ? "page" : undefined}
-                className="flex min-h-11 items-center text-[22px] tracking-[-0.02em] text-muted-strong transition-colors hover:text-ink"
+                className="flex min-h-11 items-center text-[22px] tracking-[-0.01em] text-muted-strong transition-colors hover:text-ink"
               >
                 {l.label}
               </Link>

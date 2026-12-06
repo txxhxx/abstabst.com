@@ -25,15 +25,14 @@ export default async function ProductsPage() {
   const c = t.productsPage;
   const products = localizeProducts(t);
   return (
-    <div className="w-full bg-white text-ink">
+    <div className="w-full bg-paper text-ink">
       <JsonLd data={breadcrumbJsonLd(locale, t, [[t.productsPage.metaTitle, "/products"]])} />
       <SiteHeader current="/products" />
 
       {/* Hero */}
       <section className="bg-stone">
         <div className="page-x flex flex-col items-start gap-5 py-[clamp(56px,7vw,96px)]">
-          <p className="text-[13px] tracking-[0.04em] text-muted">{c.eyebrow}</p>
-          <h1 className="max-w-[880px] text-[clamp(40px,5.4vw,80px)] leading-[1.02] font-normal tracking-[-0.045em]">
+          <h1 className="max-w-[880px] text-[clamp(40px,5.4vw,80px)] leading-[1.02] font-extrabold tracking-[-0.035em]">
             {c.title}
             <span className="block text-muted">{c.titleMuted}</span>
           </h1>
@@ -54,11 +53,9 @@ export default async function ProductsPage() {
                 i % 2 ? "tab:order-2" : ""
               }`}
             >
-              <p className="text-[13px] tracking-[0.04em] text-muted">
-                0{i + 1} · {p.tag}
-              </p>
-              <h2 className="text-[clamp(32px,3.4vw,48px)] leading-[1.05] font-normal tracking-[-0.04em]">
-                {p.name}
+              <h2 className="text-[clamp(32px,3.4vw,48px)] leading-[1.05] font-bold tracking-[-0.03em]">
+                {p.name}{" "}
+                <span className="text-[15px] font-normal tracking-normal text-muted">{p.tag}</span>
               </h2>
               <p className="max-w-[440px] text-[17px] leading-[1.6] text-pretty text-muted">
                 {p.blurb}
@@ -97,7 +94,7 @@ export default async function ProductsPage() {
             href={a.href}
             className="flex items-center justify-between gap-6 py-1 text-ink transition-colors hover:text-muted"
           >
-            <span className="text-[clamp(44px,6vw,88px)] leading-[1.08] font-normal tracking-[-0.045em]">
+            <span className="text-[clamp(44px,6vw,88px)] leading-[1.08] font-extrabold tracking-[-0.035em]">
               {a.label}
             </span>
             <ChevronRightLarge className="flex-none max-tab:size-7" />

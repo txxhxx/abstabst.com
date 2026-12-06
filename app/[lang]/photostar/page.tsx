@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AnnouncementBar } from "@/components/announcement-bar";
+import { Wordmark } from "@/components/brand";
 import { SiteHeader } from "@/components/site-header";
 import { getI18n } from "@/dictionaries";
 import type { Dictionary } from "@/dictionaries/en";
@@ -21,7 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const eyebrow = "text-[13px] tracking-[0.04em] text-muted";
 const bodyMuted = "text-[17px] leading-[1.6] text-muted text-pretty";
 
 export default async function PhotoStarPage() {
@@ -71,7 +71,7 @@ export default async function PhotoStarPage() {
       <SiteHeader current="/photostar" />
 
       {/* Product sub-nav */}
-      <div className="sticky top-[65px] z-10 border-b border-line bg-white/95">
+      <div className="sticky top-[65px] z-10 border-b border-line bg-paper/95">
         <div className="mx-auto flex min-h-[60px] max-w-[1440px] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-[clamp(16px,3vw,40px)] py-1.5">
           <div className="flex flex-wrap items-center gap-x-7">
             <span className="text-[15px] font-medium">PhotoStar</span>
@@ -109,7 +109,7 @@ export default async function PhotoStarPage() {
         </div>
         <div className="page-x pt-10 pb-[clamp(40px,4vw,52px)]">
           <div className="inline-flex max-w-full flex-wrap items-start gap-x-12 gap-y-4 border-t border-ink/40 pt-4">
-            <h1 className="text-[clamp(28px,2.4vw,34px)] leading-[1.1] font-normal tracking-[-0.035em]">
+            <h1 className="text-[clamp(28px,2.4vw,34px)] leading-[1.1] font-bold tracking-[-0.03em]">
               PhotoStar
             </h1>
             <dl className="grid grid-cols-[auto_auto] gap-x-6 text-sm leading-[1.45]">
@@ -131,7 +131,7 @@ export default async function PhotoStarPage() {
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-y-8">
           {facts.map((f) => (
             <div key={f.label} className="flex flex-col gap-2 border-l border-line px-6 py-1">
-              <span className="text-[clamp(28px,2.6vw,36px)] font-light tracking-[-0.025em]">
+              <span className="text-[clamp(28px,2.6vw,36px)] font-bold tracking-[-0.02em]">
                 {f.value}
               </span>
               <span className="text-[13px] text-muted">{f.label}</span>
@@ -150,8 +150,7 @@ export default async function PhotoStarPage() {
             </div>
             <div className="flex flex-wrap gap-x-16 gap-y-4">
               <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-3">
-                <p className={eyebrow}>{c.browse.eyebrow}</p>
-                <h2 className="text-[clamp(32px,3.6vw,52px)] leading-[1.05] font-light tracking-[-0.03em]">
+                <h2 className="text-[clamp(32px,3.6vw,52px)] leading-[1.05] font-bold tracking-[-0.02em]">
                   {c.browse.title}
                 </h2>
               </div>
@@ -168,8 +167,7 @@ export default async function PhotoStarPage() {
                 <OrganizeArt />
               </div>
               <div className="flex flex-col gap-3">
-                <p className={eyebrow}>{c.organize.eyebrow}</p>
-                <h3 className="text-[clamp(28px,2.6vw,38px)] leading-[1.1] font-light tracking-[-0.025em]">
+                <h3 className="text-[clamp(28px,2.6vw,38px)] leading-[1.1] font-bold tracking-[-0.02em]">
                   {c.organize.title}
                 </h3>
                 <p className={`max-w-[480px] ${bodyMuted}`}>
@@ -187,8 +185,7 @@ export default async function PhotoStarPage() {
                 </svg>
               </div>
               <div className="flex flex-col gap-3">
-                <p className={eyebrow}>{c.keep.eyebrow}</p>
-                <h3 className="text-[clamp(28px,2.6vw,38px)] leading-[1.1] font-light tracking-[-0.025em]">
+                <h3 className="text-[clamp(28px,2.6vw,38px)] leading-[1.1] font-bold tracking-[-0.02em]">
                   {c.keep.title}
                 </h3>
                 <p className={`max-w-[480px] ${bodyMuted}`}>
@@ -204,7 +201,7 @@ export default async function PhotoStarPage() {
       <section className="bg-fog">
         <div className="page-x-tight flex flex-wrap items-end justify-between gap-8 py-[clamp(64px,8vw,112px)]">
           <div className="flex flex-col gap-3">
-            <h2 className="text-[clamp(36px,4.4vw,64px)] leading-none font-light tracking-[-0.035em]">
+            <h2 className="text-[clamp(36px,4.4vw,64px)] leading-none font-bold tracking-[-0.03em]">
               {c.ctaTitle}
             </h2>
             <p className="text-[17px] leading-normal text-muted">{c.ctaBody}</p>
@@ -230,7 +227,7 @@ function BrowseArt() {
   const bottom = [20, 90, 230, 300];
   return (
     <svg viewBox="0 0 420 180" className="block h-auto w-[72%]" aria-hidden="true">
-      <g fill="none" stroke="#101114" strokeWidth="0.75">
+      <g fill="none" stroke="#1A1A1A" strokeWidth="0.75">
         {top.map((x) => (
           <rect key={`t${x}`} x={x} y="30" width="60" height="60" />
         ))}
@@ -239,8 +236,8 @@ function BrowseArt() {
         ))}
       </g>
       <rect x="160" y="100" width="60" height="60" className="fill-accent" />
-      <line x1="380" y1="30" x2="380" y2="160" stroke="#101114" strokeWidth="0.75" />
-      <rect x="377" y="44" width="6" height="28" fill="#101114" />
+      <line x1="380" y1="30" x2="380" y2="160" stroke="#1A1A1A" strokeWidth="0.75" />
+      <rect x="377" y="44" width="6" height="28" fill="#1A1A1A" />
     </svg>
   );
 }
@@ -248,7 +245,7 @@ function BrowseArt() {
 function OrganizeArt() {
   return (
     <svg viewBox="0 0 200 150" className="block h-auto w-[66%]" aria-hidden="true">
-      <g fill="none" stroke="#F3F4F5" strokeWidth="0.75">
+      <g fill="none" stroke="#F6F3EA" strokeWidth="0.75">
         <rect x="20" y="25" width="70" height="45" />
         <rect x="110" y="25" width="70" height="45" />
         <rect x="20" y="85" width="70" height="45" />
@@ -289,17 +286,17 @@ function PhotoStarFooter({
     },
   ];
   return (
-    <footer className="bg-ink text-subtle">
+    <footer className="bg-space text-subtle">
       <div className="page-x-tight flex flex-col gap-14 pt-14 pb-8">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(180px,100%),1fr))] gap-8">
           <div className="flex flex-col gap-2">
-            <Link href={href("/")} className="text-base font-medium text-paper">
-              Abstract
+            <Link href={href("/")} aria-label={t.nav.home} className="self-start transition-opacity hover:opacity-80">
+              <Wordmark className="w-[96px]" />
             </Link>
           </div>
           {cols.map((c) => (
             <div key={c.title} className="flex flex-col gap-1">
-              <span className="pb-2 text-[13px] tracking-[0.04em] text-paper">{c.title}</span>
+              <span className="pb-2 text-[13px] text-paper">{c.title}</span>
               {c.links.map((l) => (
                 <Link key={l.label} href={l.href} className={darkFootLink}>
                   {l.label}
@@ -309,7 +306,7 @@ function PhotoStarFooter({
           ))}
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-paper/12 pt-6 text-[13px]">
-          <span>© 2026 Abstract</span>
+          <span>{f.rights}</span>
         </div>
       </div>
     </footer>

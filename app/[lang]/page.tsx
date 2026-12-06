@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnnouncementBar } from "@/components/announcement-bar";
+import { Starfield } from "@/components/brand";
 import {
   ArrowRight,
   ArrowRightLong,
@@ -31,7 +32,7 @@ export default async function Home() {
   ];
 
   return (
-    <div className="w-full bg-white text-ink">
+    <div className="w-full bg-paper text-ink">
       <AnnouncementBar
         message={h.announcement}
         linkLabel={h.announcementLink}
@@ -45,11 +46,11 @@ export default async function Home() {
         className="flex min-h-[800px] flex-col bg-stone text-ink max-tab:min-h-[620px]"
       >
         <div className="page-x flex flex-col items-start gap-6 pt-[clamp(56px,7vw,96px)]">
-          <div className="flex flex-col gap-3.5">
-            <h1 className="text-[clamp(30px,2.8vw,40px)] leading-[1.12] font-normal tracking-[-0.03em] text-muted">
+          <div className="flex flex-col gap-5">
+            <h1 className="max-w-[920px] text-[clamp(40px,5.6vw,80px)] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance">
               {h.title}
             </h1>
-            <p className="text-base leading-normal">{h.lead}</p>
+            <p className="max-w-[560px] text-[17px] leading-[1.55] text-muted text-pretty">{h.lead}</p>
           </div>
           <div className="flex flex-wrap gap-3 pt-3 max-tab:flex-col max-tab:items-start">
             <Link className="btn-outline" href="#products">
@@ -77,10 +78,10 @@ export default async function Home() {
           {products.map((p) => (
             <div
               key={p.name}
-              className="flex aspect-square flex-col gap-5 bg-white px-[clamp(20px,2.4vw,36px)] py-[clamp(32px,3vw,48px)]"
+              className="flex aspect-square flex-col gap-5 bg-paper px-[clamp(20px,2.4vw,36px)] py-[clamp(32px,3vw,48px)]"
             >
               <div className="flex flex-col items-start gap-1.5">
-                <h2 className="text-[clamp(24px,2vw,28px)] font-normal tracking-[-0.03em]">
+                <h2 className="text-[clamp(24px,2vw,28px)] font-bold tracking-[-0.02em]">
                   {p.name}{" "}
                   <span className="text-[13px] tracking-normal text-muted">{p.tag}</span>
                 </h2>
@@ -111,7 +112,7 @@ export default async function Home() {
             href={a.href}
             className="flex items-center justify-between gap-6 py-1 text-ink transition-colors hover:text-muted"
           >
-            <span className="text-[clamp(48px,7vw,104px)] leading-[1.08] font-normal tracking-[-0.045em]">
+            <span className="text-[clamp(48px,7vw,104px)] leading-[1.08] font-extrabold tracking-[-0.035em]">
               {a.label}
             </span>
             <ChevronRightLarge className="flex-none max-tab:size-7" />
@@ -119,11 +120,11 @@ export default async function Home() {
         ))}
       </section>
 
-      {/* Why abstraction matters */}
+      {/* Why simple is hard */}
       <section id="why" className="flex min-h-[680px] items-center bg-stone-deep max-tab:min-h-0">
         <div className="page-x flex flex-wrap items-center gap-x-16 gap-y-12 py-[clamp(64px,8vw,112px)]">
           <div className="flex max-w-[460px] min-w-0 flex-[1_1_360px] flex-col items-start gap-4">
-            <h2 className="text-[clamp(26px,2.4vw,32px)] leading-[1.15] font-normal tracking-[-0.03em]">
+            <h2 className="text-[clamp(26px,2.4vw,32px)] leading-[1.15] font-bold tracking-[-0.02em]">
               <span className="block">{h.whyTitle}</span>
               <span className="block text-muted-strong">{h.whySubtitle}</span>
             </h2>
@@ -140,28 +141,28 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Giant word */}
-      <section
-        id="about"
-        className="page-x flex flex-wrap items-center gap-x-12 gap-y-8 pt-[clamp(64px,8vw,104px)]"
-      >
-        <div className="flex items-center gap-[clamp(12px,2vw,28px)]">
-          <ArrowUpRight className="h-auto w-[clamp(36px,4vw,56px)] flex-none max-tab:hidden" />
-          <span className="text-[clamp(88px,13vw,196px)] leading-[0.9] font-normal tracking-[-0.06em] max-tab:text-[clamp(72px,22vw,120px)]">
-            {h.giantWord}
-          </span>
-        </div>
-        <div className="flex max-w-[560px] min-w-0 flex-[1_1_360px] flex-col items-start gap-2.5">
-          <p className="text-[15px] font-medium">{h.aboutTitle}</p>
-          <p className="text-[15px] leading-[1.55]">{h.aboutBody}</p>
-          <Link className="text-link" href={href("/company")}>
-            {h.aboutLink} <ArrowRight size={12} strokeWidth={1.5} />
-          </Link>
+      {/* Space: the brand's starfield, with the one word it stands for */}
+      <section id="about" className="relative overflow-hidden bg-space text-star">
+        <Starfield />
+        <div className="page-x relative flex flex-wrap items-center gap-x-12 gap-y-8 py-[clamp(80px,10vw,144px)]">
+          <div className="flex items-center gap-[clamp(12px,2vw,28px)]">
+            <ArrowUpRight className="h-auto w-[clamp(36px,4vw,56px)] flex-none max-tab:hidden" />
+            <span className="text-[clamp(88px,13vw,196px)] leading-[0.9] font-extrabold tracking-[-0.04em] max-tab:text-[clamp(72px,22vw,120px)]">
+              {h.giantWord}
+            </span>
+          </div>
+          <div className="flex max-w-[560px] min-w-0 flex-[1_1_360px] flex-col items-start gap-2.5">
+            <p className="text-[15px] font-bold">{h.aboutTitle}</p>
+            <p className="text-[15px] leading-[1.55] text-star/75">{h.aboutBody}</p>
+            <Link className="text-link text-star hover:text-star/70" href={href("/company")}>
+              {h.aboutLink} <ArrowRight size={12} strokeWidth={1.5} />
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Underlined link row */}
-      <section className="page-x pt-[clamp(40px,5vw,64px)] pb-[clamp(56px,7vw,96px)]">
+      <section className="page-x pt-[clamp(56px,7vw,96px)] pb-[clamp(56px,7vw,96px)]">
         <div className="pb-6 tab:hidden">
           <ArrowUpRight width={40} height={40} className="block" />
         </div>
@@ -172,7 +173,7 @@ export default async function Home() {
               href="#products"
               className="flex items-center justify-between gap-4 border-b border-ink py-4 text-ink transition-colors hover:border-muted hover:text-muted"
             >
-              <span className="text-[clamp(22px,1.8vw,26px)] tracking-[-0.02em]">{label}</span>
+              <span className="text-[clamp(22px,1.8vw,26px)] tracking-[-0.01em]">{label}</span>
               <ArrowRightLong />
             </Link>
           ))}
@@ -187,21 +188,21 @@ export default async function Home() {
 function WhyDiagram() {
   return (
     <svg viewBox="0 0 640 300" className="block h-auto w-full" aria-hidden="true">
-      <g fill="none" stroke="#101114" strokeWidth="0.7" strokeOpacity="0.7" transform="translate(110 150)">
+      <g fill="none" stroke="#1A1A1A" strokeWidth="0.7" strokeOpacity="0.7" transform="translate(110 150)">
         {[0, 20, 40, 60, 80, 100, 120, 140, 160].map((deg) => (
           <ellipse key={deg} rx="90" ry="26" transform={`rotate(${deg})`} />
         ))}
       </g>
       <defs>
         <pattern id="why-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect x="10" y="10" width="4" height="4" fill="#101114" />
+          <rect x="10" y="10" width="4" height="4" fill="#1A1A1A" />
         </pattern>
       </defs>
       <rect x="250" y="78" width="144" height="144" fill="url(#why-dots)" />
-      <line x1="210" y1="150" x2="238" y2="150" stroke="#101114" strokeWidth="0.75" />
-      <line x1="406" y1="150" x2="474" y2="150" stroke="#101114" strokeWidth="0.75" />
+      <line x1="210" y1="150" x2="238" y2="150" stroke="#1A1A1A" strokeWidth="0.75" />
+      <line x1="406" y1="150" x2="474" y2="150" stroke="#1A1A1A" strokeWidth="0.75" />
       <rect x="490" y="104" width="92" height="92" className="fill-accent" />
-      <line x1="0" y1="270" x2="640" y2="270" stroke="#101114" strokeOpacity="0.3" strokeWidth="0.75" />
+      <line x1="0" y1="270" x2="640" y2="270" stroke="#1A1A1A" strokeOpacity="0.3" strokeWidth="0.75" />
     </svg>
   );
 }

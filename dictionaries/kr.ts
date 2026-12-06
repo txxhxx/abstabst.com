@@ -3,11 +3,11 @@ import type { Dictionary } from "./en";
 /** Korean copy, served under /kr. Product names stay in English. */
 export const kr: Dictionary = {
   meta: {
-    siteName: "Abstract",
-    homeTitle: "ABSTR — 소프트웨어와 사물을 만드는 제품 스튜디오 Abstract",
-    tagline: "인간의 복잡함을 위한 추상화",
+    siteName: "ABX Studio",
+    homeTitle: "ABX Studio — 복잡한 문제를 단순한 소프트웨어로 푸는 디자인 · 개발 스튜디오",
+    tagline: "Simple Software for Complex Problems",
     description:
-      "ABSTR(Abstract) — 인간의 복잡함을 위한 추상화. 복잡함을 함께 살아갈 수 있는 구조로 바꾸는 소프트웨어와 사물을 만드는 프로덕트 스튜디오입니다.",
+      "ABX Studio(ABX)는 복잡한 문제를 단순한 소프트웨어로 푸는 디자인 · 개발 스튜디오입니다. 우리만의 제품을 만들고, 파트너와 함께 만들기도 합니다.",
   },
 
   language: {
@@ -16,7 +16,7 @@ export const kr: Dictionary = {
   },
 
   nav: {
-    home: "Abstract 홈",
+    home: "ABX Studio 홈",
     products: "제품",
     allProducts: "전체 제품",
     company: "회사",
@@ -26,11 +26,11 @@ export const kr: Dictionary = {
     menu: "메뉴",
     closeMenu: "메뉴 닫기",
     search: "검색",
-    account: "계정",
+    account: "클라이언트 포털",
   },
 
   footer: {
-    subscribeTitle: "Abstract의 새 소식을 가장 먼저 받아보세요",
+    subscribeTitle: "ABX의 새 소식을 가장 먼저 받아보세요",
     subscribe: "구독하기",
     products: "제품",
     company: "회사",
@@ -40,7 +40,7 @@ export const kr: Dictionary = {
     principles: "원칙",
     workWithUs: "함께 일하기",
     contact: "문의",
-    rights: "© 2026 Abstract (ABSTR). All rights reserved",
+    rights: "© 2026 ABX Studio. All rights reserved",
     privacy: "개인정보처리방침",
     terms: "이용약관",
   },
@@ -61,62 +61,62 @@ export const kr: Dictionary = {
     ourProducts: "우리의 제품",
     workWithUs: "함께 일하기",
     treeAlt:
-      "나무 한 그루를 다섯 단계로 그린 연필 스케치. 단계마다 하나씩 덜어내다가 마침내 한 줄 위의 파란 원으로 정리된다",
+      "나무 한 그루를 다섯 단계로 그린 연필 스케치. 단계마다 하나씩 덜어내다가 마침내 한 줄 위의 빨간 원으로 정리된다",
   },
 
   products: {
     photostar: {
       tag: "디지털 자산",
       blurb: "사진과 파일을 하나의 명료한 라이브러리로.",
-      alt: "연필 스케치: 파란 별을 담은 사각 프레임",
+      alt: "연필 스케치: 빨간 별을 담은 사각 프레임",
     },
     instance: {
       tag: "물리적 자산",
       blurb: "물건의 이름은 지금, 정확한 제품 연결은 나중에.",
-      alt: "연필 스케치: 파란 사각형으로 끝나는 꺾인 선 하나, 가장 단순한 형태의 램프",
+      alt: "연필 스케치: 빨간 사각형으로 끝나는 꺾인 선 하나, 가장 단순한 형태의 램프",
     },
     folio: {
       tag: "지식 자산 · 콘셉트",
       blurb: "노트, 하이라이트, 출처를 하나의 지식 체계로.",
-      alt: "연필 스케치: 두 줄의 글 위에 놓인 파란 하이라이트",
+      alt: "연필 스케치: 두 줄의 글 위에 놓인 빨간 하이라이트",
     },
     ledger: {
       tag: "금융 자산 · 콘셉트",
       blurb: "계좌와 청구서를 가진 것과 갚을 것으로 단순하게.",
-      alt: "연필 스케치: 파란 점으로 끝나는 상승하는 선 하나",
+      alt: "연필 스케치: 빨간 점으로 끝나는 상승하는 선 하나",
     },
   },
 
   home: {
-    announcement: "PhotoStar를 만나보세요 — Abstract가 만든 Android 사진 관리 앱.",
+    announcement: "PhotoStar를 만나보세요 — ABX가 만든 Android 사진 관리 앱.",
     announcementLink: "자세히 보기",
-    title: "인간의 복잡함을 위한 추상화",
-    lead: "복잡함을 함께 살아갈 수 있는 구조로 바꾸는 소프트웨어와 사물을 만드는 프로덕트 스튜디오입니다.",
+    title: "복잡한 문제를 위한 단순한 소프트웨어",
+    lead: "ABX는 디자인 · 개발 스튜디오입니다. 복잡한 문제를 함께 살기 편한 단순한 소프트웨어와 사물로 바꿉니다.",
     ourProducts: "제품 보기",
     ourPrinciple: "우리의 원칙",
     heroAlt:
-      "나무 한 그루를 다섯 단계로 그린 연필 스케치. 단계마다 하나씩 덜어낸다: 잎은 윤곽선이 되고, 그림자와 잔가지가 사라지고, 윤곽선은 원이 되며, 마침내 원은 한 줄 위의 파란 원판으로 닫힌다",
+      "나무 한 그루를 다섯 단계로 그린 연필 스케치. 단계마다 하나씩 덜어낸다: 잎은 윤곽선이 되고, 그림자와 잔가지가 사라지고, 윤곽선은 원이 되며, 마침내 원은 한 줄 위의 빨간 원판으로 닫힌다",
     actions: {
       getPhotoStar: "PhotoStar 받기",
       allProducts: "전체 제품",
       workWithUs: "함께 일하기",
     },
-    whyTitle: "추상화가 중요한 이유",
+    whyTitle: "단순함이 어려운 이유",
     whySubtitle: "문제는 복잡함이 아닙니다. 구조가 없다는 것입니다.",
     whyBody:
-      "추상화는 사람이 세상을 이해하는 방식입니다 — 소음을 걷어내고 중요한 것만 남기는 것. Abstract는 이 원칙을 사람들이 매일 함께하는 앱과 사물에 담습니다.",
+      "단순함은 일을 덜 한 결과가 아니라, 일을 끝까지 한 결과입니다. 중요한 것만 남을 때까지 소음을 걷어내고, 남은 것을 정성껏 만듭니다. 사람들이 매일 함께하는 앱과 사물을 그렇게 만듭니다.",
     giantWord: "명료함",
-    aboutTitle: "인간의 복잡함을 위한 추상화",
+    aboutTitle: "Simple Software for Complex Problems",
     aboutBody:
-      "인류의 진보는 언제나 추상화에 기대어 왔습니다 — 복잡한 문제를 단순하고 쓸모 있는 구조로 바꾸는 일. Abstract는 이 원칙을 소프트웨어와 물리적 제품 모두에 적용합니다. 우리 자신의 제품에도, 파트너와 함께 만드는 제품에도.",
-    aboutLink: "Abstract 소개",
+      "모든 제품은 너무 많은 것에서 시작합니다. ABX는 파일, 물건, 지식, 돈, 그리고 파트너의 비즈니스까지 — 복잡한 문제를 단순하고 쓸모 있는 구조로 바꿉니다. 우리 자신의 제품에도, 파트너와 함께 만드는 제품에도.",
+    aboutLink: "ABX 소개",
     pillars: ["소유", "지식", "결정"],
   },
 
   productsPage: {
     metaTitle: "제품",
     metaDescription:
-      "사람들이 소유하고, 간직하고, 아는 것을 위한 Abstract의 소프트웨어: PhotoStar, Instance, Folio, Ledger.",
+      "사람들이 소유하고, 간직하고, 아는 것을 위한 ABX의 소프트웨어: PhotoStar, Instance, Folio, Ledger.",
     eyebrow: "제품",
     title: "네 가지 자산.",
     titleMuted: "하나의 관리 방식.",
@@ -126,11 +126,11 @@ export const kr: Dictionary = {
   company: {
     metaTitle: "아이덴티티",
     metaDescription:
-      "Abstract는 프로덕트 스튜디오입니다. 우리만의 소프트웨어와 사물을 만들고, 파트너와 함께 만들기도 합니다 — 언제나 같은 원칙으로: 중요하지 않은 것을 덜어낸다.",
-    eyebrow: "Abstract 소개",
+      "ABX Studio는 디자인 · 개발 스튜디오입니다. 복잡한 문제를 위한 단순한 소프트웨어를 우리만의 제품으로, 또 파트너와 함께 만듭니다 — 언제나 같은 원칙으로: 중요하지 않은 것을 덜어낸다.",
+    eyebrow: "ABX 소개",
     title: "덜어내는 방식으로",
     titleMuted: "더 단순하게 만듭니다.",
-    lead: "Abstract는 프로덕트 스튜디오입니다. 우리는 소프트웨어와 물리적 사물을 디자인하고 만듭니다 — 우리 자신의 것도, 파트너와 함께하는 것도 — 하나의 원칙으로: 중요한 것을 찾고, 나머지는 덜어낸다.",
+    lead: "ABX Studio는 디자인 · 개발 스튜디오입니다. 우리는 소프트웨어와 물리적 사물을 디자인하고 만듭니다 — 우리 자신의 것도, 파트너와 함께하는 것도 — 하나의 원칙으로: 중요한 것을 찾고, 나머지는 덜어낸다.",
     stages: [
       { label: "관찰", note: "있는 그대로를 모두 본다." },
       { label: "윤곽", note: "디테일 아래의 형태를 찾는다." },
@@ -138,9 +138,9 @@ export const kr: Dictionary = {
       { label: "형태", note: "하나의 명료한 아이디어로 닫는다." },
       { label: "완결", note: "하나의 점, 하나의 선. 끝." },
     ],
-    nameDefinition: "ab·stract — 떼어 내다, 끌어내다",
+    nameDefinition: "ABX — Simple Software for Complex Problems",
     nameBody:
-      "추상화는 사람이 언제나 복잡함을 다뤄 온 방식입니다. 땅 대신 지도를, 사물 대신 단어를, 나무 더미 대신 의자를. 추상은 모호함이 아닙니다. 잘 해낸 추상은 아이디어의 가장 정확한 형태입니다. 그것이 우리가 하는 일입니다.",
+      "넓게 세운 세 글자, 그리고 그 주변의 여백. 우리 이름이 짧은 데는 이유가 있습니다 — 일에 담는 절제를 이름에도 담았습니다. 복잡한 문제에 복잡한 답이 필요한 경우는 드뭅니다. 필요한 건 그 아래 놓인 하나의 명확한 구조입니다. 그것을 찾아내고 제대로 만드는 것, 그것이 우리가 하는 일입니다.",
     principlesTitle: "우리가 믿는 것",
     principlesSubtitle: "우리가 만드는 모든 것의 바탕이 되는 여섯 가지 원칙.",
     principles: [
@@ -192,7 +192,7 @@ export const kr: Dictionary = {
   leadership: {
     metaTitle: "리더십",
     metaDescription:
-      "PhotoStar, Instance, Folio, Ledger를 만드는 프로덕트 스튜디오 Abstract를 이끄는 작은 팀을 소개합니다.",
+      "PhotoStar, Instance, Folio, Ledger를 만드는 디자인 · 개발 스튜디오 ABX Studio를 이끄는 작은 팀을 소개합니다.",
     eyebrow: "회사 · 리더십",
     title: "작은 팀,",
     titleMuted: "모든 결정에 책임지는.",
@@ -206,7 +206,7 @@ export const kr: Dictionary = {
 
   photostar: {
     metaDescription:
-      "PhotoStar는 Abstract가 만든 Android 사진·파일 관리 앱입니다. 깔끔한 타임라인으로 둘러보고, 손쉽게 앨범을 정리하고, 중요한 것만 간직하세요.",
+      "PhotoStar는 ABX가 만든 Android 사진·파일 관리 앱입니다. 깔끔한 타임라인으로 둘러보고, 손쉽게 앨범을 정리하고, 중요한 것만 간직하세요.",
     announcement: "PhotoStar가 Android로 찾아옵니다. [출시일]",
     announcementLink: "출시 알림 받기",
     subLinks: { overview: "개요", details: "정보", features: "기능" },
@@ -247,8 +247,8 @@ export const kr: Dictionary = {
   collaborate: {
     metaTitle: "함께 일하기",
     metaDescription:
-      "Abstract는 창업가, 기업, 메이커와 함께 소프트웨어와 물리적 제품을 만듭니다 — 첫 아이디어부터 출시, 그 이후까지.",
-    eyebrow: "Abstract와 함께 일하기",
+      "ABX는 창업가, 기업, 메이커와 함께 소프트웨어와 물리적 제품을 만듭니다 — 첫 아이디어부터 출시, 그 이후까지.",
+    eyebrow: "ABX와 함께 일하기",
     title: "복잡한 것을 가져오세요.",
     titleMuted: "그 안의 단순함을 찾아내겠습니다.",
     lead: "우리는 창업가, 기업, 메이커와 함께 소프트웨어와 물리적 제품을 만듭니다 — 우리 자신의 제품을 만드는 것과 같은 방식으로. 작은 시니어 팀, 하나의 프로세스, 첫 아이디어부터 출시까지.",
@@ -407,5 +407,74 @@ export const kr: Dictionary = {
       budget: "예산",
       timeline: "일정",
     },
+  },
+  portal: {
+    metaTitle: "클라이언트 포털",
+    metaDescription: "프로젝트 코드명으로 로그인해 ABX와 진행 중인 프로젝트를 단계별로 확인하세요.",
+    eyebrow: "클라이언트 포털",
+    title: "프로젝트 진행 상황을 단계별로 확인하세요",
+    lead: "전달받은 프로젝트 코드명과 비밀번호로 로그인하세요. 작업이 진행되는 대로 단계, 파일, 업데이트가 이곳에 올라옵니다.",
+    codename: "프로젝트 코드명",
+    codenamePlaceholder: "예: AURORA",
+    password: "비밀번호",
+    submit: "대시보드 열기",
+    submitting: "로그인 중…",
+    errors: {
+      codename: "프로젝트 코드명을 입력하세요.",
+      password: "비밀번호를 입력하세요.",
+      invalid: "코드명과 비밀번호가 일치하지 않습니다. 전달받은 메일을 확인해 주세요.",
+      limited: "시도 횟수가 너무 많습니다. 15분 후 다시 시도해 주세요.",
+      server: "지금은 로그인할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+    },
+    help: "비밀번호를 잊으셨나요? 문의:",
+    backToSite: "abstabst.com으로 돌아가기",
+    signOut: "로그아웃",
+    live: "실시간",
+    updated: "업데이트",
+    justNow: "방금 전",
+    secondsAgo: "{n}초 전",
+    minutesAgo: "{n}분 전",
+    refresh: "지금 새로고침",
+    overall: "전체 진행률",
+    currentStage: "현재 단계",
+    started: "시작일",
+    launch: "출시 예정",
+    daysLeft: "출시까지",
+    pm: "프로젝트 리드",
+    stagesTitle: "프로젝트 단계",
+    stagesHint: "단계를 선택하면 체크리스트와 파일을 볼 수 있습니다.",
+    stages: {
+      consult: "상담",
+      quote: "견적",
+      contract: "계약",
+      design: "디자인 컨설팅",
+      develop: "개발",
+      qa: "QA",
+      deploy: "배포",
+      marketing: "마케팅 컨설팅",
+      maintain: "유지보수",
+    },
+    status: { done: "완료", active: "진행 중", upcoming: "예정" },
+    owner: "담당",
+    period: "기간",
+    checklist: "체크리스트",
+    files: "파일",
+    noFiles: "단계가 시작되면 파일이 이곳에 올라옵니다.",
+    tracks: "작업 트랙",
+    activityTitle: "최근 업데이트",
+    kinds: { update: "업데이트", file: "파일", approval: "승인", meeting: "미팅" },
+    noRequests: "지금은 확인하실 항목이 없습니다.",
+    noMeeting: "예정된 미팅이 없습니다.",
+    noActivity: "작업이 진행되면 업데이트가 이곳에 올라옵니다.",
+    requestsTitle: "고객 확인 필요",
+    due: "기한",
+    meetingTitle: "다음 미팅",
+    trendTitle: "주간 진행률",
+    paymentsTitle: "대금 지급",
+    paymentStatus: { paid: "완료", due: "청구", scheduled: "예정" },
+    maintenanceTitle: "출시 이후",
+    warranty: "무상 하자보수",
+    months: "{n}개월",
+    monthly: "월 유지보수",
   },
 };

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_KR } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { getI18n } from "@/dictionaries";
 import { JsonLd } from "@/components/json-ld";
@@ -7,18 +7,28 @@ import { htmlLang, locales } from "@/lib/i18n";
 import { SITE_URL, pageMetadata, siteJsonLd } from "@/lib/seo";
 import "../globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+// ABX BI typefaces (SIL OFL). Archivo is variable on weight and width; the wordmark itself is
+// an outlined SVG, so the type only carries copy.
+const archivo = localFont({
+  variable: "--font-archivo",
+  src: "../fonts/Archivo-Variable-Latin.woff2",
+  weight: "100 900",
+  display: "swap",
 });
 
-// Hangul fallback behind Inter. Not preloaded: browsers fetch its unicode-range slices only
-// when a page actually shows Korean.
-const notoKr = Noto_Sans_KR({
-  variable: "--font-noto-kr",
-  weight: ["300", "400", "500", "600"],
+// Hangul behind Archivo. Limited to Hangul code points and not preloaded, so English pages
+// never download it.
+const pretendard = localFont({
+  variable: "--font-pretendard",
+  src: [
+    { path: "../fonts/Pretendard-Regular.woff2", weight: "400" },
+    { path: "../fonts/Pretendard-Bold.woff2", weight: "700" },
+  ],
   preload: false,
+  display: "swap",
+  declarations: [
+    { prop: "unicode-range", value: "U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF" },
+  ],
 });
 
 export async function generateStaticParams() {
@@ -69,7 +79,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f6f3ea",
   colorScheme: "light",
 };
 
@@ -78,7 +88,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html
       lang={htmlLang[locale]}
-      className={`${inter.variable} ${notoKr.variable} h-full antialiased`}
+      className={`${archivo.variable} ${pretendard.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <JsonLd data={siteJsonLd(locale, t)} />

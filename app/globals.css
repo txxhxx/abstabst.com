@@ -1,23 +1,31 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), var(--font-noto-kr, system-ui), system-ui, sans-serif;
+  /* ABX BI type: Archivo for Latin, Pretendard for Hangul (loaded only for Hangul glyphs). */
+  --font-sans: var(--font-archivo), var(--font-pretendard, system-ui), system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-pretendard, system-ui), system-ui, sans-serif;
 
-  /* Abstract palette */
-  --color-ink: #101114;
-  --color-ink-soft: #2a2d33;
-  --color-muted: #5a5f68;
-  --color-muted-strong: #4e535b;
-  --color-subtle: #a3a8b1;
-  --color-line: #d3d5d9;
-  --color-line-strong: #c9ccd1;
-  --color-paper: #f3f4f5;
-  --color-mist: #f0f1f3;
-  --color-fog: #e6e8eb;
-  --color-stone: #dde0e4;
-  --color-stone-deep: #d9dce0;
-  --color-accent: #3a5bff;
-  --color-wordmark: #3a5bff;
+  /* ABX BI palette. Brand tokens first; the rest are warm neutrals derived from paper/ink. */
+  --color-abx-red: #d7262e; /* logo and small points only — never large fills or body text */
+  --color-space: #0b0b0d; /* space symbol and dark "space" sections */
+  --color-star: #ffffff;
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #2e2d2a;
+  --color-muted: #555555;
+  --color-muted-strong: #48463f;
+  --color-subtle: #a39f94;
+  --color-line: #dbd6c9;
+  --color-line-strong: #cdc7b7;
+  --color-paper: #f6f3ea;
+  --color-mist: #efebe0;
+  --color-fog: #e9e4d6;
+  --color-stone: #ece7da;
+  --color-stone-deep: #e4dece;
+  --color-accent: #d7262e;
+  --color-wordmark: #d7262e;
+
+  /* ABX uses square edges; the circle is reserved for the space symbol. */
+  --radius-sm: 4px;
 
   /* Layout breakpoints from the design: nav collapses ≤960px, mobile ≤760px */
   --breakpoint-nav: 961px;
@@ -25,9 +33,14 @@
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
 /* Korean: break lines between words, not inside them. */
