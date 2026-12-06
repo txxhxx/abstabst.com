@@ -1,7 +1,5 @@
 import { NextResponse, userAgent, type NextRequest } from "next/server";
-import { isLocale } from "@/lib/i18n";
 import {
-  LOCALE_CHOICE_COOKIE,
   LOCALE_HINT_COOKIE,
   NO_MATCH,
   matchLocale,
@@ -39,13 +37,10 @@ export function proxy(request: NextRequest) {
 
 /**
  * Record the locale matched from `Accept-Language` for the suggestion banner. Skipped for
- * crawlers (they get no hint, so no banner) and once the visitor has chosen a locale.
+ * crawlers: they get no hint, so no banner.
  */
 function setLocaleHint(request: NextRequest, response: NextResponse) {
   if (userAgent(request).isBot) return;
-  const choice = request.cookies.get(LOCALE_CHOICE_COOKIE)?.value;
-  if (choice && isLocale(choice)) return;
-
   const hint =
     matchLocale(parseAcceptLanguage(request.headers.get("accept-language"))) ?? NO_MATCH;
   if (request.cookies.get(LOCALE_HINT_COOKIE)?.value === hint) return;

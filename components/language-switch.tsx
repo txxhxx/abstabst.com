@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { htmlLang, localePath, stripLocale, type Locale } from "@/lib/i18n";
 import { GlobeIcon } from "./icons";
-import { saveLocaleChoice } from "./language-suggestion";
 
 export type LanguageOption = { locale: Locale; name: string };
 
@@ -40,7 +39,6 @@ export function LanguageSwitch({
               href={localePath(o.locale, path)}
               hrefLang={htmlLang[o.locale]}
               lang={htmlLang[o.locale]}
-              onClick={() => saveLocaleChoice(o.locale)}
               className={linkClassName}
             >
               {o.name}

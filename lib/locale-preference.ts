@@ -3,16 +3,9 @@ import { htmlLang, locales, type Locale } from "@/lib/i18n";
 /**
  * Language suggestion ("View this page in Korean?"). Never redirects: `proxy.ts` detects the
  * visitor's preferred language and the banner (`components/language-suggestion.tsx`) offers
- * the matching version of the page. Safe to import from Client Components.
+ * the matching version of the page. Nothing about the visitor's response is stored, so the
+ * suggestion returns on every visit. Safe to import from Client Components.
  */
-
-/**
- * The visitor's own choice of locale, saved when they follow or dismiss the suggestion or use
- * the language switch. Once set, it outranks detection and the suggestion is never shown again.
- */
-export const LOCALE_CHOICE_COOKIE = "abx-locale";
-/** One year, in seconds. */
-export const LOCALE_CHOICE_MAX_AGE = 60 * 60 * 24 * 365;
 
 /**
  * The locale `proxy.ts` matched from `Accept-Language`, or `none` when the visitor prefers no
