@@ -58,7 +58,7 @@ export function pageMetadata({
     width: 1200,
     height: 630,
     type: "image/png",
-    alt: `${siteName} — ${t.meta.tagline}`,
+    alt: t.meta.ogImageAlt,
   });
 
   return {

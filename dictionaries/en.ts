@@ -8,6 +8,8 @@ export const en = {
     /** Home page <title>, used as-is (no "· ABX Studio" suffix). */
     homeTitle: "ABX Studio — Simple software for complex problems",
     tagline: "Simple Software for Complex Problems",
+    /** Alt text for the OpenGraph / Twitter share image. */
+    ogImageAlt: "ABX Studio — Simple Software for Complex Problems",
     description:
       "ABX Studio (ABX) is a design and development studio making simple software for complex problems — our own products, and with partners.",
   },
