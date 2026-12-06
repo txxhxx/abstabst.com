@@ -26,7 +26,7 @@ type PageSeo = {
   t: Dictionary;
   /** Unprefixed site path, e.g. `/products`. */
   path: string;
-  /** Page title; the root layout's template appends `· Abstract`. Omit for the site default. */
+  /** Page title; the root layout's template appends `· ABX Studio`. Omit for the site default. */
   title?: string;
   /** Use `title` verbatim, without the template (home page). */
   absoluteTitle?: boolean;
@@ -86,10 +86,11 @@ export function pageMetadata({
 export const jsonLdString = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 /**
- * Other names people search for the studio by. "ABSTR" is the target brand query; the domain
- * word and the Korean reading cover clients who type what they heard or saw on a card.
+ * Other names people search for the studio by. "ABX" is the target brand query; the Korean
+ * reading covers clients who type what they heard. The former name (Abstract / ABSTR) and the
+ * domain word stay so existing links, cards and searches still resolve to the same entity.
  */
-export const BRAND_ALIASES = ["ABSTR", "abstabst", "앱스트랙트"];
+export const BRAND_ALIASES = ["ABX", "에이비엑스", "ABX 스튜디오", "Abstract", "ABSTR", "abstabst"];
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;

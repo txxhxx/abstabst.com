@@ -4,12 +4,12 @@
  */
 export const en = {
   meta: {
-    siteName: "Abstract",
-    /** Home page <title>, used as-is (no "· Abstract" suffix). */
-    homeTitle: "ABSTR — Abstract, a product studio for software and objects",
-    tagline: "Abstraction for human complexity",
+    siteName: "ABX Studio",
+    /** Home page <title>, used as-is (no "· ABX Studio" suffix). */
+    homeTitle: "ABX Studio — Simple software for complex problems",
+    tagline: "Simple Software for Complex Problems",
     description:
-      "ABSTR (Abstract) — abstraction for human complexity. A product studio making software and objects that turn complexity into structures you can live with.",
+      "ABX Studio (ABX) is a design and development studio making simple software for complex problems — our own products, and with partners.",
   },
 
   language: {
@@ -19,7 +19,7 @@ export const en = {
   },
 
   nav: {
-    home: "Abstract home",
+    home: "ABX Studio home",
     products: "Products",
     allProducts: "All products",
     company: "Company",
@@ -29,11 +29,11 @@ export const en = {
     menu: "Menu",
     closeMenu: "Close menu",
     search: "Search",
-    account: "Account",
+    account: "Client portal",
   },
 
   footer: {
-    subscribeTitle: "Get the latest from Abstract first",
+    subscribeTitle: "Get the latest from ABX first",
     subscribe: "Subscribe",
     products: "Products",
     company: "Company",
@@ -43,7 +43,7 @@ export const en = {
     principles: "Principles",
     workWithUs: "Work with us",
     contact: "Contact",
-    rights: "© 2026 Abstract (ABSTR). All rights reserved",
+    rights: "© 2026 ABX Studio. All rights reserved",
     privacy: "Privacy",
     terms: "Terms",
   },
@@ -56,62 +56,62 @@ export const en = {
     ourProducts: "Our products",
     workWithUs: "Work with us",
     treeAlt:
-      "Pencil sketch of one tree in five stages, each removing one thing, until it resolves into a blue disc on a single line",
+      "Pencil sketch of one tree in five stages, each removing one thing, until it resolves into a red disc on a single line",
   },
 
   products: {
     photostar: {
       tag: "Digital assets",
       blurb: "Photos and files, gathered into one clear library.",
-      alt: "Pencil sketch: a square frame holding a blue star",
+      alt: "Pencil sketch: a square frame holding a red star",
     },
     instance: {
       tag: "Physical assets",
       blurb: "Name your things now, link the exact product later.",
-      alt: "Pencil sketch: one bent line ending in a blue square, a lamp in its simplest form",
+      alt: "Pencil sketch: one bent line ending in a red square, a lamp in its simplest form",
     },
     folio: {
       tag: "Knowledge assets · Concept",
       blurb: "Notes, highlights and sources, kept as one body of knowledge.",
-      alt: "Pencil sketch: a blue highlight above two lines of text",
+      alt: "Pencil sketch: a red highlight above two lines of text",
     },
     ledger: {
       tag: "Financial assets · Concept",
       blurb: "Accounts and bills, reduced to what you own and owe.",
-      alt: "Pencil sketch: one rising line ending in a blue dot",
+      alt: "Pencil sketch: one rising line ending in a red dot",
     },
   },
 
   home: {
-    announcement: "Meet PhotoStar — photo management for Android, from Abstract.",
+    announcement: "Meet PhotoStar — photo management for Android, from ABX.",
     announcementLink: "Learn more",
-    title: "Abstraction for human complexity",
-    lead: "A product studio making software and objects that turn complexity into structures you can live with.",
+    title: "Simple software for complex problems",
+    lead: "ABX is a design and development studio. We turn complicated problems into software — and objects — that feel simple to live with.",
     ourProducts: "Our products",
     ourPrinciple: "Our principle",
     heroAlt:
-      "Pencil sketch of one tree in five stages, each removing one thing: the leaves become an outline, the shadow and twigs drop away, the outline becomes a circle, and finally the circle closes into a blue disc on a single line",
+      "Pencil sketch of one tree in five stages, each removing one thing: the leaves become an outline, the shadow and twigs drop away, the outline becomes a circle, and finally the circle closes into a red disc on a single line",
     actions: {
       getPhotoStar: "Get PhotoStar",
       allProducts: "All products",
       workWithUs: "Work with us",
     },
-    whyTitle: "Why abstraction matters",
+    whyTitle: "Why simple is hard",
     whySubtitle: "Complexity is not the problem. The lack of structure is.",
     whyBody:
-      "Abstraction is how humans make sense of the world — by removing noise and keeping what matters. Abstract brings that principle to the apps and objects people live with.",
+      "Simple isn’t the absence of work — it’s the result of it. We remove the noise until only what matters is left, then build that, carefully. It’s how we make the apps and objects people live with.",
     giantWord: "Clarity",
-    aboutTitle: "Abstraction for human complexity",
+    aboutTitle: "Simple Software for Complex Problems",
     aboutBody:
-      "Human progress has always depended on abstraction — turning complex problems into simple, usable structures. Abstract applies this principle to software and physical products alike — our own, and those we make with partners.",
-    aboutLink: "About Abstract",
+      "Every product starts as too much. ABX takes complex problems — files, things, knowledge, money, a partner’s business — and reduces them to simple, usable structures. Our own products, and those we make with partners.",
+    aboutLink: "About ABX",
     pillars: ["Possessions", "Knowledge", "Decisions"],
   },
 
   productsPage: {
     metaTitle: "Products",
     metaDescription:
-      "Software from Abstract for the things people own, keep and know: PhotoStar, Instance, Folio and Ledger.",
+      "Software from ABX for the things people own, keep and know: PhotoStar, Instance, Folio and Ledger.",
     eyebrow: "Products",
     title: "Four kinds of assets.",
     titleMuted: "One way of keeping them.",
@@ -121,11 +121,11 @@ export const en = {
   company: {
     metaTitle: "Identity",
     metaDescription:
-      "Abstract is a product studio. We make our own software and objects, and we make them with partners — always by the same principle: remove what doesn’t matter.",
-    eyebrow: "About Abstract",
+      "ABX Studio is a design and development studio. We make simple software for complex problems — our own products, and with partners — always by the same principle: remove what doesn’t matter.",
+    eyebrow: "About ABX",
     title: "We make things simpler",
     titleMuted: "by taking things away.",
-    lead: "Abstract is a product studio. We design and build software and physical objects — our own, and with partners — by one principle: find what matters, remove the rest.",
+    lead: "ABX Studio is a design and development studio. We design and build software and physical objects — our own, and with partners — by one principle: find what matters, remove the rest.",
     stages: [
       { label: "Observe", note: "See everything that’s there." },
       { label: "Outline", note: "Find the shape under the detail." },
@@ -133,9 +133,9 @@ export const en = {
       { label: "Form", note: "Close it into one clear idea." },
       { label: "Resolve", note: "One mark, one line. Done." },
     ],
-    nameDefinition: "ab·stract — to draw away from",
+    nameDefinition: "ABX — Simple Software for Complex Problems",
     nameBody:
-      "Abstraction is how people have always handled complexity: a map instead of the land, a word instead of the thing, a chair instead of a pile of wood. It isn’t vague. Done well, it is the most precise version of an idea. That is the work we do.",
+      "Three letters, set wide, with room around them. Our name is short on purpose — it is the same restraint we bring to the work. Complex problems rarely need complicated answers; they need the one clear structure underneath. Finding it, and building it well, is the work we do.",
     principlesTitle: "What we believe",
     principlesSubtitle: "Six principles behind everything we make.",
     principles: [
@@ -187,7 +187,7 @@ export const en = {
   leadership: {
     metaTitle: "Leadership",
     metaDescription:
-      "Meet the small team that leads Abstract, the product studio behind PhotoStar, Instance, Folio and Ledger.",
+      "Meet the small team that leads ABX Studio, the design and development studio behind PhotoStar, Instance, Folio and Ledger.",
     eyebrow: "Company · Leadership",
     title: "A small team,",
     titleMuted: "accountable for every decision.",
@@ -201,7 +201,7 @@ export const en = {
 
   photostar: {
     metaDescription:
-      "PhotoStar is a photo and file manager for Android from Abstract: browse a clean timeline, organize albums without effort and keep only what matters.",
+      "PhotoStar is a photo and file manager for Android from ABX: browse a clean timeline, organize albums without effort and keep only what matters.",
     announcement: "PhotoStar is coming to Android. [LAUNCH DATE]",
     announcementLink: "Get notified",
     subLinks: { overview: "Overview", details: "Details", features: "Features" },
@@ -242,8 +242,8 @@ export const en = {
   collaborate: {
     metaTitle: "Work with us",
     metaDescription:
-      "Abstract partners with founders, companies and makers on software and physical products — from first idea to shipped, and after.",
-    eyebrow: "Work with Abstract",
+      "ABX partners with founders, companies and makers on software and physical products — from first idea to shipped, and after.",
+    eyebrow: "Work with ABX",
     title: "Bring us something complex.",
     titleMuted: "We’ll find the simple thing inside it.",
     lead: "We partner with founders, companies and makers on software and physical products — the same way we build our own. Small senior team, one process, from first idea to shipped.",
@@ -402,6 +402,75 @@ export const en = {
       budget: "Budget",
       timeline: "Timeline",
     },
+  },
+  portal: {
+    metaTitle: "Client portal",
+    metaDescription: "Sign in with your project codename to follow your project with ABX, stage by stage.",
+    eyebrow: "Client portal",
+    title: "Follow your project, stage by stage",
+    lead: "Sign in with the project codename and password we sent you. Every stage, file and update appears here as we work.",
+    codename: "Project codename",
+    codenamePlaceholder: "e.g. AURORA",
+    password: "Password",
+    submit: "Open dashboard",
+    submitting: "Signing in…",
+    errors: {
+      codename: "Enter your project codename.",
+      password: "Enter your password.",
+      invalid: "That codename and password don't match. Check the email we sent you.",
+      limited: "Too many attempts. Wait 15 minutes, then try again.",
+      server: "We couldn't sign you in just now. Try again in a moment.",
+    },
+    help: "Lost your password? Write to",
+    backToSite: "Back to abstabst.com",
+    signOut: "Sign out",
+    live: "Live",
+    updated: "Updated",
+    justNow: "just now",
+    secondsAgo: "{n}s ago",
+    minutesAgo: "{n} min ago",
+    refresh: "Refresh now",
+    overall: "Overall progress",
+    currentStage: "Current stage",
+    started: "Started",
+    launch: "Launch",
+    daysLeft: "Days to launch",
+    pm: "Project lead",
+    stagesTitle: "Project stages",
+    stagesHint: "Choose a stage to see its checklist and files.",
+    stages: {
+      consult: "Consultation",
+      quote: "Quote",
+      contract: "Contract",
+      design: "Design consulting",
+      develop: "Development",
+      qa: "QA",
+      deploy: "Launch",
+      marketing: "Marketing consulting",
+      maintain: "Maintenance",
+    },
+    status: { done: "Done", active: "In progress", upcoming: "Planned" },
+    owner: "Owner",
+    period: "Period",
+    checklist: "Checklist",
+    files: "Files",
+    noFiles: "Files appear here when this stage starts.",
+    tracks: "Workstreams",
+    activityTitle: "Latest updates",
+    kinds: { update: "Update", file: "File", approval: "Approval", meeting: "Meeting" },
+    noRequests: "Nothing needs your input right now.",
+    noMeeting: "No meeting scheduled.",
+    noActivity: "Updates appear here as work moves.",
+    requestsTitle: "Waiting on you",
+    due: "Due",
+    meetingTitle: "Next meeting",
+    trendTitle: "Progress by week",
+    paymentsTitle: "Payments",
+    paymentStatus: { paid: "Paid", due: "Due", scheduled: "Scheduled" },
+    maintenanceTitle: "After launch",
+    warranty: "Free defect fixes",
+    months: "{n} months",
+    monthly: "Monthly maintenance",
   },
 };
 
