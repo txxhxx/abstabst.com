@@ -7,11 +7,11 @@ const mail = <A href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</A>;
 export const termsEn: LegalDocument = {
   title: "Terms of Use",
   metaDescription:
-    "The terms for using Abstract's apps, PhotoStar and Instance, including subscriptions and in-app purchases.",
+    "The terms for using ABX's apps, PhotoStar and Instance, including subscriptions and in-app purchases.",
   effectiveDate: "2026-11-29",
   intro: (
     <P>
-      These terms apply when you download or use an app made by Abstract — currently{" "}
+      These terms apply when you download or use an app made by ABX — currently{" "}
       <strong>PhotoStar</strong> and <strong>Instance</strong> — on any platform. By using an
       app, you agree to these terms. Please also read our{" "}
       <A href="/privacy">Privacy Policy</A>.
@@ -24,7 +24,7 @@ export const termsEn: LegalDocument = {
       body: (
         <>
           <P>
-            The apps are provided by Abstract (&ldquo;we&rdquo;, &ldquo;us&rdquo;). Sections 1 to
+            The apps are provided by ABX (&ldquo;we&rdquo;, &ldquo;us&rdquo;). Sections 1 to
             10 apply to every app; the sections that follow add points specific to each app.
           </P>
           <P>
@@ -60,7 +60,7 @@ export const termsEn: LegalDocument = {
             <li>use the apps to break the law or infringe the rights of others.</li>
           </UL>
           <P>
-            The apps, their design and the Abstract, PhotoStar and Instance names and marks belong
+            The apps, their design and the ABX, PhotoStar and Instance names and marks belong
             to us. These terms do not give you any rights to them beyond the license above.
           </P>
         </>
