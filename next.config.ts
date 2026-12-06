@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/about", destination: "/company", permanent: true },
       { source: "/kr/about", destination: "/kr/company", permanent: true },
+      // A language-switch bug once linked English pages to /kr/en/...; send any crawled copies home.
+      { source: "/kr/en", destination: "/kr", permanent: true },
+      { source: "/kr/en/:path*", destination: "/kr/:path*", permanent: true },
     ];
   },
   partialPrefetching: true,

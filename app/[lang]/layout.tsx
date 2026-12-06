@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { getI18n } from "@/dictionaries";
 import { JsonLd } from "@/components/json-ld";
+import { LanguageSuggestion } from "@/components/language-suggestion";
+import { suggestionCopy } from "@/dictionaries/languages";
 import { htmlLang, locales } from "@/lib/i18n";
 import { SITE_URL, pageMetadata, siteJsonLd } from "@/lib/seo";
 import "../globals.css";
@@ -92,6 +95,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     >
       <body className="flex min-h-full flex-col">
         <JsonLd data={siteJsonLd(locale, t)} />
+        {/* Reads the pathname; Suspense keeps dynamic routes prerenderable. Renders nothing on the server. */}
+        <Suspense fallback={null}>
+          <LanguageSuggestion current={locale} copy={suggestionCopy} />
+        </Suspense>
         {children}
         <Analytics />
       </body>

@@ -14,6 +14,13 @@ export const kr: Dictionary = {
   language: {
     name: "한국어",
     switchLabel: "언어 변경",
+    suggestion: {
+      label: "언어 제안",
+      message: "한국어로 보시겠어요?",
+      go: "이동",
+      dismiss: "닫기",
+      dismissLabel: "닫기, 현재 언어로 계속 보기",
+    },
   },
 
   nav: {

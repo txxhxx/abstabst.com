@@ -26,10 +26,14 @@ export function localePath(lang: Locale, path: string): string {
   return path === "/" ? `/${lang}` : `/${lang}${path}`;
 }
 
-/** Strip a locale prefix from a browser pathname: `/kr/products` → `/products`. */
+/**
+ * Strip a locale prefix from a pathname: `/kr/products` → `/products`.
+ * Also strips the default locale: during server rendering `usePathname()` returns the path
+ * `proxy.ts` rewrote to (`/en/products`), while the browser shows `/products`. Both must
+ * yield the same site path, or links built from it would read `/kr/en/products`.
+ */
 export function stripLocale(pathname: string): string {
   for (const l of locales) {
-    if (l === defaultLocale) continue;
     if (pathname === `/${l}`) return "/";
     if (pathname.startsWith(`/${l}/`)) return pathname.slice(l.length + 1);
   }
