@@ -18,6 +18,14 @@ export const en = {
     /** Name of this language, in itself. */
     name: "English",
     switchLabel: "Change language",
+    /** Banner offering this language to visitors who prefer it; always shown in this language. */
+    suggestion: {
+      label: "Language suggestion",
+      message: "View this page in English?",
+      go: "Go",
+      dismiss: "Close",
+      dismissLabel: "Close and keep the current language",
+    },
   },
 
   nav: {
