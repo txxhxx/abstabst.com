@@ -6,11 +6,11 @@ const mail = <A href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</A>;
 
 export const termsKr: LegalDocument = {
   title: "이용약관",
-  metaDescription: "Abstract의 앱 PhotoStar와 Instance 이용에 관한 약관. 구독과 인앱 구매 조건을 포함합니다.",
+  metaDescription: "에이비엑스의 앱 PhotoStar와 Instance 이용에 관한 약관. 구독과 인앱 구매 조건을 포함합니다.",
   effectiveDate: "2026-11-29",
   intro: (
     <P>
-      이 약관은 Abstract가 만든 앱(현재 <strong>PhotoStar</strong>와 <strong>Instance</strong>)을
+      이 약관은 에이비엑스가 만든 앱(현재 <strong>PhotoStar</strong>와 <strong>Instance</strong>)을
       어떤 플랫폼에서든 내려받거나 이용할 때 적용됩니다. 앱을 이용하면 이 약관에 동의한 것으로
       봅니다. <A href="/kr/privacy">개인정보 처리방침</A>도 함께 읽어 주세요.
     </P>
@@ -22,7 +22,7 @@ export const termsKr: LegalDocument = {
       body: (
         <>
           <P>
-            앱은 Abstract(이하 &lsquo;회사&rsquo;)가 제공합니다. 제1조부터 제10조까지는 모든 앱에
+            앱은 에이비엑스(이하 &lsquo;회사&rsquo;)가 제공합니다. 제1조부터 제10조까지는 모든 앱에
             적용되고, 그 뒤의 조항은 앱별로 추가되는 내용입니다.
           </P>
           <P>
@@ -55,7 +55,7 @@ export const termsKr: LegalDocument = {
             <li>앱을 이용해 법령을 위반하거나 타인의 권리를 침해하는 행위</li>
           </UL>
           <P>
-            앱과 그 디자인, Abstract·PhotoStar·Instance의 이름과 표장은 회사에 귀속되며, 이 약관은
+            앱과 그 디자인, ABX·PhotoStar·Instance의 이름과 표장은 회사에 귀속되며, 이 약관은
             위 이용 허락 외의 권리를 부여하지 않습니다.
           </P>
         </>

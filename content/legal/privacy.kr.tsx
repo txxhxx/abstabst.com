@@ -7,12 +7,12 @@ const mail = <A href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</A>;
 export const privacyKr: LegalDocument = {
   title: "개인정보 처리방침",
   metaDescription:
-    "Abstract의 앱 PhotoStar와 Instance가 정보를 다루는 방식. 데이터는 기기에만 저장되며 계정, 광고, 추적이 없습니다.",
+    "에이비엑스의 앱 PhotoStar와 Instance가 정보를 다루는 방식. 데이터는 기기에만 저장되며 계정, 광고, 추적이 없습니다.",
   effectiveDate: "2026-11-29",
   intro: (
     <P>
-      이 방침은 Abstract가 만든 앱 <strong>PhotoStar</strong>와 <strong>Instance</strong>(모든
-      플랫폼), 그리고 이 웹사이트(abstabst.com)에 적용됩니다. 요약하면, Abstract의 앱은 사용자의
+      이 방침은 에이비엑스가 만든 앱 <strong>PhotoStar</strong>와 <strong>Instance</strong>(모든
+      플랫폼), 그리고 이 웹사이트(abstabst.com)에 적용됩니다. 요약하면, 에이비엑스의 앱은 사용자의
       데이터를 기기 안에만 보관합니다. 회원 계정이 없고, 사진이나 리스트를 받는 서버가 없으며,
       광고·추적·분석 도구를 사용하지 않습니다.
     </P>
@@ -23,7 +23,7 @@ export const privacyKr: LegalDocument = {
       title: "개인정보처리자",
       body: (
         <P>
-          Abstract(이하 &lsquo;회사&rsquo;)는 PhotoStar와 Instance의 개발자로서 이 방침에 따른
+          에이비엑스(이하 &lsquo;회사&rsquo;)는 PhotoStar와 Instance의 개발자로서 이 방침에 따른
           개인정보 처리에 책임을 집니다. 문의: {mail}
         </P>
       ),
@@ -313,7 +313,7 @@ export const privacyKr: LegalDocument = {
           </P>
           <Facts
             rows={[
-              ["개인정보 보호책임자", "Abstract 개인정보 보호 담당"],
+              ["개인정보 보호책임자", "에이비엑스 개인정보 보호 담당"],
               ["이메일", mail],
             ]}
           />

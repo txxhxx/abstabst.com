@@ -7,12 +7,12 @@ const mail = <A href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</A>;
 export const privacyEn: LegalDocument = {
   title: "Privacy Policy",
   metaDescription:
-    "How Abstract's apps, PhotoStar and Instance, handle your information: kept on your device, no accounts, no ads, no tracking.",
+    "How ABX's apps, PhotoStar and Instance, handle your information: kept on your device, no accounts, no ads, no tracking.",
   effectiveDate: "2026-11-29",
   intro: (
     <>
       <P>
-        This policy covers the apps made by Abstract — <strong>PhotoStar</strong> and{" "}
+        This policy covers the apps made by ABX — <strong>PhotoStar</strong> and{" "}
         <strong>Instance</strong> — on every platform they are offered on, and this website,
         abstabst.com. The short version: our apps keep your data on your device. We do not run
         accounts, we do not have servers that receive your photos or lists, and we do not use
@@ -27,7 +27,7 @@ export const privacyEn: LegalDocument = {
       body: (
         <>
           <P>
-            Abstract (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is the developer of PhotoStar and
+            ABX (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is the developer of PhotoStar and
             Instance and is responsible for how personal information is handled under this
             policy. You can reach us at {mail}.
           </P>
@@ -325,7 +325,7 @@ export const privacyEn: LegalDocument = {
       body: (
         <>
           <P>
-            For privacy questions or requests, contact Abstract&rsquo;s privacy team at {mail}.
+            For privacy questions or requests, contact ABX&rsquo;s privacy team at {mail}.
           </P>
           <P>
             If you are in Korea and want help with a privacy concern, you can also contact the
