@@ -6,6 +6,7 @@ export const kr: Dictionary = {
     siteName: "ABX Studio",
     homeTitle: "ABX Studio — 복잡한 문제를 단순한 소프트웨어로 푸는 디자인 · 개발 스튜디오",
     tagline: "Simple Software for Complex Problems",
+    ogImageAlt: "ABX Studio — 복잡한 문제를 위한 단순한 소프트웨어",
     description:
       "ABX Studio(ABX)는 복잡한 문제를 단순한 소프트웨어로 푸는 디자인 · 개발 스튜디오입니다. 우리만의 제품을 만들고, 파트너와 함께 만들기도 합니다.",
   },
