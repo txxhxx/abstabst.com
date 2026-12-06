@@ -8,6 +8,11 @@ export const SITE_URL = "https://abstabst.com";
 /** Absolute URL for a public path: `absoluteUrl("/kr/products")` → `https://abstabst.com/kr/products`. */
 export const absoluteUrl = (path: string) => new URL(path, SITE_URL).toString();
 
+/** Social share image (1200×630) for OpenGraph and Twitter, in every locale. */
+const OG_IMAGE_PATH = "/brand/og-image.png";
+/** Square logo (512×512) for the Organization's structured data. */
+const LOGO_PATH = "/brand/abx-icon.png";
+
 /**
  * Every indexable page, as an unprefixed site path. Feeds `sitemap.xml`; add new pages here.
  * `priority` is a hint only — Google ignores it, Bing and others may not.
@@ -51,10 +56,10 @@ export function pageMetadata({
   const siteName = t.meta.siteName;
   const fullTitle = !title ? t.meta.homeTitle : absoluteTitle ? title : `${title} · ${siteName}`;
   const url = localePath(locale, path);
-  // The `opengraph-image` / `twitter-image` files only reach pages in their own segment;
-  // deeper pages that set `openGraph` drop them, so point at the served files directly.
-  const image = (file: string) => ({
-    url: `/${locale}/${file}`,
+  // A fixed file in `public/`: metadata image files under `app/[lang]` are served at an
+  // internal path (`/-/…`), not at `/en/…` or `/kr/…`, so they cannot be linked reliably.
+  const image = () => ({
+    url: OG_IMAGE_PATH,
     width: 1200,
     height: 630,
     type: "image/png",
@@ -73,13 +78,13 @@ export function pageMetadata({
       description,
       locale: ogLocale[locale],
       alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]),
-      images: [image("opengraph-image.png")],
+      images: [image()],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [image("twitter-image.png")],
+      images: [image()],
     },
   };
 }
@@ -119,7 +124,7 @@ export function siteJsonLd(locale: Locale, t: Dictionary) {
         url: SITE_URL,
         logo: {
           "@type": "ImageObject",
-          url: absoluteUrl("/en/icon.png"),
+          url: absoluteUrl(LOGO_PATH),
           width: 512,
           height: 512,
         },
