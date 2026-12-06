@@ -19,6 +19,8 @@ export const sitePages: { path: string; priority: number }[] = [
   { path: "/company", priority: 0.7 },
   { path: "/collaborate", priority: 0.7 },
   { path: "/company/leadership", priority: 0.5 },
+  { path: "/privacy", priority: 0.3 },
+  { path: "/terms", priority: 0.3 },
 ];
 
 type PageSeo = {

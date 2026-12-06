@@ -82,12 +82,12 @@ export async function SiteFooter() {
           <div className="flex flex-wrap items-center gap-x-5">
             <SpaceSymbol size={48} className="mr-1 max-tab:hidden" />
             <span className="py-1.5 text-xs text-muted">{f.rights}</span>
-            <a className="py-1.5 text-xs text-ink hover:text-muted" href="#">
+            <Link className="py-1.5 text-xs text-ink hover:text-muted" href={href("/privacy")}>
               {f.privacy}
-            </a>
-            <a className="py-1.5 text-xs text-ink hover:text-muted" href="#">
+            </Link>
+            <Link className="py-1.5 text-xs text-ink hover:text-muted" href={href("/terms")}>
               {f.terms}
-            </a>
+            </Link>
           </div>
           <LanguageSwitch
             current={locale}

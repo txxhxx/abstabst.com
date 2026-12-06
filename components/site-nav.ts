@@ -40,5 +40,5 @@ export function getNavItems(t: Dictionary, locale: Locale): NavItem[] {
   ];
 }
 
-// TODO: confirm the studio inbox before launch.
+/** Studio inbox: contact, support and privacy requests. Shown in the Privacy Policy and Terms. */
 export const CONTACT_EMAIL = "hello@abstabst.com";

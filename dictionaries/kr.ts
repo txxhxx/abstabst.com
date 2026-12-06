@@ -45,6 +45,14 @@ export const kr: Dictionary = {
     terms: "이용약관",
   },
 
+  legal: {
+    eyebrow: "법적 고지",
+    effective: "시행일",
+    contents: "목차",
+    privacy: "개인정보 처리방침",
+    terms: "이용약관",
+  },
+
   common: {
     learnMore: "자세히 보기",
     readMore: "더 읽기",
