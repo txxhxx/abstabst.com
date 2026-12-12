@@ -40,6 +40,7 @@ export const en = {
     closeMenu: "Close menu",
     search: "Search",
     account: "Client portal",
+    x: "ABX on X",
   },
 
   footer: {

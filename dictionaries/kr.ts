@@ -35,6 +35,7 @@ export const kr: Dictionary = {
     closeMenu: "메뉴 닫기",
     search: "검색",
     account: "클라이언트 포털",
+    x: "X의 ABX",
   },
 
   footer: {
