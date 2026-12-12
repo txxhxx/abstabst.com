@@ -53,6 +53,7 @@ export const en = {
     principles: "Principles",
     workWithUs: "Work with us",
     contact: "Contact",
+    follow: "Follow",
     rights: "© 2026 ABX Studio. All rights reserved",
     privacy: "Privacy",
     terms: "Terms",
