@@ -10,6 +10,7 @@ import {
   CloseIcon,
   MenuIcon,
   SearchIcon,
+  XLogo,
 } from "./icons";
 import { Wordmark } from "./brand";
 import { navSketches } from "./nav-sketches";
@@ -35,6 +36,7 @@ export type HeaderLabels = {
   closeMenu: string;
   search: string;
   account: string;
+  x: string;
 };
 
 /**
@@ -46,6 +48,7 @@ export function SiteHeaderClient({
   labels,
   homeHref,
   accountHref,
+  xHref,
   current,
 }: {
   items: NavItem[];
@@ -53,6 +56,8 @@ export function SiteHeaderClient({
   homeHref: string;
   /** Client portal sign-in. */
   accountHref: string;
+  /** The studio's X profile; opens in a new tab. */
+  xHref: string;
   current?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -238,6 +243,15 @@ export function SiteHeaderClient({
               <Link href={accountHref} aria-label={labels.account} className="icon-btn">
                 <AccountIcon />
               </Link>
+              <a
+                href={xHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={labels.x}
+                className="icon-btn"
+              >
+                <XLogo />
+              </a>
             </div>
           </div>
         </div>
@@ -312,6 +326,15 @@ export function SiteHeaderClient({
             <Link href={accountHref} aria-label={labels.account} className="icon-btn w-10">
               <AccountIcon size={22} strokeWidth={1.2} />
             </Link>
+            <a
+              href={xHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={labels.x}
+              className="icon-btn w-10"
+            >
+              <XLogo size={19} />
+            </a>
           </div>
         </div>
       </div>

@@ -7,7 +7,13 @@ import { SiteHeader } from "@/components/site-header";
 import { getI18n } from "@/dictionaries";
 import type { Dictionary } from "@/dictionaries/en";
 import { JsonLd } from "@/components/json-ld";
-import { absoluteUrl, breadcrumbJsonLd, organizationRef, pageMetadata } from "@/lib/seo";
+import {
+  absoluteUrl,
+  breadcrumbJsonLd,
+  organizationRef,
+  pageMetadata,
+  SOCIAL_PROFILES,
+} from "@/lib/seo";
 import { htmlLang, localePath } from "@/lib/i18n";
 import photostarArt from "@/public/images/photostar.png";
 
@@ -265,7 +271,7 @@ function PhotoStarFooter({
   href: (path: string) => string;
 }) {
   const f = t.footer;
-  const cols = [
+  const cols: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
     {
       title: f.products,
       links: [
@@ -284,6 +290,7 @@ function PhotoStarFooter({
         { label: f.workWithUs, href: href("/collaborate") },
       ],
     },
+    { title: f.follow, links: [{ label: "X", href: SOCIAL_PROFILES.x, external: true }] },
   ];
   return (
     <footer className="bg-space text-subtle">
@@ -297,11 +304,23 @@ function PhotoStarFooter({
           {cols.map((c) => (
             <div key={c.title} className="flex flex-col gap-1">
               <span className="pb-2 text-[13px] text-paper">{c.title}</span>
-              {c.links.map((l) => (
-                <Link key={l.label} href={l.href} className={darkFootLink}>
-                  {l.label}
-                </Link>
-              ))}
+              {c.links.map((l) =>
+                l.external ? (
+                  <a
+                    key={l.label}
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={darkFootLink}
+                  >
+                    {l.label}
+                  </a>
+                ) : (
+                  <Link key={l.label} href={l.href} className={darkFootLink}>
+                    {l.label}
+                  </Link>
+                ),
+              )}
             </div>
           ))}
         </div>

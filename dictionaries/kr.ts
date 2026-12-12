@@ -35,6 +35,7 @@ export const kr: Dictionary = {
     closeMenu: "메뉴 닫기",
     search: "검색",
     account: "클라이언트 포털",
+    x: "X의 ABX",
   },
 
   footer: {
@@ -48,6 +49,7 @@ export const kr: Dictionary = {
     principles: "원칙",
     workWithUs: "함께 일하기",
     contact: "문의",
+    follow: "팔로우",
     rights: "© 2026 ABX Studio. All rights reserved",
     privacy: "개인정보처리방침",
     terms: "이용약관",

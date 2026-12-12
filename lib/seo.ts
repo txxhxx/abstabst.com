@@ -82,6 +82,8 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      site: X_HANDLE,
+      creator: X_HANDLE,
       title: fullTitle,
       description,
       images: [image()],
@@ -110,6 +112,9 @@ export const SOCIAL_PROFILES = {
   x: "https://x.com/abstr01",
   googlePlay: "https://play.google.com/store/apps/developer?id=Abstract+Corp.",
 } as const;
+
+/** X handle for `twitter:site` / `twitter:creator`, derived from the profile URL. */
+const X_HANDLE = `@${new URL(SOCIAL_PROFILES.x).pathname.slice(1)}`;
 
 /** Site-wide structured data: the studio (Organization) and the site (WebSite). */
 export function siteJsonLd(locale: Locale, t: Dictionary) {

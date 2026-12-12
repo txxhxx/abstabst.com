@@ -5,13 +5,26 @@ import { SpaceSymbol, Wordmark } from "./brand";
 import { ArrowRight, PlusMinusIcon } from "./icons";
 import { LanguageSwitch } from "./language-switch";
 import { productHref, products } from "./products";
+import { SOCIAL_PROFILES } from "@/lib/seo";
 
 const footLink = "py-[5px] text-sm text-ink transition-colors hover:text-muted";
+
+function FooterLink({ label, href, external }: { label: string; href: string; external?: boolean }) {
+  return external ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={footLink}>
+      {label}
+    </a>
+  ) : (
+    <Link href={href} className={footLink}>
+      {label}
+    </Link>
+  );
+}
 
 export async function SiteFooter() {
   const { locale, t, href } = await getI18n();
   const f = t.footer;
-  const columns = [
+  const columns: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
     {
       title: f.products,
       links: products.map((p) => ({ label: p.name, href: href(productHref(p)) })),
@@ -26,6 +39,7 @@ export async function SiteFooter() {
       ],
     },
     { title: f.support, links: [{ label: f.contact, href: href("/collaborate#brief") }] },
+    { title: f.follow, links: [{ label: "X", href: SOCIAL_PROFILES.x, external: true }] },
   ];
 
   return (
@@ -39,7 +53,7 @@ export async function SiteFooter() {
             <p className="max-w-[320px] text-[clamp(22px,1.8vw,26px)] leading-[1.2] tracking-[-0.02em]">
               {f.subscribeTitle}
             </p>
-            <a className="btn-outline" href="#">
+            <a className="btn-outline" href={SOCIAL_PROFILES.x} target="_blank" rel="noopener noreferrer">
               {f.subscribe} <ArrowRight />
             </a>
           </div>
@@ -54,9 +68,7 @@ export async function SiteFooter() {
                 </summary>
                 <div className="flex flex-col pb-4">
                   {col.links.map((l) => (
-                    <Link key={l.label} href={l.href} className={footLink}>
-                      {l.label}
-                    </Link>
+                    <FooterLink key={l.label} {...l} />
                   ))}
                 </div>
               </details>
@@ -69,9 +81,7 @@ export async function SiteFooter() {
               <div key={col.title} className="flex flex-col">
                 <span className="pb-2 text-[13px] text-muted">{col.title}</span>
                 {col.links.map((l) => (
-                  <Link key={l.label} href={l.href} className={footLink}>
-                    {l.label}
-                  </Link>
+                  <FooterLink key={l.label} {...l} />
                 ))}
               </div>
             ))}
