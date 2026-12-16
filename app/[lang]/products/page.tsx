@@ -87,7 +87,7 @@ export default async function ProductsPage() {
       <section className="page-x flex flex-col py-[clamp(56px,7vw,96px)]">
         {[
           { label: t.common.ourIdentity, href: href("/company") },
-          { label: t.common.workWithUs, href: href("/collaborate") },
+          { label: t.common.workWithUs, href: href("/business") },
         ].map((a) => (
           <Link
             key={a.label}

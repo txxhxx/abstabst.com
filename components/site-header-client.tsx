@@ -28,7 +28,7 @@ const SLIDE = "ease-[cubic-bezier(0.65,0,0,1)]";
 
 const panelId = (m: NavMenu) => `nav-panel-${m.id}`;
 const inMenu = (m: NavMenu, current?: string) =>
-  m.children.some((c) => c.path === current);
+  m.children.some((c) => c.path === current) || (!!current && !!m.also?.includes(current));
 
 export type HeaderLabels = {
   home: string;
@@ -83,21 +83,46 @@ export function SiteHeaderClient({
   const panels = useRef<Record<string, HTMLDivElement | null>>({});
   const buttons = useRef<Record<string, HTMLButtonElement | null>>({});
   const navRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const groupRef = useRef<HTMLDivElement>(null);
   const pointerType = useRef("");
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const switchTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  /** A close is scheduled; further moves over the backdrop don't restart its timer. */
+  const closing = useRef(false);
+  /** Width from the first menu button to the bar's right content edge; the panel's link column. */
+  const [menuCol, setMenuCol] = useState<number | null>(null);
 
   const show = (label: string) => {
     clearTimeout(closeTimer.current);
+    closing.current = false;
+    clearTimeout(switchTimer.current);
     setActive(label);
   };
   const hide = () => {
     clearTimeout(closeTimer.current);
+    closing.current = false;
+    clearTimeout(switchTimer.current);
     setActive(null);
   };
-  const keep = () => clearTimeout(closeTimer.current);
+  /**
+   * Hover intent: the first menu opens at once, but switching from an open menu waits a beat,
+   * so a pointer crossing a neighbouring button on its way down doesn't swap the panel.
+   */
+  const hoverOpen = (label: string) => {
+    clearTimeout(switchTimer.current);
+    if (!active || active === label) return show(label);
+    switchTimer.current = setTimeout(() => show(label), 140);
+  };
+  const cancelSwitch = () => clearTimeout(switchTimer.current);
+  const keep = () => {
+    clearTimeout(closeTimer.current);
+    closing.current = false;
+  };
   // Short grace period so a pointer that slips off the edge doesn't snap the header shut.
   const hideSoon = () => {
     clearTimeout(closeTimer.current);
+    closing.current = true;
     closeTimer.current = setTimeout(hide, 160);
   };
 
@@ -116,7 +141,25 @@ export function SiteHeaderClient({
     return () => {
       ro.disconnect();
       clearTimeout(closeTimer.current);
+      clearTimeout(switchTimer.current);
     };
+  }, []);
+
+  // Line the panel's links up under the menu buttons, so the pointer moves straight down.
+  useEffect(() => {
+    const bar = barRef.current;
+    const group = groupRef.current;
+    if (!bar || !group) return;
+    const measure = () => {
+      if (!group.offsetWidth) return setMenuCol(null);
+      const barRect = bar.getBoundingClientRect();
+      const contentRight = barRect.right - parseFloat(getComputedStyle(bar).paddingRight);
+      setMenuCol(Math.round(contentRight - group.getBoundingClientRect().left));
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(bar);
+    ro.observe(group);
+    return () => ro.disconnect();
   }, []);
 
   useEffect(() => {
@@ -145,6 +188,7 @@ export function SiteHeaderClient({
       <nav
         ref={navRef}
         className="sticky top-0 z-[11] bg-paper"
+        style={menuCol ? ({ "--menu-col": `${menuCol}px` } as React.CSSProperties) : undefined}
         onPointerLeave={(e) =>
           e.pointerType === "mouse" && active && hideSoon()
         }
@@ -153,6 +197,7 @@ export function SiteHeaderClient({
         }}
       >
         <div
+          ref={barRef}
           className="page-x flex min-h-16 flex-wrap items-center justify-between gap-x-8 py-1"
           onPointerEnter={keep}
         >
@@ -174,7 +219,7 @@ export function SiteHeaderClient({
             <MenuIcon />
           </button>
 
-          <div className="hidden flex-wrap items-center gap-x-6 nav:flex">
+          <div ref={groupRef} className="hidden flex-wrap items-center gap-x-6 nav:flex">
             {items.map((item) => {
               if (!isMenu(item))
                 return (
@@ -201,8 +246,9 @@ export function SiteHeaderClient({
                     aria-expanded={isOpen}
                     aria-controls={panelId(item)}
                     onPointerEnter={(e) =>
-                      e.pointerType === "mouse" && show(item.id)
+                      e.pointerType === "mouse" && hoverOpen(item.id)
                     }
+                    onPointerLeave={cancelSwitch}
                     onPointerDown={(e) => (pointerType.current = e.pointerType)}
                     onClick={() => {
                       // A mouse already opened it on hover, so a click shouldn't close it again.
@@ -263,6 +309,7 @@ export function SiteHeaderClient({
         <div
           aria-hidden="true"
           style={{ height: expanded }}
+          onPointerEnter={keep}
           className={`absolute inset-x-0 top-full z-[1] hidden bg-paper transition-[height] motion-reduce:transition-none nav:block ${GROW}`}
         />
 
@@ -271,7 +318,13 @@ export function SiteHeaderClient({
           aria-hidden="true"
           data-open={!!active}
           onClick={hide}
-          onPointerEnter={(e) => e.pointerType === "mouse" && hideSoon()}
+          onPointerMove={(e) => {
+            if (e.pointerType !== "mouse" || !active) return;
+            // While the panel is still growing, the space it will fill counts as the menu.
+            const top = e.currentTarget.getBoundingClientRect().top;
+            if (e.clientY - top <= expanded) keep();
+            else if (!closing.current) hideSoon();
+          }}
           className="pointer-events-none invisible absolute inset-x-0 top-full -z-10 h-dvh bg-ink/40 opacity-0 transition-[opacity,visibility] duration-300 data-[open=true]:pointer-events-auto data-[open=true]:visible data-[open=true]:opacity-100 max-nav:hidden"
         />
       </nav>
@@ -387,12 +440,26 @@ function MegaPanel({
       className={`pointer-events-none absolute inset-x-0 top-full z-[2] transition-[clip-path] motion-reduce:transition-none data-[open=true]:pointer-events-auto ${GROW}`}
     >
       <div
-        className={`page-x grid min-h-[clamp(180px,17vw,240px)] grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-16 py-[clamp(28px,3vw,44px)] transition-[opacity,translate] motion-reduce:transition-none ${
+        className={`page-x grid min-h-[clamp(180px,17vw,240px)] grid-cols-[minmax(0,1fr)_minmax(var(--menu-col,50%),max-content)] items-center gap-x-16 py-[clamp(28px,3vw,44px)] transition-[opacity,translate] motion-reduce:transition-none ${
           open
             ? `translate-y-0 opacity-100 duration-500 delay-75 ${SLIDE}`
             : "-translate-y-4 opacity-0 duration-200 ease-out"
         }`}
       >
+        {/* The artwork takes the height of the links, so each menu sizes the header to its own list. */}
+        <div className="relative self-stretch">
+          <div className="absolute inset-y-0 right-0 aspect-[720/560] max-w-full">
+            {menu.children.map((l, i) => (
+              <Preview
+                key={l.href}
+                path={l.path}
+                className={`absolute inset-0 size-full transition-opacity duration-300 ${
+                  preview === i ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
         <ul className="flex flex-col gap-1">
           {menu.children.map((l, i) => (
             <li key={l.label}>
@@ -411,20 +478,6 @@ function MegaPanel({
             </li>
           ))}
         </ul>
-        {/* The artwork takes the height of the links, so each menu sizes the header to its own list. */}
-        <div className="relative self-stretch">
-          <div className="absolute inset-y-0 right-0 aspect-[720/560] max-w-full">
-            {menu.children.map((l, i) => (
-              <Preview
-                key={l.href}
-                path={l.path}
-                className={`absolute inset-0 size-full transition-opacity duration-300 ${
-                  preview === i ? "opacity-100" : "opacity-0"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   );

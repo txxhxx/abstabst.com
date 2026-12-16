@@ -1,10 +1,12 @@
 import type { Dictionary } from "@/dictionaries/en";
 import { localePath, type Locale } from "@/lib/i18n";
+import { offerPath, offers } from "./business";
 import { productHref, products } from "./products";
 
 /** `path` is the unprefixed site path (used to match the current page); `href` is localized. */
 export type NavLink = { label: string; href: string; path: string };
-export type NavMenu = { id: string; label: string; children: NavLink[] };
+/** `also`: unprefixed paths outside `children` that still belong to this menu. */
+export type NavMenu = { id: string; label: string; children: NavLink[]; also?: string[] };
 export type NavItem = NavLink | NavMenu;
 
 export const isMenu = (item: NavItem): item is NavMenu => "children" in item;
@@ -15,6 +17,9 @@ export const isMenu = (item: NavItem): item is NavMenu => "children" in item;
  *   /photostar, …        PhotoStar …   ┘ Products
  *   /company             Identity    ┐ Company
  *   /company/leadership  Leadership  ┘
+ *   /business            Overview    ┐
+ *   /business/<offer>    each offer  │ Business
+ *   /business/pricing    Pricing     ┘
  */
 export function getNavItems(t: Dictionary, locale: Locale): NavItem[] {
   const link = (label: string, path: string): NavLink => ({
@@ -36,7 +41,16 @@ export function getNavItems(t: Dictionary, locale: Locale): NavItem[] {
       label: t.nav.company,
       children: [link(t.nav.identity, "/company"), link(t.nav.leadership, "/company/leadership")],
     },
-    link(t.nav.collaborate, "/collaborate"),
+    {
+      id: "business",
+      label: t.nav.business,
+      children: [
+        link(t.nav.businessOverview, "/business"),
+        ...offers.map((o) => link(t.business.offers[o.slug].name, offerPath(o.slug))),
+        link(t.nav.businessPricing, "/business/pricing"),
+      ],
+      also: ["/business/contact"],
+    },
   ];
 }
 

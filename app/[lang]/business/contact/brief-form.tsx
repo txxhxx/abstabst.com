@@ -1,12 +1,14 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { offers } from "@/components/business";
 import { ArrowRight } from "@/components/icons";
 import { CONTACT_EMAIL } from "@/components/site-nav";
 import type { Dictionary } from "@/dictionaries/en";
 
 const field =
-  "w-full border-0 border-b border-ink/40 bg-transparent py-3 text-base text-ink placeholder:text-subtle focus:border-ink focus:outline-none";
+  "w-full border-0 border-b border-ink/40 bg-transparent py-3 text-base text-ink placeholder:text-muted focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 const label = "text-[13px] text-muted";
 
 function Choice({
@@ -47,11 +49,21 @@ function Choice({
 }
 
 /**
- * No backend yet: the brief is composed into an email in the visitor's mail app.
- * Swap `onSubmit` for a Server Action when there is somewhere to store briefs.
+ * `?service=<offer slug>` preselects that service: offer pages link here with it.
+ * `t.kinds` lists the offers in `offers` order, then "not sure".
  */
-export function BriefForm({ t }: { t: Dictionary["briefForm"] }) {
-  const [kind, setKind] = useState("");
+export function BriefFormFromQuery({ t }: { t: Dictionary["briefForm"] }) {
+  const service = useSearchParams().get("service");
+  const i = offers.findIndex((o) => o.slug === service);
+  return <BriefForm key={i} t={t} initialKind={i >= 0 ? t.kinds[i] : ""} />;
+}
+
+/**
+ * No backend yet: the request is composed into an email in the visitor's mail app.
+ * Swap `onSubmit` for a Server Action when there is somewhere to store requests.
+ */
+export function BriefForm({ t, initialKind = "" }: { t: Dictionary["briefForm"]; initialKind?: string }) {
+  const [kind, setKind] = useState(initialKind);
   const [stage, setStage] = useState("");
   const [budget, setBudget] = useState("");
   const [sent, setSent] = useState(false);

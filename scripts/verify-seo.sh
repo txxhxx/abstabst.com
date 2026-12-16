@@ -7,7 +7,7 @@
 # Checks:
 #   1. Every sitemap URL answers 200 with no redirect, and its canonical is itself.
 #   2. The www URL for the same path (and query) answers a single 308 to the apex URL.
-#   3. http -> https, legacy redirects (/about, /kr/en/...) and /en/... are 308.
+#   3. http -> https, legacy redirects (/about, /collaborate, /kr/en/...) and /en/... are 308.
 #   4. English pages contain no /kr/en links; og:image / logo URLs answer 200.
 set -uo pipefail
 
@@ -79,13 +79,15 @@ fi
 echo "== 3b. Legacy redirects"
 expect_redirect "$APEX/about" "$APEX/company"
 expect_redirect "$APEX/kr/about" "$APEX/kr/company"
+expect_redirect "$APEX/collaborate" "$APEX/business"
+expect_redirect "$APEX/kr/collaborate" "$APEX/kr/business"
 expect_redirect "$APEX/kr/en" "$APEX/kr"
 expect_redirect "$APEX/kr/en/company" "$APEX/kr/company"
 expect_redirect "$APEX/kr/en/privacy?a=1" "$APEX/kr/privacy?a=1"
 expect_redirect "$APEX/en/company" "$APEX/company"
 
 echo "== 4. Page content"
-for path in / /products /photostar /company /collaborate /company/leadership /privacy /terms; do
+for path in / /products /photostar /company /business /business/ai-setup /business/pricing /business/contact /company/leadership /privacy /terms; do
   n=$(curl -s --max-time 20 "$APEX$path" | grep -oE 'href="/kr/en[^"]*"' | wc -l | tr -d ' ')
   [ "$n" = 0 ] && pass "$path has no /kr/en links" || fail "$path has $n /kr/en links"
 done

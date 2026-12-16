@@ -73,7 +73,96 @@ export function LeadershipSketch(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/** Business overview: five services in a row, one carrying the colour. */
+export function BusinessSketch(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Sketch id="sk-business" {...props}>
+      <path d="M110 404 C 260 400, 460 407, 610 402" />
+      <rect x="132" y="300" width="72" height="100" />
+      <rect x="230" y="260" width="72" height="140" />
+      <rect x="426" y="276" width="72" height="124" />
+      <rect x="524" y="318" width="72" height="82" />
+      <rect x="328" y="196" width="72" height="204" fill="url(#sk-business-hatch)" stroke="none" />
+    </Sketch>
+  );
+}
+
+/** AI work setup: the sun rising over the working day, a message waiting above it. */
+export function AiSetupSketch(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Sketch id="sk-ai-setup" {...props}>
+      <path d="M130 404 C 280 400, 440 407, 590 402" />
+      <path d="M262 402 C 262 330, 312 286, 360 286 C 408 286, 458 330, 458 402 Z" fill="url(#sk-ai-setup-hatch)" stroke="none" />
+      <path d="M300 112 C 380 108, 460 110, 520 114 C 524 150, 522 180, 518 204 C 470 206, 420 205, 372 206 L 336 236 L 340 206 C 326 206, 312 205, 300 204 C 296 170, 297 140, 300 112 Z" />
+    </Sketch>
+  );
+}
+
+/** AI agent teammate: a clock that keeps going, its hub in colour. */
+export function AiAgentsSketch(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Sketch id="sk-ai-agents" {...props}>
+      <path d="M360 120 C 272 122, 214 190, 216 282 C 218 372, 286 436, 364 432 C 444 428, 506 364, 504 276 C 502 188, 440 118, 360 120 Z" />
+      <path d="M360 278 C 361 240, 359 210, 360 176" />
+      <path d="M360 278 C 392 290, 418 302, 444 316" />
+      <circle cx="360" cy="278" r="30" fill="url(#sk-ai-agents-hatch)" stroke="none" />
+    </Sketch>
+  );
+}
+
+/** Mobile apps: a phone, one block on its screen in colour. */
+export function AppsSketch(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Sketch id="sk-apps" {...props}>
+      <path d="M288 96 C 340 94, 390 95, 432 97 C 450 98, 458 108, 458 126 C 460 230, 459 340, 457 436 C 456 454, 448 462, 430 462 C 380 464, 336 463, 290 461 C 272 460, 264 452, 264 434 C 262 330, 262 226, 264 124 C 264 106, 272 97, 288 96 Z" />
+      <path d="M336 430 C 352 429, 368 430, 384 430" />
+      <rect x="300" y="150" width="120" height="120" fill="url(#sk-apps-hatch)" stroke="none" />
+    </Sketch>
+  );
+}
+
+/** Company website: a browser window, the headline block in colour. */
+export function WebsitesSketch(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Sketch id="sk-websites" {...props}>
+      <path d="M150 120 C 290 116, 440 118, 574 122 C 578 230, 577 340, 572 444 C 430 448, 290 447, 152 442 C 146 336, 146 226, 150 120 Z" />
+      <path d="M152 176 C 290 172, 440 175, 574 178" />
+      <path d="M214 368 C 300 366, 380 368, 470 367" />
+      <rect x="212" y="222" width="228" height="96" fill="url(#sk-websites-hatch)" stroke="none" />
+    </Sketch>
+  );
+}
+
+/** Web services: stacked screens that keep the business running, the front one in colour. */
+export function WebServicesSketch(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Sketch id="sk-web-services" {...props}>
+      <path d="M236 116 C 340 114, 440 115, 540 118 C 543 190, 542 260, 540 326" />
+      <path d="M196 160 C 300 158, 400 159, 500 162 C 503 236, 502 306, 500 372" />
+      <rect x="152" y="210" width="306" height="210" fill="url(#sk-web-services-hatch)" stroke="none" />
+    </Sketch>
+  );
+}
+
+/** Pricing: a price tag on its string, the eyelet in colour. */
+export function PricingSketch(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Sketch id="sk-pricing" {...props}>
+      <path d="M262 200 C 320 160, 360 136, 404 122 C 470 120, 530 121, 588 124 C 590 220, 589 330, 586 428 C 526 430, 466 430, 404 428 C 358 414, 318 390, 262 352 C 258 300, 258 250, 262 200 Z" />
+      <path d="M130 140 C 190 180, 250 230, 318 274" />
+      <circle cx="330" cy="276" r="26" fill="url(#sk-pricing-hatch)" stroke="none" />
+    </Sketch>
+  );
+}
+
 export const navSketches: Record<string, (props: SVGProps<SVGSVGElement>) => ReactNode> = {
   "/company": IdentitySketch,
   "/company/leadership": LeadershipSketch,
+  "/business": BusinessSketch,
+  "/business/ai-setup": AiSetupSketch,
+  "/business/ai-agents": AiAgentsSketch,
+  "/business/apps": AppsSketch,
+  "/business/websites": WebsitesSketch,
+  "/business/web-services": WebServicesSketch,
+  "/business/pricing": PricingSketch,
 };
