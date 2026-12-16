@@ -142,7 +142,7 @@ export default async function AboutPage() {
             <p key={para}>{para}</p>
           ))}
           <div className="pt-2">
-            <Link className="btn-outline" href={href("/collaborate")}>
+            <Link className="btn-outline" href={href("/business")}>
               {t.common.workWithUs} <ArrowRight />
             </Link>
           </div>
@@ -153,7 +153,7 @@ export default async function AboutPage() {
       <section className="page-x flex flex-col border-t border-line py-[clamp(56px,7vw,96px)]">
         {[
           { label: t.common.ourProducts, href: href("/products") },
-          { label: t.common.workWithUs, href: href("/collaborate") },
+          { label: t.common.workWithUs, href: href("/business") },
         ].map((a) => (
           <Link
             key={a.label}

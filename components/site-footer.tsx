@@ -4,6 +4,7 @@ import { languageOptions } from "@/dictionaries/languages";
 import { SpaceSymbol, Wordmark } from "./brand";
 import { ArrowRight, PlusMinusIcon } from "./icons";
 import { LanguageSwitch } from "./language-switch";
+import { offerPath, offers } from "./business";
 import { productHref, products } from "./products";
 import { SOCIAL_PROFILES } from "@/lib/seo";
 
@@ -35,10 +36,17 @@ export async function SiteFooter() {
         { label: f.identity, href: href("/company") },
         { label: f.leadership, href: href("/company/leadership") },
         { label: f.principles, href: href("/company#principles") },
-        { label: f.workWithUs, href: href("/collaborate") },
       ],
     },
-    { title: f.support, links: [{ label: f.contact, href: href("/collaborate#brief") }] },
+    {
+      title: f.business,
+      links: [
+        { label: t.nav.businessOverview, href: href("/business") },
+        ...offers.map((o) => ({ label: t.business.offers[o.slug].name, href: href(offerPath(o.slug)) })),
+        { label: t.nav.businessPricing, href: href("/business/pricing") },
+      ],
+    },
+    { title: f.support, links: [{ label: f.contact, href: href("/business/contact") }] },
     { title: f.follow, links: [{ label: "X", href: SOCIAL_PROFILES.x, external: true }] },
   ];
 

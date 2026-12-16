@@ -32,6 +32,11 @@
   --breakpoint-tab: 761px;
 }
 
+/* Anchors and focused elements land below the sticky 64px header. */
+html {
+  scroll-padding-block-start: 4rem;
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-ink);

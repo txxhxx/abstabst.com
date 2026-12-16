@@ -28,7 +28,7 @@ export default async function Home() {
   const actions = [
     { label: h.actions.getPhotoStar, href: href("/photostar") },
     { label: h.actions.allProducts, href: href("/products") },
-    { label: h.actions.workWithUs, href: href("/collaborate") },
+    { label: h.actions.workWithUs, href: href("/business") },
   ];
 
   return (

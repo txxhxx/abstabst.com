@@ -242,8 +242,8 @@ export const privacyEn: LegalDocument = {
           <P>
             This website does not use cookies, analytics or advertising. Like any website, our
             hosting provider processes standard technical information — such as IP address and
-            browser type — to deliver pages and protect the site. The project brief form on our
-            Collaborate page opens your own mail app; nothing is sent until you send the email.
+            browser type — to deliver pages and protect the site. The inquiry form on our
+            Talk to us page opens your own mail app; nothing is sent until you send the email.
           </P>
         </>
       ),

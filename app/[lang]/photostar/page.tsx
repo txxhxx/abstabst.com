@@ -287,7 +287,7 @@ function PhotoStarFooter({
         { label: f.identity, href: href("/company") },
         { label: f.leadership, href: href("/company/leadership") },
         { label: f.principles, href: href("/company#principles") },
-        { label: f.workWithUs, href: href("/collaborate") },
+        { label: t.common.workWithUs, href: href("/business") },
       ],
     },
     { title: f.follow, links: [{ label: "X", href: SOCIAL_PROFILES.x, external: true }] },
