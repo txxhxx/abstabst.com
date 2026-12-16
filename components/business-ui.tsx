@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Dictionary } from "@/dictionaries/en";
 import type { Locale } from "@/lib/i18n";
-import { formatPrice, offerPath, type Offer } from "./business";
+import { formatPrice, type Offer } from "./business";
 import { ArrowRight } from "./icons";
 import { navSketches } from "./nav-sketches";
 
@@ -151,43 +151,5 @@ export function BusinessCta({
         </div>
       </div>
     </section>
-  );
-}
-
-/** A whole-card link to one offer: sketch, name, promise and starting price. */
-export function OfferCard({
-  offer,
-  locale,
-  b,
-  href,
-}: {
-  offer: Offer;
-  locale: Locale;
-  b: B;
-  href: (path: string) => string;
-}) {
-  const copy = b.offers[offer.slug];
-  return (
-    <Link
-      href={href(offerPath(offer.slug))}
-      className="group flex h-full flex-col gap-5 border border-line bg-paper p-[clamp(20px,2.2vw,32px)] transition-colors hover:border-ink"
-    >
-      <div className="relative aspect-[720/560] max-h-[180px] w-full">
-        <BusinessArt path={offerPath(offer.slug)} className="absolute inset-0 size-full" />
-      </div>
-      <div className="flex flex-1 flex-col gap-2">
-        <h4 className="text-[clamp(22px,1.8vw,26px)] leading-[1.2] font-bold tracking-[-0.02em]">
-          {copy.name}
-        </h4>
-        <p className="text-[15px] leading-[1.6] text-pretty text-muted">{copy.summary}</p>
-      </div>
-      <div className="flex items-end justify-between gap-4 border-t border-line pt-4">
-        <p className="flex flex-col text-[15px] leading-[1.4]">
-          <span className="text-[13px] text-muted">{b.price.startsAt}</span>
-          <span className="font-medium tabular-nums">{startsAt(offer, locale, b)}</span>
-        </p>
-        <ArrowRight className="mb-1 flex-none transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
-      </div>
-    </Link>
   );
 }

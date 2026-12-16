@@ -264,7 +264,7 @@ export const en = {
   business: {
     metaTitle: "Business",
     metaDescription:
-      "AI work setup, AI agents, mobile apps, company websites and web services from ABX. Start small, priced up front.",
+      "AI work setup, AI agents, mobile apps, app rescue, company websites and web services from ABX. Built for small companies and solo founders, only as much as you need, priced up front.",
     nav: {
       overview: "Overview",
       pricing: "Pricing",
@@ -280,21 +280,59 @@ export const en = {
       vat: "Prices exclude VAT.",
     },
     hero: {
-      title: "We build the way your work runs.",
-      titleMuted: "With AI, apps and the web.",
-      lead: "ABX sets up AI, agents, apps and websites for small companies and teams. Start with what you need now, and grow it as you use it.",
+      title: "Tell us where you’re stuck.",
+      titleMuted: "We build only what you need.",
+      lead: "ABX sets up AI and builds apps and websites for small companies and solo founders. Every price is public, and we read and answer every inquiry ourselves.",
       contact: "Talk to us",
       pricing: "See pricing",
     },
-    lineupTitle: "Five services",
-    lineupSubtitle: "Two for working with AI, three for building what your customers use.",
-    groups: {
-      ai: { title: "Work with AI", body: "Put AI on the work you already do, so people can focus on decisions." },
-      build: { title: "Build", body: "Apps and websites your customers use, from plan to launch." },
+    forWhom: "Who it’s for",
+    servicesTitle: "Find the service for where you are",
+    servicesSubtitle: "Six services, every price public.",
+    rescue: {
+      eyebrow: "New",
+      title: "Stuck building an app with AI? We’ll get it running.",
+      body: "If you vibe-coded your way this far, you’ve already started. Someone who reads the code finishes the errors and the deploy.",
+      symptomsTitle: "This is for you if",
+      symptoms: [
+        "Every fix you ask the AI for adds another error",
+        "It works on your machine, but the deployed app shows nothing",
+        "You stalled while adding sign-in or payments",
+        "No one can explain how the code works",
+      ],
+      stepsTitle: "It starts with a diagnosis",
+      contact: "Request a diagnosis",
+      details: "More about app rescue",
     },
-    agentsTitle: "Work you can hand to an agent",
-    agentsSubtitle: "Repetitive work an AI agent can take on, by team.",
-    agentsLink: "About AI agents",
+    case: {
+      label: "Case study",
+      title: "PhotoStar",
+      subtitle: "Instead of a client case, here is how we work, on an app of our own.",
+      steps: [
+        {
+          label: "Problem",
+          body: "Photos and files were scattered across the phone, so finding the one you needed meant scrolling for ages.",
+        },
+        {
+          label: "Solution",
+          body: "Instead of adding features, we cut it down to three flows: browse, organize and keep. ABX did the planning, design and Android development.",
+        },
+        {
+          label: "Result",
+          body: "An Android app that brings scattered photos and files into one library. We build client apps the same way.",
+        },
+      ],
+      link: "See PhotoStar",
+    },
+    start: {
+      title: "How an inquiry starts",
+      subtitle: "No polished brief needed.",
+      steps: [
+        "Send a few lines about where you are. There’s no form to follow.",
+        "We read it ourselves and reply within 2 business days.",
+        "We agree on scope and price together before any work starts.",
+      ],
+    },
     termsTitle: "Terms for every service",
     termsSubtitle: "The same for every plan.",
     terms: [
@@ -331,6 +369,7 @@ export const en = {
     offers: {
       "ai-setup": {
         name: "AI work setup",
+        forWhom: "Owners who want to use AI but don’t know which work to hand it first",
         tagline: "AI that knows your work, in one engagement",
         summary: "We find which of your work AI can take on, then set it up so you can use it right away.",
         body: "For owners who aren’t sure what to hand to AI. We listen to how you work, show you what can be automated, and set it up ready to use.",
@@ -354,6 +393,7 @@ export const en = {
       },
       "ai-agents": {
         name: "AI agent teammate",
+        forWhom: "Teams buried in inquiries, sales and operations, not ready to hire for them",
         tagline: "Add a teammate who never clocks out",
         summary: "We design and deploy agents that work around the clock on your team’s repetitive work.",
         body: "We design and deploy agents that work around the clock. Your team’s repetitive work goes to one agent, so people can focus on decisions — and labor costs stay in check.",
@@ -370,6 +410,7 @@ export const en = {
       },
       apps: {
         name: "Mobile app development",
+        forWhom: "People with an app idea and no one to take it from plan to launch",
         tagline: "From idea to the app stores",
         summary: "Planning, design, iOS and Android development and store launch, with one person accountable.",
         body: "From shaping the plan to design, iOS and Android development and store launch, one person is accountable from start to finish.",
@@ -385,8 +426,31 @@ export const en = {
         ],
         note: "",
       },
+      "app-rescue": {
+        name: "App rescue",
+        forWhom: "People whose vibe-coded app stalled on errors or deployment",
+        tagline: "Stuck building an app with AI? We’ll get it running.",
+        summary: "We diagnose apps built with AI coding tools, fix them and see them deployed.",
+        body: "We take over apps that stalled while being built with AI coding tools such as Cursor, Lovable or Bolt. First we diagnose the cause and the scope of the fix within 3 days; if you go ahead, we fix it and see it deployed.",
+        metaDescription:
+          "ABX diagnoses and fixes apps that stalled on errors or deployment while being built with AI coding tools. Diagnosis ₩300,000 in 3 days, credited if you go ahead. Fixes from ₩1,000,000 in 1–2 weeks.",
+        includesTitle: "From diagnosis to deploy",
+        includes: [
+          "Diagnosis of what breaks and why the deploy fails",
+          "What to fix and what to rebuild, told apart",
+          "Fixes checked all the way to a live deploy",
+          "A walkthrough of the structure, so you can fix it yourself next time",
+        ],
+        heads: { name: "Step", scope: "Includes", price: "Price", duration: "Timeline", monthly: "" },
+        plans: [
+          { name: "Diagnosis", scope: "Code and deployment review, report on causes, scope and quote", duration: "Within 3 days", note: "Credited if you go ahead" },
+          { name: "Fix", scope: "Error fixes, finished deploy, notes on the structure", duration: "1–2 weeks", note: "" },
+        ],
+        note: "We need access to the code repository or project to diagnose it. If rebuilding beats fixing, we’ll tell you at the diagnosis.",
+      },
       websites: {
         name: "Company website",
+        forWhom: "Companies with no website, or one that doesn’t bring in inquiries",
         tagline: "A company site first-time visitors understand at once",
         summary: "Shows clearly what you do, why to choose you and how to get in touch.",
         body: "A website that shows clearly what your company does, why customers should choose you and how to get in touch.",
@@ -404,6 +468,7 @@ export const en = {
       },
       "web-services": {
         name: "Web service development",
+        forWhom: "Businesses that need a web store or subscription service that earns",
         tagline: "Web that runs your business",
         summary: "Online stores, subscription services (SaaS), AI services and web for your own product.",
         body: "We build online stores, subscription services (SaaS), AI services and the web for your own product.",
@@ -423,7 +488,7 @@ export const en = {
     pricing: {
       metaTitle: "Pricing",
       metaDescription:
-        "Every ABX business plan and price in one place: AI work setup, AI agents, apps, company websites and web services.",
+        "Every ABX business plan and price in one place: AI work setup, AI agents, apps, app rescue, company websites and web services.",
       title: "Pricing",
       titleMuted: "Every plan, up front.",
       lead: "All prices are starting prices and exclude VAT. We confirm the final quote once we’ve agreed the scope.",
@@ -455,7 +520,7 @@ export const en = {
     timeline: "Timeline (optional)",
     timelinePlaceholder: "e.g. launch by spring",
     kindLegend: "Which service do you need?",
-    kinds: ["AI work setup", "AI agent teammate", "Mobile app development", "Company website", "Web service development", "Not sure yet"],
+    kinds: ["AI work setup", "AI agent teammate", "Mobile app development", "App rescue", "Company website", "Web service development", "Not sure yet"],
     stageLegend: "Where is it now?",
     stages: ["Just an idea", "Early design", "Something exists, needs rework", "Ready to build"],
     budgetLegend: "Budget range",

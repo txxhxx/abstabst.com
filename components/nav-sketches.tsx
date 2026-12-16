@@ -73,16 +73,17 @@ export function LeadershipSketch(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-/** Business overview: five services in a row, one carrying the colour. */
+/** Business overview: six services in a row, one carrying the colour. */
 export function BusinessSketch(props: SVGProps<SVGSVGElement>) {
   return (
     <Sketch id="sk-business" {...props}>
-      <path d="M110 404 C 260 400, 460 407, 610 402" />
-      <rect x="132" y="300" width="72" height="100" />
-      <rect x="230" y="260" width="72" height="140" />
-      <rect x="426" y="276" width="72" height="124" />
-      <rect x="524" y="318" width="72" height="82" />
-      <rect x="328" y="196" width="72" height="204" fill="url(#sk-business-hatch)" stroke="none" />
+      <path d="M90 404 C 250 400, 470 407, 630 402" />
+      <rect x="112" y="300" width="64" height="100" />
+      <rect x="198" y="260" width="64" height="140" />
+      <rect x="370" y="236" width="64" height="164" />
+      <rect x="456" y="276" width="64" height="124" />
+      <rect x="542" y="318" width="64" height="82" />
+      <rect x="284" y="196" width="64" height="204" fill="url(#sk-business-hatch)" stroke="none" />
     </Sketch>
   );
 }
@@ -117,6 +118,18 @@ export function AppsSketch(props: SVGProps<SVGSVGElement>) {
       <path d="M288 96 C 340 94, 390 95, 432 97 C 450 98, 458 108, 458 126 C 460 230, 459 340, 457 436 C 456 454, 448 462, 430 462 C 380 464, 336 463, 290 461 C 272 460, 264 452, 264 434 C 262 330, 262 226, 264 124 C 264 106, 272 97, 288 96 Z" />
       <path d="M336 430 C 352 429, 368 430, 384 430" />
       <rect x="300" y="150" width="120" height="120" fill="url(#sk-apps-hatch)" stroke="none" />
+    </Sketch>
+  );
+}
+
+/** App rescue: a phone with a crack across its screen, a patch over the break in colour. */
+export function AppRescueSketch(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Sketch id="sk-app-rescue" {...props}>
+      <path d="M288 96 C 340 94, 390 95, 432 97 C 450 98, 458 108, 458 126 C 460 230, 459 340, 457 436 C 456 454, 448 462, 430 462 C 380 464, 336 463, 290 461 C 272 460, 264 452, 264 434 C 262 330, 262 226, 264 124 C 264 106, 272 97, 288 96 Z" />
+      <path d="M336 430 C 352 429, 368 430, 384 430" />
+      <path d="M266 196 L 318 230 L 300 268 L 372 300 L 352 336 L 456 378" />
+      <rect x="306" y="236" width="92" height="92" transform="rotate(-14 352 282)" fill="url(#sk-app-rescue-hatch)" stroke="none" />
     </Sketch>
   );
 }
@@ -162,6 +175,7 @@ export const navSketches: Record<string, (props: SVGProps<SVGSVGElement>) => Rea
   "/business/ai-setup": AiSetupSketch,
   "/business/ai-agents": AiAgentsSketch,
   "/business/apps": AppsSketch,
+  "/business/app-rescue": AppRescueSketch,
   "/business/websites": WebsitesSketch,
   "/business/web-services": WebServicesSketch,
   "/business/pricing": PricingSketch,

@@ -86,6 +86,10 @@ export default async function PricingPage() {
                     <ArrowRight size={12} strokeWidth={1.5} />
                   </Link>
                 </div>
+                <p className="flex max-w-[720px] flex-wrap gap-x-3 gap-y-1 text-[15px] leading-[1.6] text-pretty">
+                  <span className="text-muted-strong">{b.forWhom}</span>
+                  <span className="font-medium">{copy.forWhom}</span>
+                </p>
                 <PlanList offer={o} locale={locale} b={b} />
                 {copy.note && (
                   <p className="max-w-[720px] text-sm leading-[1.6] text-pretty text-muted-strong">{copy.note}</p>

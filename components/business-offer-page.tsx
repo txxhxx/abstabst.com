@@ -80,6 +80,10 @@ export async function BusinessOfferPage({ slug }: { slug: OfferSlug }) {
                 {copy.name}
                 <span className="block text-muted">{copy.tagline}</span>
               </h1>
+              <p className="flex max-w-[560px] flex-col gap-1.5 border-s-2 border-accent ps-4">
+                <span className="text-[13px] text-muted-strong">{b.forWhom}</span>
+                <span className="text-[17px] leading-[1.5] font-medium text-pretty">{copy.forWhom}</span>
+              </p>
               <p className="max-w-[560px] text-[17px] leading-[1.6] text-pretty">{copy.body}</p>
               <p className="flex flex-col gap-0.5 text-[15px] leading-[1.4]">
                 <span className="text-[13px] text-muted-strong">{b.price.startsAt}</span>
