@@ -7,7 +7,7 @@ import type { Locale } from "@/lib/i18n";
  * dictionaries under `business.offers[slug]`, in the same order as `plans` below.
  * All prices are starting prices, VAT excluded.
  */
-export type OfferSlug = "ai-setup" | "ai-agents" | "apps" | "websites" | "web-services";
+export type OfferSlug = "ai-setup" | "ai-agents" | "apps" | "app-rescue" | "websites" | "web-services";
 
 /** `quote`: priced after a conversation. */
 export type Price =
@@ -61,6 +61,15 @@ export const offers: Offer[] = [
       { price: { amount: 5_000_000, from: true } },
       { price: { amount: 12_000_000, from: true } },
       { price: "quote" },
+    ],
+  },
+  {
+    slug: "app-rescue",
+    group: "build",
+    startsAt: { amount: 300_000 },
+    plans: [
+      { price: { amount: 300_000 } },
+      { price: { amount: 1_000_000, from: true } },
     ],
   },
   {
