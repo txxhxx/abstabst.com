@@ -18,6 +18,7 @@ export const isMenu = (item: NavItem): item is NavMenu => "children" in item;
  *   /company             Identity    ┐ Company
  *   /company/leadership  Leadership  ┘
  *   /business            Overview    ┐
+ *   /business/why-abx    Why ABX     │
  *   /business/<offer>    each offer  │ Business
  *   /business/pricing    Pricing     ┘
  */
@@ -46,6 +47,7 @@ export function getNavItems(t: Dictionary, locale: Locale): NavItem[] {
       label: t.nav.business,
       children: [
         link(t.nav.businessOverview, "/business"),
+        link(t.nav.whyAbx, "/business/why-abx"),
         ...offers.map((o) => link(t.business.offers[o.slug].name, offerPath(o.slug))),
         link(t.nav.businessPricing, "/business/pricing"),
       ],

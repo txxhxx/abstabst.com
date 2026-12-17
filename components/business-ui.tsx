@@ -123,11 +123,18 @@ export function BusinessCta({
   href,
   contactHref,
   showPricing = true,
+  title,
+  body,
+  contactLabel,
 }: {
   b: B;
   href: (path: string) => string;
   contactHref?: string;
   showPricing?: boolean;
+  /** Override the shared heading and body for a page with its own ask. */
+  title?: string;
+  body?: string;
+  contactLabel?: string;
 }) {
   return (
     <section className="bg-stone" aria-labelledby="business-cta">
@@ -136,12 +143,12 @@ export function BusinessCta({
           id="business-cta"
           className="max-w-[820px] text-[clamp(36px,4.4vw,64px)] leading-[1.05] font-bold tracking-[-0.03em] text-balance"
         >
-          {b.ctaTitle}
+          {title ?? b.ctaTitle}
         </h2>
-        <p className="max-w-[560px] text-[17px] leading-[1.6] text-pretty text-muted-strong">{b.ctaBody}</p>
+        <p className="max-w-[560px] text-[17px] leading-[1.6] text-pretty text-muted-strong">{body ?? b.ctaBody}</p>
         <div className="flex flex-wrap gap-3 pt-2">
           <Link className="btn btn-dark" href={contactHref ?? href("/business/contact")}>
-            {b.hero.contact} <ArrowRight />
+            {contactLabel ?? b.hero.contact} <ArrowRight />
           </Link>
           {showPricing && (
             <Link className="btn btn-ghost-dark" href={href("/business/pricing")}>
