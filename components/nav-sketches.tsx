@@ -157,6 +157,23 @@ export function WebServicesSketch(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/** Why ABX: a magnifier held over a bar chart, the bar under the lens in colour. */
+export function WhyAbxSketch(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Sketch id="sk-why-abx" {...props}>
+      <path d="M96 430 C 220 427, 330 432, 452 428" />
+      <path d="M130 428 C 131 400, 129 372, 130 344" />
+      <path d="M196 428 C 197 384, 195 340, 196 300" />
+      <path d="M394 428 C 395 404, 393 382, 394 362" />
+      <rect x="244" y="232" width="54" height="196" fill="url(#sk-why-abx-hatch)" stroke="none" />
+      <path d="M272 150 C 214 152, 168 200, 170 258 C 172 318, 222 362, 280 360 C 340 358, 384 310, 382 252 C 380 194, 330 148, 272 150 Z" />
+      <path d="M358 336 C 400 378, 448 424, 508 470" />
+      <path d="M520 176 C 560 172, 600 174, 636 172" />
+      <path d="M520 232 C 556 230, 588 231, 616 230" />
+    </Sketch>
+  );
+}
+
 /** Pricing: a price tag on its string, the eyelet in colour. */
 export function PricingSketch(props: SVGProps<SVGSVGElement>) {
   return (
@@ -172,6 +189,7 @@ export const navSketches: Record<string, (props: SVGProps<SVGSVGElement>) => Rea
   "/company": IdentitySketch,
   "/company/leadership": LeadershipSketch,
   "/business": BusinessSketch,
+  "/business/why-abx": WhyAbxSketch,
   "/business/ai-setup": AiSetupSketch,
   "/business/ai-agents": AiAgentsSketch,
   "/business/apps": AppsSketch,

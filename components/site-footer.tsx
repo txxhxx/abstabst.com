@@ -42,6 +42,7 @@ export async function SiteFooter() {
       title: f.business,
       links: [
         { label: t.nav.businessOverview, href: href("/business") },
+        { label: t.nav.whyAbx, href: href("/business/why-abx") },
         ...offers.map((o) => ({ label: t.business.offers[o.slug].name, href: href(offerPath(o.slug)) })),
         { label: t.nav.businessPricing, href: href("/business/pricing") },
       ],

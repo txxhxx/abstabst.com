@@ -23,6 +23,7 @@ export const sitePages: { path: string; priority: number }[] = [
   { path: "/photostar", priority: 0.9 },
   { path: "/company", priority: 0.7 },
   { path: "/business", priority: 0.8 },
+  { path: "/business/why-abx", priority: 0.8 },
   { path: "/business/ai-setup", priority: 0.7 },
   { path: "/business/ai-agents", priority: 0.7 },
   { path: "/business/apps", priority: 0.7 },
