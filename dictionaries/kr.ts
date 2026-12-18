@@ -8,7 +8,7 @@ export const kr: Dictionary = {
     tagline: "Simple Software for Complex Problems",
     ogImageAlt: "ABX Studio — 복잡한 문제를 위한 단순한 소프트웨어",
     description:
-      "ABX Studio(ABX)는 복잡한 문제를 단순한 소프트웨어로 푸는 디자인 · 개발 스튜디오입니다. 우리만의 제품을 만들고, 파트너와 함께 만들기도 합니다.",
+      "ABX Studio(ABX)는 AI Product Agent와 함께 앱, 웹사이트, 웹 서비스, AI 에이전트를 만드는 디자인 · 개발 스튜디오입니다. 모든 단계를 사람이 검토합니다.",
   },
 
   language: {
@@ -101,29 +101,117 @@ export const kr: Dictionary = {
   },
 
   home: {
-    announcement: "PhotoStar를 만나보세요 — ABX가 만든 Android 사진 관리 앱.",
+    announcement: "새 서비스: AI로 만들다 막힌 앱, 돌아가게 해 드립니다.",
     announcementLink: "자세히 보기",
-    title: "복잡한 문제를 위한 단순한 소프트웨어",
-    lead: "ABX는 디자인 · 개발 스튜디오입니다. 복잡한 문제를 함께 살기 편한 단순한 소프트웨어와 사물로 바꿉니다.",
-    ourProducts: "제품 보기",
-    ourPrinciple: "우리의 원칙",
+    title: "AI 에이전트가 만들고, 사람이 책임집니다",
+    lead: "ABX는 AI Product Agent와 함께 일하는 디자인 · 개발 스튜디오입니다. 비즈니스를 Blueprint로 정리하고, 에이전트가 Forge에서 그 위에 제품을 만들고, 모든 단계를 ABX의 사람이 검토한 뒤 넘겨 드립니다.",
+    meetAgents: "에이전트 보기",
+    howItWorks: "작동 방식",
     heroAlt:
       "나무 한 그루를 다섯 단계로 그린 연필 스케치. 단계마다 하나씩 덜어낸다: 잎은 윤곽선이 되고, 그림자와 잔가지가 사라지고, 윤곽선은 원이 되며, 마침내 원은 한 줄 위의 빨간 원판으로 닫힌다",
-    actions: {
-      getPhotoStar: "PhotoStar 받기",
-      allProducts: "전체 제품",
-      workWithUs: "함께 일하기",
-    },
     whyTitle: "단순함이 어려운 이유",
     whySubtitle: "문제는 복잡함이 아닙니다. 구조가 없다는 것입니다.",
     whyBody:
-      "단순함은 일을 덜 한 결과가 아니라, 일을 끝까지 한 결과입니다. 중요한 것만 남을 때까지 소음을 걷어내고, 남은 것을 정성껏 만듭니다. 사람들이 매일 함께하는 앱과 사물을 그렇게 만듭니다.",
-    giantWord: "명료함",
-    aboutTitle: "Simple Software for Complex Problems",
-    aboutBody:
-      "모든 제품은 너무 많은 것에서 시작합니다. ABX는 파일, 물건, 지식, 돈, 그리고 파트너의 비즈니스까지 — 복잡한 문제를 단순하고 쓸모 있는 구조로 바꿉니다. 우리 자신의 제품에도, 파트너와 함께 만드는 제품에도.",
-    aboutLink: "ABX 소개",
-    pillars: ["소유", "지식", "결정"],
+      "단순함은 일을 덜 한 결과가 아니라, 일을 끝까지 한 결과입니다. 무엇이든 만들기 전에 문제 아래의 구조부터 찾습니다. 누가 쓰고, 무엇을 하고, 어떤 데이터가 오가는지. 그 구조가 Blueprint입니다.",
+    whyLink: "왜 ABX인가",
+    platform: {
+      eyebrow: "AI Product Platform",
+      title: "하나의 구조, 세 개의 층.",
+      titleMuted: "달라지는 것은 고객의 Blueprint뿐입니다.",
+      lead: "ABX의 모든 프로젝트는 같은 플랫폼 위에서 진행됩니다. 작은 스튜디오가 결정을 기계에 넘기지 않고도 큰 팀의 속도로 일하는 방법입니다.",
+      layers: {
+        blueprint: {
+          tag: "비즈니스를 구조로",
+          body: "사용자, 기능, 데이터, 업무 흐름을 하나의 모델로 정리합니다. 모든 에이전트가 이 모델을 읽고 다시 기록하므로, 같은 결정을 두 번 하거나 단계 사이에서 놓치는 일이 없습니다.",
+        },
+        forge: {
+          tag: "구조 위에 짓기",
+          body: "에이전트가 Blueprint를 앱, 웹사이트, 웹 서비스로 만드는 작업장입니다. 단계마다 체크리스트와 파일이 진행되는 대로 클라이언트 포털에 올라옵니다.",
+        },
+        agents: {
+          tag: "역할별로 일하기",
+          body: "범위 정리부터 유지보수까지 에이전트가 역할을 나눠 맡고, 일부는 고객 회사에 남아 함께 일합니다. 방향, 출시, 비용은 ABX의 사람이 결정합니다.",
+        },
+      },
+    },
+    buildCrew: {
+      eyebrow: "Build Crew",
+      title: "제품을 만드는 에이전트.",
+      titleMuted: "프로젝트 구간마다 하나씩.",
+      stagesLabel: "포털 단계",
+      outputsLabel: "산출물",
+      agents: {
+        scope: {
+          role: "범위 정리",
+          body: "첫 상담 내용을 요구사항 브리프, 범위, 견적 초안으로 정리합니다.",
+          outputs: ["요구사항 브리프", "범위 정의서", "견적 초안"],
+          link: "상담 신청",
+        },
+        design: {
+          role: "디자인",
+          body: "Blueprint를 화면 흐름, 와이어프레임, 디자인 시스템으로 옮깁니다.",
+          outputs: ["화면 흐름도", "와이어프레임", "디자인 시스템"],
+          link: "회사 소개 홈페이지",
+        },
+        build: {
+          role: "개발",
+          body: "앱, 웹사이트, 웹 서비스의 코드를 작성하고, 다음에 관리할 사람도 읽을 수 있게 정리합니다.",
+          outputs: ["작동하는 빌드", "소스 코드", "관리자 도구"],
+          link: "웹 서비스 개발",
+        },
+        qa: {
+          role: "검증",
+          body: "사람이 읽고 승인하기 전에 모든 변경을 버그, 접근성, 속도 기준으로 테스트합니다.",
+          outputs: ["테스트 리포트", "접근성 점검", "성능 점검"],
+          link: "검증 방식 보기",
+        },
+        launch: {
+          role: "출시",
+          body: "서버와 앱 스토어에 배포하고, 검색 노출, 분석, 출시 문구를 준비합니다.",
+          outputs: ["배포", "스토어 등록", "SEO · 분석 설정"],
+          link: "모바일 앱 개발",
+        },
+        care: {
+          role: "유지보수",
+          body: "운영 중인 서비스를 지켜보며 장애에 대응하고 업데이트합니다. 다른 곳에서 시작한 앱의 구조 진단도 맡습니다.",
+          outputs: ["모니터링", "장애 대응", "구조 진단"],
+          link: "막힌 앱 살리기",
+        },
+      },
+      gatesTitle: "에이전트는 초안을 만들고, 결정은 사람이 합니다.",
+      gates: [
+        { label: "방향", body: "무엇을 만들지는 고객과 ABX가 함께 정합니다." },
+        { label: "출시", body: "사람이 코드와 테스트 결과를 확인한 뒤에 출시합니다." },
+        { label: "비용", body: "비용이 드는 작업은 승인 전에 실행하지 않습니다." },
+      ],
+      portalLink: "클라이언트 포털",
+    },
+    workCrew: {
+      eyebrow: "Work Crew",
+      title: "고객 회사에서 일하는 에이전트.",
+      lead: "세팅이 끝나면 이 에이전트들이 팀의 반복 업무를 맡습니다. ABX가 고객의 Blueprint에 맞춰 만들고, 이미 쓰는 도구에 연결하고, 계속 관리합니다.",
+      agents: {
+        desk: {
+          role: "문의 응대",
+          body: "고객 문의와 예약을 밤낮없이 처리하고, 애매한 건은 사람에게 넘깁니다.",
+        },
+        sales: {
+          role: "영업",
+          body: "리드를 정리하고 후속 연락과 제안서 초안을 씁니다. 승인 전에는 아무것도 보내지 않습니다.",
+        },
+        ops: {
+          role: "운영",
+          body: "보고서, 데이터 정리, 정기 점검 같은 반복 운영 업무를 처리합니다.",
+        },
+      },
+      startsAt: "시작 가격",
+      firstStep: "무엇을 맡길지 아직 모르겠다면?",
+    },
+    actions: {
+      contact: "상담 신청",
+      pricing: "가격 보기",
+      whyAbx: "왜 ABX인가",
+    },
   },
 
   productsPage: {
@@ -557,18 +645,18 @@ export const kr: Dictionary = {
       system: {
         eyebrow: "개발 시스템",
         title: "AI 에이전트 팀이 만들고, 사람이 결정합니다",
-        body: "분석이 끝나면 역할별 AI 에이전트가 설계, 개발, 검증, 분석을 나눠 맡습니다. 작은 팀이 큰 팀의 속도로 일하는 방법입니다.",
+        body: "분석이 끝나면 역할별 AI 에이전트가 범위 정리, 설계, 개발, 검증, 출시, 유지보수를 나눠 맡습니다. 작은 팀이 큰 팀의 속도로 일하는 방법입니다.",
         diagramLabel: "ABX 개발 시스템",
-        understanding: { name: "Business Understanding", desc: "고객의 사업 목표, 문제, 제약 조건 이해" },
-        product: { name: "AI Product Agent", desc: "요구사항 분석 · 가설 수립 · 우선순위 결정" },
+        understanding: { name: "Blueprint", desc: "사업 목표, 사용자, 데이터, 업무 흐름을 하나의 구조로" },
+        product: { name: "Scope Agent", desc: "요구사항 분석 · 범위 정리 · 우선순위 결정" },
         agentsLabel: "역할별 에이전트",
         agents: [
           { name: "Design Agent", desc: "UX/UI 생성 및 수정" },
-          { name: "Development Agent", desc: "구현 및 리팩터링" },
+          { name: "Build Agent", desc: "구현 및 리팩터링" },
           { name: "QA Agent", desc: "테스트 및 검증" },
-          { name: "Analytics Agent", desc: "데이터 분석 및 개선점 도출" },
+          { name: "Launch Agent", desc: "배포 · 검색 노출 · 분석 설정" },
         ],
-        delivery: { name: "Continuous Delivery", desc: "배포 · 피드백 · 개선 · 재배포" },
+        delivery: { name: "Care Agent", desc: "모니터링 · 데이터 분석 · 개선 · 재배포" },
         loop: "지속적인 반복 사이클",
         humanTitle: "단, AI가 모든 결정을 혼자 내리지는 않습니다.",
         humanBody: "에이전트는 속도를 내고, 판단과 책임은 사람이 집니다. 아래 세 가지는 언제나 사람이 승인합니다.",

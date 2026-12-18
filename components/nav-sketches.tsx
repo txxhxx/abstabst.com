@@ -185,6 +185,53 @@ export function PricingSketch(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/** Blueprint: four parts of a business tied to one model, the model in colour. */
+export function BlueprintSketch(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Sketch id="sk-blueprint" {...props}>
+      <path d="M156 128 C 200 126, 236 127, 262 128 C 264 160, 263 196, 262 222 C 226 224, 190 223, 156 222 C 154 190, 155 158, 156 128 Z" />
+      <path d="M458 128 C 500 126, 536 127, 564 128 C 566 160, 565 196, 564 222 C 528 224, 492 223, 458 222 C 456 190, 457 158, 458 128 Z" />
+      <path d="M156 338 C 200 336, 236 337, 262 338 C 264 370, 263 406, 262 432 C 226 434, 190 433, 156 432 C 154 400, 155 368, 156 338 Z" />
+      <path d="M458 338 C 500 336, 536 337, 564 338 C 566 370, 565 406, 564 432 C 528 434, 492 433, 458 432 C 456 400, 457 368, 458 338 Z" />
+      <path d="M262 222 C 290 244, 312 260, 326 270" />
+      <path d="M458 222 C 430 244, 408 260, 394 270" />
+      <path d="M262 338 C 290 316, 312 302, 326 292" />
+      <path d="M458 338 C 430 316, 408 302, 394 292" />
+      <circle cx="360" cy="280" r="46" fill="url(#sk-blueprint-hatch)" stroke="none" />
+    </Sketch>
+  );
+}
+
+/** Forge: two finished layers, the next block being set on top in colour. */
+export function ForgeSketch(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Sketch id="sk-forge" {...props}>
+      <path d="M120 450 C 300 446, 440 448, 600 446" />
+      <path d="M160 446 C 158 420, 159 396, 160 372 C 300 370, 420 371, 560 372 C 562 396, 561 420, 560 446" />
+      <path d="M200 372 C 198 346, 199 322, 200 298 C 310 296, 410 297, 520 298 C 522 322, 521 346, 520 372" />
+      <path d="M360 120 C 361 150, 360 176, 360 196" />
+      <path d="M330 170 C 342 184, 352 192, 360 196 C 368 192, 378 184, 390 170" />
+      <rect x="280" y="214" width="160" height="66" fill="url(#sk-forge-hatch)" stroke="none" />
+    </Sketch>
+  );
+}
+
+/** Agents: three roles standing on one line, the one at work in colour. */
+export function AgentsSketch(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Sketch id="sk-agents" {...props}>
+      <path d="M100 430 C 280 426, 440 428, 620 426" />
+      <path d="M190 196 C 154 198, 136 230, 142 258 C 150 290, 186 302, 212 290 C 238 278, 248 246, 238 222 C 230 206, 212 196, 190 196 Z" />
+      <path d="M192 300 C 191 344, 192 390, 192 428" />
+      <path d="M530 196 C 494 198, 476 230, 482 258 C 490 290, 526 302, 552 290 C 578 278, 588 246, 578 222 C 570 206, 552 196, 530 196 Z" />
+      <path d="M532 300 C 531 344, 532 390, 532 428" />
+      <circle cx="360" cy="214" r="56" fill="url(#sk-agents-hatch)" stroke="none" />
+      <path d="M360 282 C 359 330, 360 384, 360 428" />
+      <path d="M266 360 C 300 350, 330 344, 360 340 C 390 344, 420 350, 454 360" />
+    </Sketch>
+  );
+}
+
 export const navSketches: Record<string, (props: SVGProps<SVGSVGElement>) => ReactNode> = {
   "/company": IdentitySketch,
   "/company/leadership": LeadershipSketch,
