@@ -246,7 +246,7 @@ type System = Awaited<ReturnType<typeof getI18n>>["t"]["business"]["whyAbx"]["sy
  * back. An ordered list, so it reads in sequence without the arrows.
  */
 function SystemDiagram({ s }: { s: System }) {
-  const agentIcons = [<PaletteIcon key="d" />, <CodeIcon key="c" />, <FlaskIcon key="q" />, <ChartIcon key="a" />];
+  const agentIcons = [<PaletteIcon key="d" />, <CodeIcon key="c" />, <FlaskIcon key="q" />, <LaunchIcon key="l" />];
   return (
     <figure aria-label={s.diagramLabel} className="mx-auto w-full max-w-[600px] border border-star/20 p-[clamp(12px,2vw,24px)]">
       <ol className="flex flex-col">
@@ -351,10 +351,10 @@ function FlaskIcon() {
   );
 }
 
-function ChartIcon() {
+function LaunchIcon() {
   return (
     <Icon>
-      <path d="M4 20h16M7 20v-5M11 20v-8M15 20v-6M19 20V8M4 12l5-5 4 3 7-6" />
+      <path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
     </Icon>
   );
 }

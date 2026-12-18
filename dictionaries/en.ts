@@ -11,7 +11,7 @@ export const en = {
     /** Alt text for the OpenGraph / Twitter share image. */
     ogImageAlt: "ABX Studio — Simple Software for Complex Problems",
     description:
-      "ABX Studio (ABX) is a design and development studio making simple software for complex problems — our own products, and with partners.",
+      "ABX Studio (ABX) is a design and development studio that builds apps, websites, web services and AI agents with a crew of AI product agents, reviewed by people at every step.",
   },
 
   language: {
@@ -106,29 +106,117 @@ export const en = {
   },
 
   home: {
-    announcement: "Meet PhotoStar — photo management for Android, from ABX.",
+    announcement: "New: stuck building an app with AI? We’ll get it running.",
     announcementLink: "Learn more",
-    title: "Simple software for complex problems",
-    lead: "ABX is a design and development studio. We turn complicated problems into software — and objects — that feel simple to live with.",
-    ourProducts: "Our products",
-    ourPrinciple: "Our principle",
+    title: "AI agents build it. People answer for it.",
+    lead: "ABX is a design and development studio that works with a crew of AI product agents. We map your business into a Blueprint, our agents build on it in Forge, and a person at ABX reviews every step before it reaches you.",
+    meetAgents: "Meet the agents",
+    howItWorks: "How it works",
     heroAlt:
       "Pencil sketch of one tree in five stages, each removing one thing: the leaves become an outline, the shadow and twigs drop away, the outline becomes a circle, and finally the circle closes into a red disc on a single line",
-    actions: {
-      getPhotoStar: "Get PhotoStar",
-      allProducts: "All products",
-      workWithUs: "Work with us",
-    },
     whyTitle: "Why simple is hard",
     whySubtitle: "Complexity is not the problem. The lack of structure is.",
     whyBody:
-      "Simple isn’t the absence of work — it’s the result of it. We remove the noise until only what matters is left, then build that, carefully. It’s how we make the apps and objects people live with.",
-    giantWord: "Clarity",
-    aboutTitle: "Simple Software for Complex Problems",
-    aboutBody:
-      "Every product starts as too much. ABX takes complex problems — files, things, knowledge, money, a partner’s business — and reduces them to simple, usable structures. Our own products, and those we make with partners.",
-    aboutLink: "About ABX",
-    pillars: ["Possessions", "Knowledge", "Decisions"],
+      "Simple isn’t the absence of work — it’s the result of it. Before anything is built, we find the structure under the problem: who uses it, what they do, and what data moves between them. That structure is the Blueprint.",
+    whyLink: "Why ABX",
+    platform: {
+      eyebrow: "AI Product Platform",
+      title: "One structure, three layers.",
+      titleMuted: "Only your Blueprint changes.",
+      lead: "Every ABX project runs on the same platform. It’s how a small studio works at the pace of a large team, without handing decisions to a machine.",
+      layers: {
+        blueprint: {
+          tag: "Model your business",
+          body: "Your users, features, data and workflows, written down as one model. Every agent reads from it and writes back to it, so nothing is decided twice or lost between steps.",
+        },
+        forge: {
+          tag: "Build on it",
+          body: "Where agents turn the Blueprint into apps, websites and web services. Each stage, with its checklist and files, appears in your client portal as the work happens.",
+        },
+        agents: {
+          tag: "Work in roles",
+          body: "Agents split the work by role, from scoping to maintenance, and some stay on to work inside your company. People at ABX decide direction, launch and spending.",
+        },
+      },
+    },
+    buildCrew: {
+      eyebrow: "Build Crew",
+      title: "Agents that build your product.",
+      titleMuted: "One for each stretch of a project.",
+      stagesLabel: "Portal stages",
+      outputsLabel: "Hands you",
+      agents: {
+        scope: {
+          role: "Scoping",
+          body: "Turns your first conversation into a requirements brief, a scope and a draft quote.",
+          outputs: ["Requirements brief", "Scope", "Draft quote"],
+          link: "Talk to us",
+        },
+        design: {
+          role: "Design",
+          body: "Turns the Blueprint into screen flows, wireframes and a design system.",
+          outputs: ["Screen flows", "Wireframes", "Design system"],
+          link: "Company website",
+        },
+        build: {
+          role: "Development",
+          body: "Writes the code for apps, websites and web services, and keeps it readable for whoever maintains it next.",
+          outputs: ["Working builds", "Source code", "Admin tools"],
+          link: "Web service development",
+        },
+        qa: {
+          role: "Verification",
+          body: "Tests every change for bugs, accessibility and speed before a person reads it and signs off.",
+          outputs: ["Test reports", "Accessibility check", "Performance check"],
+          link: "How we verify",
+        },
+        launch: {
+          role: "Launch",
+          body: "Ships to servers and app stores, then sets up search, analytics and launch copy.",
+          outputs: ["Deployment", "Store listing", "SEO and analytics"],
+          link: "Mobile app development",
+        },
+        care: {
+          role: "Maintenance",
+          body: "Watches the live service, answers incidents and keeps it updated. It also diagnoses apps someone else started.",
+          outputs: ["Monitoring", "Incident fixes", "Structure diagnosis"],
+          link: "App rescue",
+        },
+      },
+      gatesTitle: "Agents draft. People decide.",
+      gates: [
+        { label: "Direction", body: "You and ABX decide what gets built." },
+        { label: "Launch", body: "A person reads the code and the test results before anything ships." },
+        { label: "Cost", body: "Nothing that costs money runs before someone approves it." },
+      ],
+      portalLink: "Client portal",
+    },
+    workCrew: {
+      eyebrow: "Work Crew",
+      title: "Agents that work in your company.",
+      lead: "Once set up, these agents take on the repetitive work in your team. ABX builds them on your Blueprint, connects them to the tools you already use, and keeps looking after them.",
+      agents: {
+        desk: {
+          role: "Inquiries",
+          body: "Answers customer questions and handles bookings around the clock, and hands anything unclear to a person.",
+        },
+        sales: {
+          role: "Sales",
+          body: "Sorts leads, writes follow-ups and drafts proposals. Nothing goes out until you approve it.",
+        },
+        ops: {
+          role: "Operations",
+          body: "Takes on repeat operations: reports, data cleanup and routine checks.",
+        },
+      },
+      startsAt: "Starts at",
+      firstStep: "Not sure what to hand over yet?",
+    },
+    actions: {
+      contact: "Talk to us",
+      pricing: "See pricing",
+      whyAbx: "Why ABX",
+    },
   },
 
   productsPage: {
@@ -562,18 +650,18 @@ export const en = {
       system: {
         eyebrow: "Development system",
         title: "A team of AI agents builds. People decide.",
-        body: "Once the analysis is done, AI agents with separate roles take on design, development, testing and analytics. It’s how a small team works at the speed of a large one.",
+        body: "Once the analysis is done, AI agents with separate roles take on scoping, design, development, testing, launch and maintenance. It’s how a small team works at the speed of a large one.",
         diagramLabel: "The ABX development system",
-        understanding: { name: "Business Understanding", desc: "Your business goals, problems and constraints" },
-        product: { name: "AI Product Agent", desc: "Requirements · hypotheses · priorities" },
+        understanding: { name: "Blueprint", desc: "Your goals, users, data and workflows as one structure" },
+        product: { name: "Scope Agent", desc: "Requirements · scope · priorities" },
         agentsLabel: "Agents by role",
         agents: [
           { name: "Design Agent", desc: "Creates and revises UX/UI" },
-          { name: "Development Agent", desc: "Implements and refactors" },
+          { name: "Build Agent", desc: "Implements and refactors" },
           { name: "QA Agent", desc: "Tests and verifies" },
-          { name: "Analytics Agent", desc: "Analyses data, finds improvements" },
+          { name: "Launch Agent", desc: "Deploys, sets up search and analytics" },
         ],
-        delivery: { name: "Continuous Delivery", desc: "Ship · feedback · improve · ship again" },
+        delivery: { name: "Care Agent", desc: "Monitor · analyse · improve · ship again" },
         loop: "A continuous loop",
         humanTitle: "But AI doesn’t make every decision on its own.",
         humanBody: "Agents bring the speed; people bring the judgement and the accountability. These three always need a person’s approval.",
