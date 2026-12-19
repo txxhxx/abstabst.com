@@ -670,7 +670,7 @@ function Trend({ project, t }: { project: NonNullable<ProjectView>; t: T }) {
 
 /* ─── Payments ─────────────────────────────────────────────── */
 
-const PAY_COLOR = { paid: "#1a1a1a", due: "#d7262e", scheduled: "#e4dece" } as const;
+const PAY_COLOR = { paid: "#1a1a1a", due: "#d7262e", scheduled: "#e1e3e5" } as const;
 
 function Payments({ project, t, fmtDate }: { project: NonNullable<ProjectView>; t: T; fmtDate: FmtDate }) {
   return (
