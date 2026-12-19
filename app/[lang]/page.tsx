@@ -88,7 +88,7 @@ export default async function Home() {
         </section>
 
         {/* Projects: chips pick a project; the carousel below shows one at a time and advances on its own. */}
-        <section id="projects" aria-labelledby="projects-title" className="bg-stone-deep/0 border-b border-line">
+        <section id="projects" aria-labelledby="projects-title" className="bg-stone-deep/0">
           {/* The chips name the section, so its heading is for screen readers only. */}
           <h2 id="projects-title" className="sr-only">
             {h.projects.title}
@@ -112,7 +112,7 @@ export default async function Home() {
 
         {/* Philosophy: a single large, centered statement. The second part is muted so the
           first sentence carries the idea at a glance. */}
-        <section id="philosophy" aria-label={h.philosophy.label} className="border-b border-line">
+        <section id="philosophy" aria-label={h.philosophy.label}>
           <div className="page-x py-[clamp(72px,10vw,160px)]">
             <p className="mx-auto max-w-[24em] text-center text-[clamp(28px,4vw,56px)] leading-[1.15] font-normal tracking-[-0.025em] text-balance max-tab:text-start max-tab:leading-[1.25]">
               {h.philosophy.statement} <span className="text-muted">{h.philosophy.statementMuted}</span>
@@ -166,7 +166,7 @@ export default async function Home() {
               {h.buildCrew.gates.map((g) => (
                 <div
                   key={g.label}
-                  className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-4 border-t border-ink py-4 last:border-b"
+                  className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-4 border-t border-line py-4"
                 >
                   <dt className="text-[16px] font-bold">{g.label}</dt>
                   <dd className="text-[16px] leading-[1.55] text-pretty text-muted">{g.body}</dd>
@@ -191,7 +191,7 @@ export default async function Home() {
               {workCrew.map((a) => {
                 const c = h.workCrew.agents[a.slug];
                 return (
-                  <li key={a.slug} className="flex flex-col gap-3 border-t border-star/60 pt-5">
+                  <li key={a.slug} className="flex flex-col gap-3">
                     <h3 className="text-[clamp(22px,1.8vw,26px)] leading-[1.2] font-bold tracking-[-0.02em]">
                       {a.name}{" "}
                       <span className="text-[0.8125rem] font-medium tracking-normal whitespace-nowrap text-star/60">
@@ -203,7 +203,7 @@ export default async function Home() {
                 );
               })}
             </ul>
-            <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 border-t border-star/25 pt-8">
+            <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
               <div className="flex flex-col gap-1">
                 <p className="text-[15px] text-star/60">
                   {b.offers["ai-agents"].name} · {h.workCrew.startsAt}
