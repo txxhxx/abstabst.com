@@ -7,8 +7,9 @@ import { Starfield } from "@/components/brand";
 import { getOffer } from "@/components/business";
 import { h2, sectionY, startsAt } from "@/components/business-ui";
 import { ArrowRight, ChevronRightLarge } from "@/components/icons";
-import { AgentsSketch, BlueprintSketch, ForgeSketch } from "@/components/nav-sketches";
-import { buildCrew, layers, workCrew, type LayerSlug } from "@/components/platform";
+import { buildCrew, workCrew } from "@/components/platform";
+import { ProjectCarousel } from "@/components/project-carousel";
+import { localizeProducts, productHref } from "@/components/products";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getI18n } from "@/dictionaries";
@@ -19,12 +20,6 @@ export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
   return pageMetadata({ locale, t, path: "/" });
 }
-
-const layerArt: Record<LayerSlug, typeof BlueprintSketch> = {
-  blueprint: BlueprintSketch,
-  forge: ForgeSketch,
-  agents: AgentsSketch,
-};
 
 /** Small bordered label above a section heading. */
 function Eyebrow({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
@@ -71,7 +66,7 @@ export default async function Home() {
               <Link className="btn-outline" href="#build-crew">
                 {h.meetAgents} <ArrowRight />
               </Link>
-              <Link className="btn-outline" href="#platform">
+              <Link className="btn-outline" href="#philosophy">
                 {h.howItWorks} <ArrowRight />
               </Link>
             </div>
@@ -91,104 +86,70 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Why simple is hard: the missing structure that the Blueprint supplies */}
-        <section id="why" className="bg-stone-deep">
-          <div className="page-x flex flex-wrap items-center gap-x-16 gap-y-12 py-[clamp(72px,9vw,128px)]">
-            <div className="flex max-w-[30rem] min-w-0 flex-[1_1_360px] flex-col items-start gap-5">
-              <h2 className="text-[clamp(26px,2.4vw,32px)] leading-[1.25] font-bold tracking-[-0.02em] text-balance">
-                <span className="block">{h.whyTitle}</span>
-                <span className="block text-muted-strong">{h.whySubtitle}</span>
-              </h2>
-              <p className="text-base leading-[1.65] text-pretty">{h.whyBody}</p>
-              <div className="pt-3">
-                <Link className="btn-outline" href={href("/business/why-abx")}>
-                  {h.whyLink} <ArrowRight />
-                </Link>
-              </div>
-            </div>
-            <div className="flex min-w-0 flex-[2_1_520px] items-center justify-center">
-              <WhyDiagram />
-            </div>
+        {/* Projects: chips pick a project; the carousel below shows one at a time and advances on its own. */}
+        <section id="projects" aria-labelledby="projects-title" className="bg-stone-deep/0 border-b border-line">
+          {/* The chips name the section, so its heading is for screen readers only. */}
+          <h2 id="projects-title" className="sr-only">
+            {h.projects.title}
+          </h2>
+          <div className="pt-[clamp(48px,6vw,96px)] pb-[clamp(64px,8vw,120px)]">
+            <ProjectCarousel
+              labels={h.projects}
+              seeAllHref={href("/products")}
+              projects={localizeProducts(t).map((p) => ({
+                slug: p.slug,
+                name: p.name,
+                tag: p.tag,
+                blurb: p.blurb,
+                alt: p.alt,
+                href: href(productHref(p)),
+                art: p.art,
+              }))}
+            />
           </div>
         </section>
 
-        {/* The platform: Blueprint, Forge, Agents */}
-        <section id="platform" aria-labelledby="platform-title" className="border-b border-line">
-          <div className={`page-x flex flex-col gap-5 ${sectionY} pb-[clamp(40px,5vw,64px)]`}>
-            <Eyebrow>{h.platform.eyebrow}</Eyebrow>
-            <h2 id="platform-title" className={h2}>
-              {h.platform.title} <span className="block text-muted-strong">{h.platform.titleMuted}</span>
-            </h2>
-            <p className="max-w-[40rem] text-[17px] leading-[1.6] text-pretty text-muted">{h.platform.lead}</p>
+        {/* Philosophy: a single large, centered statement. The second part is muted so the
+          first sentence carries the idea at a glance. */}
+        <section id="philosophy" aria-label={h.philosophy.label} className="border-b border-line">
+          <div className="page-x py-[clamp(72px,10vw,160px)]">
+            <p className="mx-auto max-w-[24em] text-center text-[clamp(28px,4vw,56px)] leading-[1.15] font-normal tracking-[-0.025em] text-balance">
+              {h.philosophy.statement} <span className="text-muted">{h.philosophy.statementMuted}</span>
+            </p>
           </div>
-          <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-px border-t border-line bg-line">
-            {layers.map((l, i) => {
-              const Art = layerArt[l.slug];
-              const c = h.platform.layers[l.slug];
-              return (
-                <li
-                  key={l.slug}
-                  className="flex flex-col gap-4 bg-paper px-[clamp(20px,2.4vw,36px)] py-[clamp(32px,3vw,48px)]"
-                >
-                  <Art className="mb-2 block h-auto w-full max-w-[320px] self-center" />
-                  <span aria-hidden="true" className="text-[13px] text-muted tabular-nums">0{i + 1}</span>
-                  <h3 className="text-[clamp(26px,2.2vw,32px)] leading-[1.15] font-bold tracking-[-0.02em]">
-                    {l.name}{" "}
-                    <span className="text-[0.875rem] font-medium tracking-normal whitespace-nowrap text-muted">
-                      {c.tag}
-                    </span>
-                  </h3>
-                  <p className="max-w-[440px] text-[15px] leading-[1.6] text-pretty">{c.body}</p>
-                </li>
-              );
-            })}
-          </ol>
         </section>
 
         {/* Build Crew: the agents that make the client's product */}
         <section id="build-crew" aria-labelledby="build-crew-title">
-          <div className={`page-x flex flex-col gap-5 ${sectionY} pb-[clamp(40px,5vw,64px)]`}>
-            <Eyebrow>{h.buildCrew.eyebrow}</Eyebrow>
-            <h2 id="build-crew-title" className={h2}>
-              {h.buildCrew.title} <span className="block text-muted-strong">{h.buildCrew.titleMuted}</span>
+          {/* A plain label, then straight into the list, as a software index would open. */}
+          <div className="page-x pt-[clamp(64px,8vw,120px)] pb-[clamp(28px,3vw,44px)]">
+            <h2 id="build-crew-title" className="text-[clamp(22px,2vw,28px)] leading-[1.2] font-normal tracking-[-0.01em]">
+              {h.buildCrew.title}
             </h2>
           </div>
-          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-px border-y border-line bg-line">
-            {buildCrew.map((a) => {
-              const c = h.buildCrew.agents[a.slug];
-              return (
-                <li
-                  key={a.slug}
-                  className="flex flex-col gap-5 bg-paper px-[clamp(20px,2.4vw,36px)] py-[clamp(28px,2.6vw,40px)]"
+          {/* One row per agent: a large name, its index and one line on what it does. The whole
+            row links to the related Business page. The longest name is ~5.8em, so the name,
+            line and index sit side by side only from 1100px, and each type size keeps it on one line. */}
+          <ol className="page-x flex flex-col">
+            {buildCrew.map((a, i) => (
+              <li key={a.slug} className="border-t border-line last:border-b">
+                <Link
+                  href={href(a.path)}
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink items-start gap-x-6 gap-y-4 py-[clamp(28px,3.6vw,52px)] min-[1100px]:grid-cols-[minmax(0,1fr)_minmax(0,26rem)_auto] min-[1100px]:items-end"
                 >
-                  <div className="flex flex-col gap-2">
-                    <h3 className="text-[clamp(22px,1.8vw,26px)] leading-[1.2] font-bold tracking-[-0.02em]">
-                      {a.name}{" "}
-                      <span className="text-[0.8125rem] font-medium tracking-normal whitespace-nowrap text-muted">
-                        {c.role}
-                      </span>
-                    </h3>
-                    <p className="text-[15px] leading-[1.6] text-pretty">{c.body}</p>
-                  </div>
-                  <dl className="flex flex-col gap-3 border-t border-line pt-4 text-[14px] leading-[1.5]">
-                    <div className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-3">
-                      <dt className="text-muted">{h.buildCrew.stagesLabel}</dt>
-                      <dd>{a.stages.map((s) => t.portal.stages[s]).join(" · ")}</dd>
-                    </div>
-                    <div className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-3">
-                      <dt className="text-muted">{h.buildCrew.outputsLabel}</dt>
-                      <dd>{c.outputs.join(" · ")}</dd>
-                    </div>
-                  </dl>
-                  <Link className="text-link mt-auto self-start" href={href(a.path)}>
-                    {c.link}
-                    <span className="sr-only">: {a.name}</span>
-                    <ArrowRight size={12} strokeWidth={1.5} />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+                  <h3 className="text-[clamp(34px,9.5vw,88px)] leading-[0.95] min-[1100px]:text-[clamp(64px,6.4vw,104px)] font-medium tracking-[-0.04em] text-ink transition-colors group-hover:text-muted-strong">
+                    {a.name}
+                  </h3>
+                  <span aria-hidden="true" className="col-start-2 row-start-1 pt-[0.2em] text-[15px] text-muted tabular-nums min-[1100px]:col-start-3 min-[1100px]:self-start">
+                    /0.{i + 1}
+                  </span>
+                  <p className="col-span-2 max-w-[30rem] text-[clamp(17px,1.4vw,20px)] leading-[1.45] text-pretty text-ink-soft min-[1100px]:col-span-1 min-[1100px]:col-start-2 min-[1100px]:row-start-1 min-[1100px]:pb-[0.35em]">
+                    {h.buildCrew.agents[a.slug].body}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ol>
 
           {/* Where people stay in charge */}
           <div className={`page-x grid items-start gap-x-16 gap-y-8 nav:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] ${sectionY}`}>
@@ -291,64 +252,5 @@ export default async function Home() {
 
       <SiteFooter />
     </div>
-  );
-}
-
-function WhyDiagram() {
-  return (
-    <svg
-      viewBox="0 0 640 300"
-      className="block h-auto w-full"
-      aria-hidden="true"
-    >
-      <g
-        fill="none"
-        stroke="#1A1A1A"
-        strokeWidth="0.7"
-        strokeOpacity="0.7"
-        transform="translate(110 150)"
-      >
-        {[0, 20, 40, 60, 80, 100, 120, 140, 160].map((deg) => (
-          <ellipse key={deg} rx="90" ry="26" transform={`rotate(${deg})`} />
-        ))}
-      </g>
-      <defs>
-        <pattern
-          id="why-dots"
-          width="24"
-          height="24"
-          patternUnits="userSpaceOnUse"
-        >
-          <rect x="10" y="10" width="4" height="4" fill="#1A1A1A" />
-        </pattern>
-      </defs>
-      <rect x="250" y="78" width="144" height="144" fill="url(#why-dots)" />
-      <line
-        x1="210"
-        y1="150"
-        x2="238"
-        y2="150"
-        stroke="#1A1A1A"
-        strokeWidth="0.75"
-      />
-      <line
-        x1="406"
-        y1="150"
-        x2="474"
-        y2="150"
-        stroke="#1A1A1A"
-        strokeWidth="0.75"
-      />
-      <rect x="490" y="104" width="92" height="92" className="fill-accent" />
-      <line
-        x1="0"
-        y1="270"
-        x2="640"
-        y2="270"
-        stroke="#1A1A1A"
-        strokeOpacity="0.3"
-        strokeWidth="0.75"
-      />
-    </svg>
   );
 }

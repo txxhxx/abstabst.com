@@ -111,76 +111,45 @@ export const en = {
     title: "AI agents build it. People answer for it.",
     lead: "ABX is a design and development studio that works with a crew of AI product agents. We map your business into a Blueprint, our agents build on it in Forge, and a person at ABX reviews every step before it reaches you.",
     meetAgents: "Meet the agents",
-    howItWorks: "How it works",
+    howItWorks: "Our philosophy",
     heroAlt:
       "Pencil sketch of one tree in five stages, each removing one thing: the leaves become an outline, the shadow and twigs drop away, the outline becomes a circle, and finally the circle closes into a red disc on a single line",
-    whyTitle: "Why simple is hard",
-    whySubtitle: "Complexity is not the problem. The lack of structure is.",
-    whyBody:
-      "Simple isn’t the absence of work — it’s the result of it. Before anything is built, we find the structure under the problem: who uses it, what they do, and what data moves between them. That structure is the Blueprint.",
-    whyLink: "Why ABX",
-    platform: {
-      eyebrow: "AI Product Platform",
-      title: "One structure, three layers.",
-      titleMuted: "Only your Blueprint changes.",
-      lead: "Every ABX project runs on the same platform. It’s how a small studio works at the pace of a large team, without handing decisions to a machine.",
-      layers: {
-        blueprint: {
-          tag: "Model your business",
-          body: "Your users, features, data and workflows, written down as one model. Every agent reads from it and writes back to it, so nothing is decided twice or lost between steps.",
-        },
-        forge: {
-          tag: "Build on it",
-          body: "Where agents turn the Blueprint into apps, websites and web services. Each stage, with its checklist and files, appears in your client portal as the work happens.",
-        },
-        agents: {
-          tag: "Work in roles",
-          body: "Agents split the work by role, from scoping to maintenance, and some stay on to work inside your company. People at ABX decide direction, launch and spending.",
-        },
-      },
+    projects: {
+      title: "Projects",
+      region: "ABX projects",
+      prev: "Previous project",
+      next: "Next project",
+      chips: "Choose a project",
+      pause: "Pause the carousel",
+      play: "Play the carousel",
+      seeAll: "See all",
+    },
+    philosophy: {
+      label: "Philosophy",
+      statement: "We turn complex businesses into simple software.",
+      statementMuted:
+        "AI agents take on the repeatable work, from the first brief to the live service. People at ABX make every decision that matters, and answer for it.",
     },
     buildCrew: {
-      eyebrow: "Build Crew",
-      title: "Agents that build your product.",
-      titleMuted: "One for each stretch of a project.",
-      stagesLabel: "Portal stages",
-      outputsLabel: "Hands you",
+      title: "Our Services",
       agents: {
         scope: {
-          role: "Scoping",
-          body: "Turns your first conversation into a requirements brief, a scope and a draft quote.",
-          outputs: ["Requirements brief", "Scope", "Draft quote"],
-          link: "Talk to us",
+          body: "Turns a first conversation into a brief, a scope and a quote.",
         },
         design: {
-          role: "Design",
           body: "Turns the Blueprint into screen flows, wireframes and a design system.",
-          outputs: ["Screen flows", "Wireframes", "Design system"],
-          link: "Company website",
         },
         build: {
-          role: "Development",
-          body: "Writes the code for apps, websites and web services, and keeps it readable for whoever maintains it next.",
-          outputs: ["Working builds", "Source code", "Admin tools"],
-          link: "Web service development",
+          body: "Writes readable code for apps, websites and web services.",
         },
         qa: {
-          role: "Verification",
-          body: "Tests every change for bugs, accessibility and speed before a person reads it and signs off.",
-          outputs: ["Test reports", "Accessibility check", "Performance check"],
-          link: "How we verify",
+          body: "Tests every change for bugs, accessibility and speed.",
         },
         launch: {
-          role: "Launch",
-          body: "Ships to servers and app stores, then sets up search, analytics and launch copy.",
-          outputs: ["Deployment", "Store listing", "SEO and analytics"],
-          link: "Mobile app development",
+          body: "Ships to servers and app stores, with search and analytics in place.",
         },
         care: {
-          role: "Maintenance",
-          body: "Watches the live service, answers incidents and keeps it updated. It also diagnoses apps someone else started.",
-          outputs: ["Monitoring", "Incident fixes", "Structure diagnosis"],
-          link: "App rescue",
+          body: "Keeps live services running and rescues apps that got stuck.",
         },
       },
       gatesTitle: "Agents draft. People decide.",

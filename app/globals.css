@@ -5,22 +5,22 @@
   --font-sans: var(--font-archivo), var(--font-pretendard, system-ui), system-ui, sans-serif;
   --font-display: var(--font-archivo), var(--font-pretendard, system-ui), system-ui, sans-serif;
 
-  /* ABX BI palette. Brand tokens first; the rest are warm neutrals derived from paper/ink. */
+  /* ABX BI palette. Brand tokens first; the rest are near-neutral grays (OKLCH chroma ≤ 0.004, a faint cool cast) so surfaces read white, not cream. */
   --color-abx-red: #d7262e; /* logo and small points only — never large fills or body text */
   --color-space: #0b0b0d; /* space symbol and dark "space" sections */
   --color-star: #ffffff;
   --color-ink: #1a1a1a;
-  --color-ink-soft: #2e2d2a;
+  --color-ink-soft: #2c2d2e;
   --color-muted: #555555;
-  --color-muted-strong: #48463f;
-  --color-subtle: #a39f94;
-  --color-line: #dbd6c9;
-  --color-line-strong: #cdc7b7;
-  --color-paper: #f6f3ea;
-  --color-mist: #efebe0;
-  --color-fog: #e9e4d6;
-  --color-stone: #ece7da;
-  --color-stone-deep: #e4dece;
+  --color-muted-strong: #46484a;
+  --color-subtle: #9c9fa1;
+  --color-line: #d8d9db;
+  --color-line-strong: #c7c9cb;
+  --color-paper: #f9fafb;
+  --color-mist: #eff0f1;
+  --color-fog: #e8eaeb;
+  --color-stone: #ebedee;
+  --color-stone-deep: #e1e3e5;
   --color-accent: #d7262e;
   --color-wordmark: #d7262e;
 
@@ -61,6 +61,12 @@ body {
   width: 100%;
   box-sizing: border-box;
   padding-inline: clamp(20px, 6vw, 88px);
+}
+
+/* Edge-to-edge scroller whose first card lines up with the page container; snap points keep that inset. */
+@utility page-x-scroll {
+  padding-inline: max(clamp(20px, 6vw, 88px), calc((100vw - 1440px) / 2 + clamp(20px, 6vw, 88px)));
+  scroll-padding-inline: max(clamp(20px, 6vw, 88px), calc((100vw - 1440px) / 2 + clamp(20px, 6vw, 88px)));
 }
 
 @utility page-x-tight {
@@ -195,4 +201,19 @@ body {
   .legal-facts > div {
     grid-template-columns: 200px minmax(0, 1fr);
   }
+}
+
+/* Home projects carousel: the active chip's underline fills while its slide is up. */
+@keyframes chip-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.chip-progress {
+  animation-name: chip-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
 }
