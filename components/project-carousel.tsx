@@ -84,7 +84,7 @@ export function ProjectCarousel({
   };
 
   const arrow =
-    "absolute top-1/2 z-10 flex h-12 w-14 -translate-y-1/2 cursor-pointer items-center justify-center bg-ink/35 text-star backdrop-blur-sm transition-colors hover:bg-ink/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink max-tab:top-auto max-tab:bottom-4 max-tab:translate-y-0";
+    "absolute top-1/2 z-10 flex h-12 w-14 -translate-y-1/2 cursor-pointer items-center justify-center bg-ink/70 text-star backdrop-blur-sm transition-colors hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink max-tab:top-auto max-tab:bottom-4 max-tab:translate-y-0";
 
   return (
     <div
@@ -174,18 +174,11 @@ export function ProjectCarousel({
                   inert={!active}
                   className="relative w-full flex-none"
                 >
-                  <div className="relative flex aspect-[16/8] items-end justify-end max-nav:aspect-[4/3] max-tab:aspect-[4/5]">
-                    <Image
-                      src={p.art}
-                      alt={p.alt}
-                      sizes="(min-width: 1440px) 720px, 60vw"
-                      className="mr-[6%] mb-[4%] block h-[88%] w-auto mix-blend-multiply max-tab:mr-[10%] max-tab:mb-[20%] max-tab:h-auto max-tab:w-[80%]"
-                    />
-                  </div>
-                  {/* Info card over the art, top left */}
+                  {/* Info card: over the art, top left, from tablet up. On phones it sits above the
+                    art instead, so it never covers the drawing. Source order matches reading order. */}
                   <Link
                     href={p.href}
-                    className="group absolute top-[clamp(16px,2.4vw,32px)] left-[clamp(16px,2.4vw,32px)] flex max-w-[min(560px,calc(100%-32px))] flex-col gap-3 bg-ink/90 px-[clamp(20px,2vw,28px)] py-[clamp(18px,2vw,26px)] text-star backdrop-blur-sm transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    className="group absolute top-[clamp(16px,2.4vw,32px)] left-[clamp(16px,2.4vw,32px)] z-[1] flex max-w-[min(560px,calc(100%-32px))] flex-col gap-3 bg-ink/90 px-[clamp(20px,2vw,28px)] py-[clamp(18px,2vw,26px)] text-star backdrop-blur-sm transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink max-tab:static max-tab:max-w-none max-tab:bg-ink max-tab:focus-visible:-outline-offset-4 max-tab:focus-visible:outline-star"
                   >
                     <span className="text-[14px] tracking-[0.02em] text-star/70">{p.tag}</span>
                     <span className="text-[clamp(26px,2.8vw,40px)] leading-[1.1] font-medium tracking-[-0.03em]">
@@ -195,10 +188,18 @@ export function ProjectCarousel({
                       {p.blurb}
                       <ArrowRight
                         size={16}
-                        className="mb-1 flex-none transition-transform group-hover:translate-x-1"
+                        className="mb-1 flex-none transition-transform motion-safe:group-hover:translate-x-1"
                       />
                     </span>
                   </Link>
+                  <div className="relative flex aspect-[16/8] items-end justify-end max-nav:aspect-[4/3] max-tab:items-center max-tab:justify-center max-tab:pb-16">
+                    <Image
+                      src={p.art}
+                      alt={p.alt}
+                      sizes="(min-width: 1440px) 720px, 60vw"
+                      className="mr-[6%] mb-[4%] block h-[88%] w-auto mix-blend-multiply max-tab:m-0 max-tab:h-[78%]"
+                    />
+                  </div>
                 </li>
               );
             })}
@@ -216,7 +217,7 @@ export function ProjectCarousel({
               type="button"
               onClick={() => setUserPaused((v) => !v)}
               aria-label={userPaused ? labels.play : labels.pause}
-              className="absolute right-4 bottom-4 z-10 flex size-10 cursor-pointer items-center justify-center bg-ink/35 text-star backdrop-blur-sm transition-colors hover:bg-ink/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink max-tab:right-[84px]"
+              className="absolute right-4 bottom-4 z-10 flex size-10 cursor-pointer items-center justify-center bg-ink/70 text-star backdrop-blur-sm transition-colors hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink max-tab:right-[84px] max-tab:size-12"
             >
               {userPaused ? (
                 <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">

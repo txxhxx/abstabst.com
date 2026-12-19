@@ -63,7 +63,8 @@ export default async function Home() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3 max-tab:flex-col max-tab:items-start">
-              <Link className="btn-outline" href="#build-crew">
+              {/* One filled action leads; the second stays outlined. */}
+              <Link className="btn-outline btn-outline-solid" href="#build-crew">
                 {h.meetAgents} <ArrowRight />
               </Link>
               <Link className="btn-outline" href="#philosophy">
@@ -113,7 +114,7 @@ export default async function Home() {
           first sentence carries the idea at a glance. */}
         <section id="philosophy" aria-label={h.philosophy.label} className="border-b border-line">
           <div className="page-x py-[clamp(72px,10vw,160px)]">
-            <p className="mx-auto max-w-[24em] text-center text-[clamp(28px,4vw,56px)] leading-[1.15] font-normal tracking-[-0.025em] text-balance">
+            <p className="mx-auto max-w-[24em] text-center text-[clamp(28px,4vw,56px)] leading-[1.15] font-normal tracking-[-0.025em] text-balance max-tab:text-start max-tab:leading-[1.25]">
               {h.philosophy.statement} <span className="text-muted">{h.philosophy.statementMuted}</span>
             </p>
           </div>
@@ -207,7 +208,7 @@ export default async function Home() {
                 <p className="text-[15px] text-star/60">
                   {b.offers["ai-agents"].name} · {h.workCrew.startsAt}
                 </p>
-                <p className="text-[clamp(22px,2vw,28px)] leading-[1.25] font-bold tracking-[-0.02em]">
+                <p className="text-[clamp(22px,2vw,28px)] leading-[1.25] font-bold tracking-[-0.02em] tabular-nums">
                   {startsAt(agentsOffer, locale, b)}
                 </p>
                 <p className="text-[13px] text-star/60">{b.price.vat}</p>
