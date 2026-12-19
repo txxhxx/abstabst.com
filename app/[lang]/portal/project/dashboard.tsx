@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import Link from "next/link";
+import posthog from "posthog-js";
 import { Wordmark } from "@/components/brand";
 import { useRouter } from "next/navigation";
 import type { Dictionary } from "@/dictionaries/en";
@@ -61,8 +62,11 @@ export function Dashboard({
   elapsed,
   lang,
   t,
+  identifyAs,
 }: {
   project: NonNullable<ProjectView>;
+  /** The project id the client signed in as; null when staff is previewing, so staff stays identified as staff. */
+  identifyAs: string | null;
   /** Null when no launch date is set. */
   daysLeft: number | null;
   /** Share of the start → launch window already behind us, 0–1. */
@@ -87,6 +91,13 @@ export function Dashboard({
       router.refresh();
       setRefreshedAt(Date.now());
     });
+
+  // Sign-in is a server action plus redirect, so this is where the browser learns who the client is.
+  // The project id is the stable key the session cookie holds; identifying again with it is a no-op.
+  useEffect(() => {
+    if (!identifyAs) return;
+    posthog.identify(identifyAs, { codename: project.codename, user_type: "client" });
+  }, [identifyAs, project.codename]);
 
   // Live: re-fetch the server-rendered project on an interval and when the tab comes back.
   useEffect(() => {
@@ -144,7 +155,9 @@ export function Dashboard({
                 {t.updated} {agoLabel}
               </span>
             </button>
-            <form action={logout}>
+            <form action={logout} onSubmit={() => {
+              if (identifyAs) posthog.reset();
+            }}>
               <input type="hidden" name="lang" value={lang} />
               <button type="submit" className="pt-ghost">
                 {t.signOut}
@@ -168,6 +181,7 @@ export function Dashboard({
           selected={selected}
           onSelect={(id) => {
             setSelected(id);
+            posthog.capture("portal_stage_selected", { stage: id });
             // Phones stack the panel far below the rail: bring it into view.
             if (matchMedia("(max-width: 760px)").matches) {
               requestAnimationFrame(() =>
@@ -536,7 +550,13 @@ function StageDetail({ stage, index, t, fmtDate }: { stage: Stage; index: number
                         </>
                       );
                       return f.url ? (
-                        <a href={f.url} target="_blank" rel="noopener noreferrer" className="pt-file pt-file-link">
+                        <a
+                          href={f.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="pt-file pt-file-link"
+                          onClick={() => posthog.capture("portal_file_opened", { stage: stage.id, file_kind: f.kind })}
+                        >
                           {inner}
                         </a>
                       ) : (

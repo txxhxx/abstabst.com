@@ -1,12 +1,14 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
+import posthog from "posthog-js";
 import type { Locale } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n";
 import {
   adminLogin,
+  adminLogout,
   createProjectAction,
   resetPasswordAction,
   type AdminLoginState,
@@ -17,6 +19,27 @@ import { UI } from "./copy";
 export const field =
   "w-full border border-line bg-white px-3 py-2.5 text-[14px] text-ink transition-[border-color,box-shadow] placeholder:text-subtle hover:border-line-strong focus:border-ink focus:shadow-[0_0_0_3px_rgb(58_91_255/.15)] focus:outline-none";
 export const labelCls = "flex flex-col gap-1.5 text-[12px] text-muted";
+
+/**
+ * Identifies the signed-in staff member to PostHog. The distinct id is the Supabase Auth user id;
+ * the email is a person property only. Sign-in is a server action plus redirect, so the first
+ * admin page is where the browser learns who this is. Re-identifying the same id is a no-op.
+ */
+export function AdminIdentity({ id, email }: { id: string; email: string }) {
+  useEffect(() => {
+    posthog.identify(id, { ...(email ? { email } : {}), user_type: "admin" });
+  }, [id, email]);
+  return null;
+}
+
+/** Sign-out form that also clears the PostHog identity in the browser. */
+export function AdminSignOutForm({ children }: { children: React.ReactNode }) {
+  return (
+    <form action={adminLogout} onSubmit={() => posthog.reset()}>
+      {children}
+    </form>
+  );
+}
 
 /** Submit button that shows the pending state of its own form. */
 export function Submit({

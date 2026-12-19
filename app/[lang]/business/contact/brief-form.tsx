@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import posthog from "posthog-js";
 import { useState } from "react";
 import { offers } from "@/components/business";
 import { ArrowRight } from "@/components/icons";
@@ -86,6 +87,13 @@ export function BriefForm({ t, initialKind = "" }: { t: Dictionary["briefForm"];
       "",
       String(data.get("about") ?? ""),
     ].join("\n");
+    posthog.capture("brief_form_submitted", {
+      service_kind: kind || null,
+      project_stage: stage || null,
+      budget: budget || null,
+      has_company: Boolean(company),
+      has_timeline: Boolean(data.get("timeline")),
+    });
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   }

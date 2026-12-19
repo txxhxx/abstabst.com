@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Wordmark } from "@/components/brand";
 import { localePath, type Locale } from "@/lib/i18n";
 import type { Admin } from "@/lib/portal/admin-auth";
-import { adminLogout } from "./actions";
 import { UI } from "./copy";
+import { AdminIdentity, AdminSignOutForm } from "./ui";
 
 /** Admin chrome: app bar with the signed-in staff member and sign-out. */
 export function AdminShell({ lang, admin, children }: { lang: Locale; admin: Admin; children: React.ReactNode }) {
@@ -24,12 +24,13 @@ export function AdminShell({ lang, admin, children }: { lang: Locale; admin: Adm
           </div>
           <div className="flex items-center gap-3">
             <span className="text-[13px] text-muted max-tab:hidden">{admin.email}</span>
-            <form action={adminLogout}>
+            <AdminIdentity id={admin.id} email={admin.email} />
+            <AdminSignOutForm>
               <input type="hidden" name="lang" value={lang} />
               <button type="submit" className="pt-ghost">
                 {UI.signOut}
               </button>
-            </form>
+            </AdminSignOutForm>
           </div>
         </div>
       </header>

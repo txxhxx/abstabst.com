@@ -2,6 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { isLocale, localePath, type Locale } from "@/lib/i18n";
+import { logEvent } from "@/lib/posthog-logs";
+import { captureServerEvent } from "@/lib/posthog-server";
 import { clientLogin } from "@/lib/portal/data";
 import { createSession, deleteSession } from "@/lib/portal/session";
 
@@ -26,11 +28,18 @@ export async function login(_prev: LoginState, form: FormData): Promise<LoginSta
     result = await clientLogin(codename, password);
   } catch (e) {
     console.error("[portal] client login failed", e);
+    logEvent("error", "Portal client login errored on the server");
     return { error: "server", codename };
   }
-  if (!result.ok) return { error: result.reason, codename };
+  if (!result.ok) {
+    logEvent("warn", "Portal client login rejected", { reason: result.reason });
+    await captureServerEvent({ event: "portal_client_login_failed", properties: { reason: result.reason } });
+    return { error: result.reason, codename };
+  }
 
   await createSession("client", result.projectId);
+  logEvent("info", "Portal client logged in", {}, result.projectId);
+  await captureServerEvent({ event: "portal_client_logged_in", distinctId: result.projectId });
   redirect(localePath(localeOf(form), "/portal/project"));
 }
 

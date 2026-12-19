@@ -9,6 +9,7 @@ import {
   currentAdmin,
 } from "@/lib/portal/admin-auth";
 import * as data from "@/lib/portal/data";
+import { captureServerEvent } from "@/lib/posthog-server";
 import { createSession } from "@/lib/portal/session";
 import {
   ACTIVITY_KINDS,
@@ -70,14 +71,18 @@ const projectId = (f: FormData) => {
 };
 
 async function guard() {
-  if (!(await currentAdmin())) throw new Error("Not signed in as admin");
+  const admin = await currentAdmin();
+  if (!admin) throw new Error("Not signed in as admin");
+  return admin;
 }
 
 /** Every editor action: check the admin, run, then re-render the page. */
-async function edit(f: FormData, fn: (pid: string) => Promise<unknown>) {
-  await guard();
-  await fn(projectId(f));
+async function edit<T>(f: FormData, fn: (pid: string) => Promise<T> | T) {
+  const admin = await guard();
+  const pid = projectId(f);
+  const result = await fn(pid);
   refresh();
+  return { admin, pid, result };
 }
 
 /* ─── Sign in / out ────────────────────────────────────────── */
@@ -121,7 +126,7 @@ export async function createProjectAction(
   _prev: CredentialsState,
   f: FormData,
 ): Promise<CredentialsState> {
-  await guard();
+  const admin = await guard();
   try {
     const startedOn = date(f, "startedOn") ?? data.todayKST();
     const result = await data.createProject({
@@ -133,6 +138,15 @@ export async function createProjectAction(
       launchOn: date(f, "launchOn"),
     });
     refresh();
+    await captureServerEvent({
+      event: "portal_project_created",
+      distinctId: admin.id,
+      properties: {
+        project_id: result.id,
+        project_locale: str(f, "projectLocale", 5),
+        has_launch_date: Boolean(date(f, "launchOn")),
+      },
+    });
     return {
       credentials: {
         projectId: result.id,
@@ -150,10 +164,15 @@ export async function resetPasswordAction(
   _prev: CredentialsState,
   f: FormData,
 ): Promise<CredentialsState> {
-  await guard();
+  const admin = await guard();
   try {
     const pid = projectId(f);
     const password = await data.resetPassword(pid);
+    await captureServerEvent({
+      event: "portal_client_password_reset",
+      distinctId: admin.id,
+      properties: { project_id: pid },
+    });
     return {
       credentials: {
         projectId: pid,
@@ -187,26 +206,37 @@ export async function updateProjectAction(f: FormData) {
 }
 
 export async function deleteProjectAction(f: FormData) {
-  await guard();
+  const admin = await guard();
   const pid = projectId(f);
   // The admin types the codename to confirm; a mismatch does nothing.
   if (str(f, "confirm", 32).toUpperCase() !== required(f, "codename", 32))
     return;
   await data.deleteProject(pid);
+  await captureServerEvent({
+    event: "portal_project_deleted",
+    distinctId: admin.id,
+    properties: { project_id: pid },
+  });
   redirect(localePath(localeOf(f), "/portal/admin"));
 }
 
 /** Signs this browser in as the client, to check what they see. */
 export async function viewAsClientAction(f: FormData) {
-  await guard();
-  await createSession("client", projectId(f));
+  const admin = await guard();
+  const pid = projectId(f);
+  await createSession("client", pid);
+  await captureServerEvent({
+    event: "portal_view_as_client_started",
+    distinctId: admin.id,
+    properties: { project_id: pid },
+  });
   redirect(localePath(localeOf(f), "/portal/project"));
 }
 
 /* ─── Stages ───────────────────────────────────────────────── */
 
 export async function advanceStageAction(f: FormData) {
-  await edit(f, async (pid) => {
+  const { admin, pid, result } = await edit(f, async (pid) => {
     const c = ADMIN_COPY[oneOf(f, "projectLocale", ["kr", "en"] as const)];
     const stages = await data.getAdminProject(pid);
     if (!stages) throw new Error("Project not found");
@@ -218,6 +248,12 @@ export async function advanceStageAction(f: FormData) {
       done: active ? c.feedStageDone(c.stages[active.stage]) : "",
       start: next ? c.feedStageStart(c.stages[next.stage]) : "",
     });
+    return { from_stage: active?.stage ?? null, to_stage: next?.stage ?? null };
+  });
+  await captureServerEvent({
+    event: "portal_stage_advanced",
+    distinctId: admin.id,
+    properties: { project_id: pid, ...result },
   });
 }
 
@@ -266,15 +302,24 @@ export async function deleteTrackAction(f: FormData) {
 }
 
 export async function addFileAction(f: FormData) {
-  await edit(f, (pid) => {
+  const { admin, pid, result } = await edit(f, (pid) => {
     const name = required(f, "name", 200);
     const c = ADMIN_COPY[oneOf(f, "projectLocale", ["kr", "en"] as const)];
-    return data.addFile(
-      pid,
-      id(f, "stageId"),
-      { name, kind: oneOf(f, "kind", FILE_KINDS), url: url(f, "url") },
-      str(f, "announce") === "on" ? c.feedFileAdded(name) : null,
-    );
+    const kind = oneOf(f, "kind", FILE_KINDS);
+    const announce = str(f, "announce") === "on";
+    return data
+      .addFile(
+        pid,
+        id(f, "stageId"),
+        { name, kind, url: url(f, "url") },
+        announce ? c.feedFileAdded(name) : null,
+      )
+      .then(() => ({ file_kind: kind, announced: announce }));
+  });
+  await captureServerEvent({
+    event: "portal_file_added",
+    distinctId: admin.id,
+    properties: { project_id: pid, ...result },
   });
 }
 export async function deleteFileAction(f: FormData) {
@@ -330,7 +375,7 @@ export async function deleteMeetingAction(f: FormData) {
 }
 
 export async function updatePaymentAction(f: FormData) {
-  await edit(f, (pid) =>
+  const { admin, pid } = await edit(f, (pid) =>
     data.updatePayment(pid, id(f), {
       label: required(f, "label", 100),
       share: int(f, "share", 0, 100),
@@ -338,4 +383,13 @@ export async function updatePaymentAction(f: FormData) {
       due_on: date(f, "dueOn"),
     }),
   );
+  await captureServerEvent({
+    event: "portal_payment_updated",
+    distinctId: admin.id,
+    properties: {
+      project_id: pid,
+      status: str(f, "status"),
+      share: int(f, "share", 0, 100),
+    },
+  });
 }
