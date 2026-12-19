@@ -20,12 +20,16 @@ const archivo = localFont({
 });
 
 // Hangul behind Archivo. Limited to Hangul code points and not preloaded, so English pages
-// never download it.
+// never download it. Every weight the copy uses (400, 500, 700, 800) is loaded, so Hangul
+// matches the Archivo weight beside it instead of falling back to the nearest face; the
+// browser fetches a face only when a page renders Hangul at that weight.
 const pretendard = localFont({
   variable: "--font-pretendard",
   src: [
     { path: "../fonts/Pretendard-Regular.woff2", weight: "400" },
+    { path: "../fonts/Pretendard-Medium.woff2", weight: "500" },
     { path: "../fonts/Pretendard-Bold.woff2", weight: "700" },
+    { path: "../fonts/Pretendard-ExtraBold.woff2", weight: "800" },
   ],
   preload: false,
   display: "swap",
