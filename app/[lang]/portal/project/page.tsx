@@ -38,8 +38,18 @@ async function ProjectDashboard() {
   const elapsed =
     launch === null || launch <= started ? 0 : Math.min(1, Math.max(0, (today - started) / (launch - started)));
 
+  // Staff previewing a client ("view as client") keep their own staff identity in PostHog.
+  const identifyAs = (await getSession("admin")) ? null : projectId;
+
   return (
-    <Dashboard project={project} daysLeft={daysLeft} elapsed={elapsed} lang={locale} t={t.portal} />
+    <Dashboard
+      project={project}
+      daysLeft={daysLeft}
+      elapsed={elapsed}
+      lang={locale}
+      t={t.portal}
+      identifyAs={identifyAs}
+    />
   );
 }
 
